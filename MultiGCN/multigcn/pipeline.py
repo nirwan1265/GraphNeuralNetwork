@@ -209,8 +209,15 @@ class MultiGCN:
         self.priors[name] = load_prior_network(path, self.genes, symmetric)
 
     # -- step 2: load ------------------------------------------------------
-    def load(self, lists_dir=None, expression_file=None) -> Dict[str, np.ndarray]:
-        """Load precomputed edge lists, skipping inference entirely."""
+    def load(self, lists_dir=None, expression_file=None,
+             regulators=None) -> Dict[str, np.ndarray]:
+        """Load precomputed edge lists, skipping inference entirely.
+
+        regulators: optional candidate-regulator list (e.g. TFs) for
+        directed=True, when the lists were not produced by infer(regulators=).
+        """
+        if regulators is not None:
+            self.regulators = Path(regulators).resolve()
         if expression_file is not None:
             self.genes = list(read_expression(expression_file).index)
         if self.genes is None:
@@ -272,10 +279,57 @@ class MultiGCN:
         n = len(self.genes)
 
         top_x = cfg.top_x if cfg.degree is None else min(1.0, cfg.degree / (n - 1))
+        directed = cfg.directed
+        if directed and cfg.model != "joint":
+            raise ValueError("directed=True needs model='joint'")
+        sym = cfg.symmetric and not directed
+
+        # Candidate pairs. Directed: regulator rows of the max-symmetrised
+        # scores (every row if no regulator list), so undirected and directed
+        # algorithms are read alike and only regulator -> gene pairs compete.
+        reg_idx = None
+        if directed and self.regulators is not None:
+            from .inference.native._io import read_regulators
+            reg_idx = read_regulators(self.regulators, self.genes)
+        if directed:
+            rows = np.ones(n, dtype=bool)
+            if reg_idx is not None:
+                rows[:] = False; rows[reg_idx] = True
+            cand = {}
+            for name, mat in self.matrices.items():
+                C = np.maximum(mat, mat.T); C[~rows] = 0; np.fill_diagonal(C, 0)
+                cand[name] = C
+            n_cand = int(rows.sum()) * (n - 1)
+        else:
+            cand = self.matrices
+            n_cand = n * (n - 1) // 2 if sym else n * (n - 1)
+
+        # Near-empty algorithms (a few hundred scored pairs) carry almost no
+        # ranking and drag the average down: dropped on DREAM4 and E. coli alike.
+        self.dropped = []
+        if cfg.min_coverage > 0 and len(cand) > 2:
+            for name, C in list(cand.items()):
+                nz = (np.count_nonzero(np.triu(np.maximum(C, C.T), 1)) if sym
+                      else np.count_nonzero(C) - np.count_nonzero(np.diag(C)))
+                if nz / max(n_cand, 1) < cfg.min_coverage:
+                    self.dropped.append(name)
+            if self.dropped:
+                self._log(f"  dropping near-empty: {', '.join(self.dropped)} "
+                          f"(< {cfg.min_coverage:.0%} of candidate pairs scored)")
+                cand = {a: C for a, C in cand.items() if a not in self.dropped}
+
         adjs = {}
-        for name, mat in self.matrices.items():
-            adj = top_x_percent_edges(mat, top_x, cfg.keep_weights,
-                                      symmetric=cfg.symmetric)
+        k_dir = max(1, int(round(top_x * n * (n - 1) / 2)))
+        for name, C in cand.items():
+            if directed:                   # same edge budget as the undirected graph
+                flat = C.ravel()
+                kk = min(k_dir, int(np.count_nonzero(flat)))
+                idx = np.argpartition(flat, -kk)[-kk:]
+                i, j = np.unravel_index(idx, C.shape)
+                adjs[name] = sparse.csr_matrix((np.ones(len(i), np.float32), (i, j)), shape=C.shape)
+                self._log(f"  {name:<14} input edges {len(i)}")
+                continue
+            adj = top_x_percent_edges(C, top_x, cfg.keep_weights, symmetric=cfg.symmetric)
             self._log(f"  {name:<14} input density {density(adj)*100:5.2f}%")
             # the joint model only needs the edge list; a dense float n x n per
             # algorithm is 2.4 GB for 15 algorithms at 4,511 genes
@@ -298,7 +352,8 @@ class MultiGCN:
                     adjs, epochs=cfg.epochs, lr=cfg.lr,
                     weight_decay=cfg.weight_decay, dim=cfg.embedding_dim,
                     num_bases=cfg.joint_bases, dropout=cfg.dropout,
-                    seed=seed, device=cfg.device)
+                    seed=seed, device=cfg.device,
+                    directed=directed, regulators=reg_idx)
                 if mean is None:
                     mean = run
                 else:
@@ -324,16 +379,18 @@ class MultiGCN:
                             dropout=cfg.dropout, seed=seed, device=cfg.device))
                     self.reconstructions[name][dec] = runs
 
-        self.weights = (agreement_weights(self.matrices, cfg.agreement_power,
-                                          symmetric=cfg.symmetric)
+        self.weights = (agreement_weights(cand, cfg.agreement_power, symmetric=sym)
                         if cfg.fusion_weights == "agreement" else None)
         total = sum(len(r) for d in self.reconstructions.values() for r in d.values())
         self._log(f"  fusing {total} reconstructions ({cfg.fusion_weights} weights"
                   f"{f', {cfg.input_blend:.0%} rank-average blend' if cfg.input_blend else ''})")
         self.model_output = fuse(self.reconstructions, self.weights)
-        self.fused = blend_with_inputs(self.model_output, self.matrices,
+        self.fused = blend_with_inputs(self.model_output, cand,
                                        cfg.input_blend, self.weights,
-                                       symmetric=cfg.symmetric)
+                                       symmetric=sym)
+        if directed and reg_idx is not None:      # only regulator rows are predictions
+            keep = np.zeros(n, dtype=bool); keep[reg_idx] = True
+            self.fused[~keep] = 0.0
         return self.fused
 
     # -- step 7: optional extraction --------------------------------------

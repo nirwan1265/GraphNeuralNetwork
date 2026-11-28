@@ -92,6 +92,8 @@ def train_joint(
     seed: Optional[int] = None,
     device: Optional[str] = None,
     verbose: bool = False,
+    directed: bool = False,
+    regulators=None,
 ) -> Dict[str, np.ndarray]:
     """
     Train ONE multi-relational GAE over every algorithm's graph.
@@ -103,6 +105,13 @@ def train_joint(
 
     Returns {name: dense reconstruction under that algorithm's decoder,
     min-max scaled to [0, 1]}.
+
+    directed=True: adjacencies are regulator -> target (row -> column). Every
+    gene gets a regulator vector and a target vector, message passing uses one
+    edge type per direction per algorithm, and pairs are scored
+    regulator -> target. With regulators (gene indices, e.g. TFs), negatives
+    are drawn from regulator -> gene pairs only and only regulator rows are
+    scored - the training task then matches the evaluation.
 
     Defaults are the DREAM4-validated settings. Longer training and larger
     embeddings lower the loss but lower AUPR too (1200 epochs / dim 64: loss
@@ -118,23 +127,29 @@ def train_joint(
     names = list(adjacencies)
     n = next(iter(adjacencies.values())).shape[0]
     pos, src, dst, typ = [], [], [], []
+    R = len(names)
     for r, name in enumerate(names):
         A = adjacencies[name]
         if hasattr(A, "tocoo"):                       # scipy.sparse
-            A = A.tocoo(); keep = A.col > A.row
+            A = A.tocoo()
+            keep = (A.col != A.row) if directed else (A.col > A.row)
             i, j = A.row[keep], A.col[keep]
         else:
-            i, j = np.nonzero(np.triu(A, 1))
+            i, j = np.nonzero(A if directed else np.triu(A, 1))
+            keep = i != j; i, j = i[keep], j[keep]
         if len(i) == 0:
             raise ValueError(f"{name}: empty input topology")
         pos.append(torch.tensor(np.vstack([i, j]), dtype=torch.long, device=device))
-        src += [i, j]; dst += [j, i]; typ.append(np.full(2 * len(i), r))
+        src += [i, j]; dst += [j, i]
+        typ.append(np.r_[np.full(len(i), r), np.full(len(i), r + R if directed else r)])
     edge_index = torch.tensor(np.vstack([np.concatenate(src), np.concatenate(dst)]),
                               dtype=torch.long, device=device)
     edge_type = torch.tensor(np.concatenate(typ), dtype=torch.long, device=device)
 
-    R = len(names)
-    encoder = JointEncoder(n, R, dim, num_bases, dropout).to(device)
+    encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
+                           n_roles=2 if directed else 1).to(device)
+    reg = (torch.tensor(sorted(regulators), dtype=torch.long, device=device)
+           if directed and regulators is not None else None)
     decoder = DistMultDecoder(R, dim).to(device)
     params = list(encoder.parameters()) + list(decoder.parameters())
     opt = torch.optim.Adam(params, lr=lr, weight_decay=weight_decay)
@@ -144,11 +159,17 @@ def train_joint(
     for epoch in range(epochs):
         encoder.train(); opt.zero_grad()
         z = encoder(x, edge_index, edge_type)
+        zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         loss = 0.0
         for r in range(R):
             p = pos[r]
-            neg = torch.randint(0, n, (2, negatives * p.shape[1]), device=device)
-            lp, ln = decoder(z, p, r), decoder(z, neg, r)
+            m = negatives * p.shape[1]
+            if reg is not None:
+                neg = torch.stack([reg[torch.randint(0, len(reg), (m,), device=device)],
+                                   torch.randint(0, n, (m,), device=device)])
+            else:
+                neg = torch.randint(0, n, (2, m), device=device)
+            lp, ln = decoder(zs, p, r, zt), decoder(zs, neg, r, zt)
             loss = loss + bce(lp, torch.ones_like(lp)) + bce(ln, torch.zeros_like(ln))
         loss = loss / R
         loss.backward(); opt.step()
@@ -157,11 +178,20 @@ def train_joint(
 
     encoder.eval()
     out = {}
+    rows = None
+    if directed and regulators is not None:
+        rows = np.zeros(n, dtype=bool); rows[list(regulators)] = True
     with torch.no_grad():
         z = encoder(x, edge_index, edge_type)
+        zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         for r, name in enumerate(names):          # one n x n matrix at a time
-            s = decoder.forward_relation(z, r).cpu().numpy().astype(np.float32)
-            lo, hi = float(s.min()), float(s.max())
+            s = decoder.forward_relation(zs, r, zt).cpu().numpy().astype(np.float32)
+            np.fill_diagonal(s, np.nan)
+            ref = s[rows] if rows is not None else s
+            lo, hi = float(np.nanmin(ref)), float(np.nanmax(ref))
             s -= lo; s /= (hi - lo + 1e-12)
+            np.fill_diagonal(s, 0.0)
+            if rows is not None:
+                s[~rows] = 0.0
             out[name] = s
     return out

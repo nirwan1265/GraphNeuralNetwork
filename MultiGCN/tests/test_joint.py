@@ -60,3 +60,27 @@ def test_pipeline_runs_joint_end_to_end(lists_dir, expression):
     assert out.shape == (20, 20) and np.allclose(out, out.T)
     assert set(m.reconstructions) == {"CLR", "ARACNE"}
     assert abs(sum(m.weights.values()) - 1) < 1e-9
+
+
+def test_directed_scores_only_regulator_rows():
+    _, views = _views()
+    regs = [0, 1, 2, 12, 13]
+    directed = {k: np.triu(v) for k, v in views.items()}       # treat as row -> column
+    out = train_joint(directed, epochs=20, seed=0, directed=True, regulators=regs)
+    for m in out.values():
+        rows = np.flatnonzero(m.sum(axis=1) > 0)
+        assert set(rows) <= set(regs)
+        assert np.allclose(np.diag(m), 0) and m.max() <= 1 and m.min() >= 0
+        assert not np.allclose(m, m.T)                           # direction is kept
+
+
+def test_pipeline_drops_near_empty_algorithms(lists_dir, expression, tmp_path):
+    import pandas as pd
+    from multigcn import MultiGCN
+    d = lists_dir
+    df = pd.read_csv(d / "GRN_CLR.csv", header=None).sort_values(2, ascending=False)
+    df.head(5).to_csv(d / "GRN_PEARSON.csv", header=False, index=False)   # near-empty
+    m = MultiGCN(methods=["CLR", "ARACNE", "PEARSON"], epochs=5, iterations=1, verbose=False)
+    m.load(d, expression_file=expression)
+    m.fit_predict()
+    assert "PEARSON" in m.dropped and "PEARSON" not in m.weights

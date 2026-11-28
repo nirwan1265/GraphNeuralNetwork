@@ -39,11 +39,12 @@ class JointEncoder(nn.Module):
     """Two R-GCN layers, n -> 2*dim -> dim, ReLU + dropout in between."""
 
     def __init__(self, num_nodes: int, num_relations: int, dim: int = 16,
-                 num_bases: int = 8, dropout: float = 0.01):
+                 num_bases: int = 8, dropout: float = 0.01, n_roles: int = 1):
+        """n_roles=2: the output is [regulator vector | target vector] per gene."""
         super().__init__()
         nb = num_bases if num_bases and num_bases < num_relations else None
         self.conv1 = RGCNConv(num_nodes, 2 * dim, num_relations, num_bases=nb)
-        self.conv2 = RGCNConv(2 * dim, dim, num_relations, num_bases=nb)
+        self.conv2 = RGCNConv(2 * dim, n_roles * dim, num_relations, num_bases=nb)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index, edge_type):
@@ -55,21 +56,29 @@ class JointEncoder(nn.Module):
 
 
 class DistMultDecoder(nn.Module):
-    """One diagonal relation vector per algorithm, initialised near ones."""
+    """
+    One diagonal relation vector per algorithm, initialised near ones.
+
+    Called with one embedding (z) the score is symmetric. Called with separate
+    regulator and target embeddings (z_src, z_dst) it scores i -> j:
+    s_r(i, j) = sigmoid(sum_k z_src_ik * R_rk * z_dst_jk).
+    """
 
     def __init__(self, num_relations: int, dim: int = 16, init_noise: float = 0.01):
         super().__init__()
         self.rel = nn.Parameter(torch.ones(num_relations, dim)
                                 + init_noise * torch.randn(num_relations, dim))
 
-    def forward(self, z, edge_index, relation: int):
+    def forward(self, z, edge_index, relation: int, z_dst=None):
         """Logits for the given pairs under one relation."""
-        return (z[edge_index[0]] * self.rel[relation] * z[edge_index[1]]).sum(-1)
+        z_dst = z if z_dst is None else z_dst
+        return (z[edge_index[0]] * self.rel[relation] * z_dst[edge_index[1]]).sum(-1)
 
     def forward_all(self, z):
         """Probabilities for every pair under every relation: (R, n, n)."""
         return torch.sigmoid(torch.einsum("ik,rk,jk->rij", z, self.rel, z))
 
-    def forward_relation(self, z, relation: int):
+    def forward_relation(self, z, relation: int, z_dst=None):
         """Probabilities for every pair under one relation: (n, n)."""
-        return torch.sigmoid((z * self.rel[relation]) @ z.t())
+        z_dst = z if z_dst is None else z_dst
+        return torch.sigmoid((z * self.rel[relation]) @ z_dst.t())

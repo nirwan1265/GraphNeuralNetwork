@@ -28,6 +28,12 @@ class Config:
                                     # graph; overrides top_x when set
                                     # (top_x = degree / (n - 1)). Use for large
                                     # networks: 10% of 4,511 genes is 1M edges.
+    directed: bool = False          # joint model only: regulator and target
+                                    # roles, pairs scored regulator -> target.
+                                    # Uses the regulator list (TFs) when given.
+    min_coverage: float = 0.10      # drop an algorithm that scores fewer than
+                                    # this fraction of candidate pairs above
+                                    # zero (ARACNE, C3NET: a few hundred pairs)
     model: str = "joint"
     joint_bases: int = 8            # relations share this many weight bases
     hidden: int = 16
