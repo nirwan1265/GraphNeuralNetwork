@@ -91,11 +91,21 @@ def main():
     if K not in ("sqrt", "all"):
         K = int(K)
 
+    regulators = "all"
+    if params.get("regulators"):
+        with open(params["regulators"]) as fh:
+            toks = {l.strip().split("\t")[0].split(",")[0].strip().strip('"') for l in fh}
+        regulators = [g for g in gene_names if g in toks]
+        if not regulators:
+            sys.exit(f"none of the regulators in {params['regulators']} are in the data")
+        print(f"  {len(regulators)} candidate regulators")
+
+    nthreads = int(params.get("nthreads", 0)) or (os.cpu_count() or 1)
     VIM = dynGENIE3(
         TS_data, time_points, alpha=alpha, SS_data=SS_data,
-        gene_names=gene_names, tree_method=params.get("tree_method", "RF"),
-        K=K, ntrees=int(params.get("ntrees", 1000)),
-        nthreads=int(params.get("nthreads", 1)),
+        gene_names=gene_names, regulators=regulators,
+        tree_method=params.get("tree_method", "RF"),
+        K=K, ntrees=int(params.get("ntrees", 1000)), nthreads=nthreads,
     )[0]
 
     rows = [(gene_names[i], gene_names[j], float(VIM[i, j]))
