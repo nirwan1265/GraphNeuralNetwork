@@ -36,9 +36,21 @@ EFETCH = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
           "db=nuccore&id={acc}&rettype=gbwithparts&retmode=text")
 
 
+CACHE = None        # set by main(): downloads are kept here and reused
+
+
 def _get(url: str) -> str:
+    import hashlib, os
+    if CACHE:
+        os.makedirs(CACHE, exist_ok=True)
+        f = os.path.join(CACHE, hashlib.md5(url.encode()).hexdigest() + ".txt")
+        if os.path.exists(f):
+            return open(f).read()
     with urllib.request.urlopen(url, timeout=300) as r:
-        return r.read().decode()
+        text = r.read().decode()
+    if CACHE:
+        open(f, "w").write(text)
+    return text
 
 
 def read_gene_names(path):
@@ -88,13 +100,11 @@ def promoter_sequences(accession: str, upstream: int = 500) -> dict:
     return out
 
 
+DEVICE = "cpu"      # set by --device; MPS (Apple GPU) crashes some torch builds
+
+
 def _device():
-    import torch
-    if torch.cuda.is_available():
-        return "cuda"
-    if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
-        return "mps"
-    return "cpu"
+    return DEVICE
 
 
 def _esm_mean(model, alphabet, seqs, batch=8, layer=None, device="cpu"):
@@ -220,7 +230,15 @@ def main(argv=None):
     ap.add_argument("--proteome", default="UP000000625")
     ap.add_argument("--genome-accession", default="NC_000913.3")
     ap.add_argument("--upstream", type=int, default=500)
+    ap.add_argument("--device", default="cpu", choices=["cpu", "mps", "cuda"],
+                    help="cpu (default). mps = Apple GPU: faster, but crashes "
+                         "some torch builds with a segmentation fault.")
     a = ap.parse_args(argv)
+    global DEVICE, CACHE
+    DEVICE = a.device
+    CACHE = a.out + ".cache"
+    import torch
+    torch.set_num_threads(max(1, (__import__("os").cpu_count() or 2) - 1))
 
     ids, names = read_gene_names(a.gene_names)
     print(f"{len(ids)} genes; downloading proteome {a.proteome} ...", flush=True)
@@ -233,7 +251,13 @@ def main(argv=None):
     hd = np.array([n.lower() in prom for n in names])
     print(f"matched: protein {hp.sum()}/{len(ids)}, promoter {hd.sum()}/{len(ids)}", flush=True)
 
-    P = embed_proteins([prot[n.lower()] for n, h in zip(names, hp) if h])
+    import os
+    ckpt = a.out + ".protein.npy"           # survives a crash in the DNA step
+    if os.path.exists(ckpt):
+        P = np.load(ckpt); print(f"  protein embeddings reused from {ckpt}")
+    else:
+        P = embed_proteins([prot[n.lower()] for n, h in zip(names, hp) if h])
+        np.save(ckpt, P)
     D, dna_model = embed_dna([prom[n.lower()] for n, h in zip(names, hd) if h])
     protein = np.zeros((len(ids), P.shape[1]), np.float32); protein[hp] = P
     promoter = np.zeros((len(ids), D.shape[1]), np.float32); promoter[hd] = D
