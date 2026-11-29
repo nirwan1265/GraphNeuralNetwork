@@ -637,7 +637,7 @@ from .inference.native import specs as _native_specs  # noqa: E402,F401
 # NONLINEARODES (~10 n / log10 n boosted trees per target).
 SLOW = {"TIGRESS", "BC3NET", "BNLEARN", "MEOMI", "JUMP3", "SWING", "NARROMI",
         "GRNVBEM", "CMI2NI", "PCACMI", "LOCPCACMI", "G1DBN",
-        "PIDC", "PUC", "GLASSO", "PLSNET", "NONLINEARODES"}
+        "PIDC", "PUC", "GLASSO", "PLSNET", "NONLINEARODES", "RSNET"}
 for _n in SLOW & set(ALGORITHMS):
     from dataclasses import replace as _replace
     ALGORITHMS[_n] = _replace(ALGORITHMS[_n], slow=True)
@@ -646,7 +646,7 @@ DEFAULT_METHODS: List[str] = [n for n, s in ALGORITHMS.items() if not s.slow]
 
 # Algorithms that restrict their predictors to infer(regulators=...).
 REGULATOR_AWARE = {"GENIE3_RF", "GENIE3_ET", "GRNBOOST2", "ELASTICNET", "PORTIA",
-                   "DYNGENIE3"}
+                   "DYNGENIE3", "PLSNET", "NONLINEARODES"}
 
 
 def resolve(methods=None, all_methods: bool = False,

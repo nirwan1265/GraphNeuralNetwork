@@ -17,8 +17,10 @@ def _split_counts_sklearn(model, n_features):
     return counts / s if s > 0 else counts
 
 
-def _boost_target(X, j, n_estimators, max_depth, learning_rate, tree_method, seed):
-    others = np.r_[0:j, j + 1:X.shape[1]]
+def _boost_target(X, j, n_estimators, max_depth, learning_rate, tree_method, seed,
+                  candidates=None):
+    others = (np.r_[0:j, j + 1:X.shape[1]] if candidates is None
+              else np.array([c for c in candidates if c != j]))
     y = X[:, j]
     sd = y.std()
     y = y / sd if sd > 1e-12 else y
@@ -47,7 +49,8 @@ def _boost_target(X, j, n_estimators, max_depth, learning_rate, tree_method, see
 
 def nonlinearodes(X: np.ndarray, n_estimators: int = 0, max_depth: int = 5,
                   learning_rate: float = 0.1, tree_method: str = "exact",
-                  seed: int = 777, n_jobs: int = -1, **_) -> np.ndarray:
+                  seed: int = 777, n_jobs: int = -1, regulators=None,
+                  **_) -> np.ndarray:
     """
     Boosted-tree regulator importance - NONLINEARODES as benchmarked by GENECI.
 
@@ -70,11 +73,12 @@ def nonlinearodes(X: np.ndarray, n_estimators: int = 0, max_depth: int = 5,
     other method. Irrelevant for undirected scoring, matters for directed.
     """
     n = X.shape[1]
-    if n_estimators <= 0:
-        n_estimators = max(10, round(n * 10 / math.log10(max(n, 10))))
+    n_pred = n if regulators is None else len(regulators)
+    if n_estimators <= 0:          # GENECI's rule, on the number of predictors
+        n_estimators = max(10, round(n_pred * 10 / math.log10(max(n_pred, 10))))
     cols = Parallel(n_jobs=n_jobs)(
         delayed(_boost_target)(X, j, n_estimators, max_depth, learning_rate,
-                               tree_method, seed + j)
+                               tree_method, seed + j, regulators)
         for j in range(n))
     S = np.column_stack(cols)
     np.fill_diagonal(S, 0.0)

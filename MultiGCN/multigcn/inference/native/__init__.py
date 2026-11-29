@@ -52,7 +52,7 @@ NATIVE: Dict[str, NativeAlgorithm] = {
 
 
 # Algorithms that can restrict their predictors to a regulator list.
-REGULATOR_AWARE = {"ELASTICNET", "PORTIA"}
+REGULATOR_AWARE = {"ELASTICNET", "PORTIA", "PLSNET", "NONLINEARODES"}
 
 
 def infer(name: str, expression=None, time_series=None, knockouts=None,
