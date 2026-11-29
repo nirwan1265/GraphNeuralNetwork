@@ -97,7 +97,38 @@ def _device():
     return "cpu"
 
 
+def _esm_mean(model, alphabet, seqs, batch=8, layer=None, device="cpu"):
+    """Mean ESM representation over residues (BOS/EOS/padding excluded)."""
+    import torch
+    layer = model.num_layers if layer is None else layer
+    convert = alphabet.get_batch_converter()
+    out = []
+    for i in range(0, len(seqs), batch):
+        chunk = [(str(k), s[:1022]) for k, s in enumerate(seqs[i:i + batch])]
+        _, _, tokens = convert(chunk)
+        with torch.no_grad():
+            rep = model(tokens.to(device), repr_layers=[layer])["representations"][layer]
+        for k, (_, s) in enumerate(chunk):
+            out.append(rep[k, 1:len(s) + 1].mean(0).float().cpu().numpy())
+        print(f"  proteins {min(i + batch, len(seqs))}/{len(seqs)}", end="\r", flush=True)
+    print()
+    return np.vstack(out)
+
+
 def embed_proteins(seqs, model_name="facebook/esm2_t12_35M_UR50D", batch=8):
+    """
+    ESM-2 mean embedding. Uses Meta's fair-esm package when installed
+    (pip install fair-esm): it does not import torchvision, which breaks
+    transformers when torch and torchvision versions disagree.
+    """
+    try:
+        import esm
+        model, alphabet = esm.pretrained.esm2_t12_35M_UR50D()
+        dev = _device()
+        model = model.to(dev).eval()
+        return _esm_mean(model, alphabet, seqs, batch, device=dev)
+    except ImportError:
+        pass
     import torch
     from transformers import AutoModel, AutoTokenizer
     dev = _device()
