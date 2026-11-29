@@ -84,3 +84,25 @@ def test_pipeline_drops_near_empty_algorithms(lists_dir, expression, tmp_path):
     m.load(d, expression_file=expression)
     m.fit_predict()
     assert "PEARSON" in m.dropped and "PEARSON" not in m.weights
+
+
+def test_joint_with_node_features():
+    _, views = _views()
+    rng = np.random.default_rng(0)
+    feats = rng.normal(size=(24, 6)).astype(np.float32)
+    for use_id in (True, False):
+        out = train_joint(views, epochs=10, seed=0, node_features=feats, use_identity=use_id)
+        assert all(m.shape == (24, 24) and 0 <= m.min() <= m.max() <= 1 for m in out.values())
+
+
+def test_load_sequence_features(tmp_path):
+    from multigcn.features.sequence import load_features
+    rng = np.random.default_rng(1)
+    ids = np.array([f"G{i}" for i in range(50)])
+    has = np.ones(50, bool); has[:5] = False
+    np.savez(tmp_path / "f.npz", ids=ids, protein=rng.normal(size=(50, 40)),
+             promoter=rng.normal(size=(50, 20)), has_protein=has, has_promoter=np.ones(50, bool))
+    F = load_features(tmp_path / "f.npz", [f"G{i}" for i in range(49, -1, -1)] + ["NOPE"], n_components=8)
+    assert F.shape == (51, 18)
+    assert (F[-1] == 0).all()                       # unknown gene: all zeros
+    assert F[45:50, 8].sum() == 0 and F[:45, 8].all()   # G4..G0 lack protein

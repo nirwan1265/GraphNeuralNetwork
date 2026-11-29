@@ -343,6 +343,16 @@ class MultiGCN:
                                  "use symmetric=True or model='separate'.")
             self._log(f"  training one joint model over {len(adjs)} algorithms "
                       f"x {cfg.iterations} seed(s)")
+            feats, use_id = None, True
+            if cfg.feature_mode != "identity":
+                if cfg.feature_mode not in ("features", "both"):
+                    raise ValueError("feature_mode must be identity, features or both")
+                if not cfg.node_features:
+                    raise ValueError(f"feature_mode={cfg.feature_mode!r} needs node_features")
+                from .features.sequence import load_features
+                feats = load_features(cfg.node_features, self.genes)
+                use_id = cfg.feature_mode == "both"
+                self._log(f"  gene features: {feats.shape[1]} columns from {cfg.node_features}")
             # Seeds are averaged as they finish: keeping every seed's R dense
             # n x n matrices does not fit in memory at thousands of genes.
             mean = None
@@ -353,7 +363,8 @@ class MultiGCN:
                     weight_decay=cfg.weight_decay, dim=cfg.embedding_dim,
                     num_bases=cfg.joint_bases, dropout=cfg.dropout,
                     seed=seed, device=cfg.device,
-                    directed=directed, regulators=reg_idx)
+                    directed=directed, regulators=reg_idx,
+                    node_features=feats, use_identity=use_id)
                 if mean is None:
                     mean = run
                 else:

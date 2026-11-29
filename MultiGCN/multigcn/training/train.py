@@ -94,6 +94,8 @@ def train_joint(
     verbose: bool = False,
     directed: bool = False,
     regulators=None,
+    node_features: Optional[np.ndarray] = None,
+    use_identity: bool = True,
 ) -> Dict[str, np.ndarray]:
     """
     Train ONE multi-relational GAE over every algorithm's graph.
@@ -146,14 +148,18 @@ def train_joint(
                               dtype=torch.long, device=device)
     edge_type = torch.tensor(np.concatenate(typ), dtype=torch.long, device=device)
 
+    feat_dim = 0 if node_features is None else node_features.shape[1]
     encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
-                           n_roles=2 if directed else 1).to(device)
+                           n_roles=2 if directed else 1, feat_dim=feat_dim,
+                           use_identity=use_identity).to(device)
     reg = (torch.tensor(sorted(regulators), dtype=torch.long, device=device)
            if directed and regulators is not None else None)
     decoder = DistMultDecoder(R, dim).to(device)
     params = list(encoder.parameters()) + list(decoder.parameters())
     opt = torch.optim.Adam(params, lr=lr, weight_decay=weight_decay)
-    x = None          # one-hot identity, handled inside RGCNConv without an n x n matrix
+    # identity input is handled inside RGCNConv; x carries only real features
+    x = (None if node_features is None else
+         torch.tensor(np.asarray(node_features, dtype=np.float32), device=device))
     bce = torch.nn.functional.binary_cross_entropy_with_logits
 
     for epoch in range(epochs):

@@ -150,6 +150,37 @@ def embed_dna(seqs, model_name="InstaDeepAI/nucleotide-transformer-v2-50m-multi-
         return X, "4-mer frequencies"
 
 
+def load_features(path, genes, n_components: int = 32) -> np.ndarray:
+    """
+    Gene feature matrix (len(genes) x F) from a .npz written by main().
+
+    Each block (protein, promoter) is standardised over the genes that have it,
+    reduced to n_components by PCA, and zeroed for genes without it; one 0/1
+    column per block marks which genes have it.
+    """
+    from sklearn.decomposition import PCA
+    d = np.load(path, allow_pickle=False)
+    pos = {g: i for i, g in enumerate(d["ids"].astype(str))}
+    rows = np.array([pos.get(g, -1) for g in genes])
+    blocks = []
+    for name in ("protein", "promoter"):
+        if name not in d:
+            continue
+        X, has = d[name].astype(np.float64), d[f"has_{name}"].astype(bool)
+        out = np.zeros((len(genes), n_components + 1), np.float32)
+        ok = (rows >= 0) & np.where(rows >= 0, has[np.clip(rows, 0, None)], False)
+        if ok.sum() > n_components:
+            Z = X[rows[ok]]
+            Z = (Z - Z.mean(0)) / (Z.std(0) + 1e-8)
+            Z = PCA(n_components, random_state=0).fit_transform(Z)
+            out[ok, :n_components] = Z / (Z.std(0) + 1e-8)
+        out[ok, n_components] = 1.0
+        blocks.append(out)
+    if not blocks:
+        raise ValueError(f"{path}: no protein or promoter block")
+    return np.hstack(blocks)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--gene-names", required=True,

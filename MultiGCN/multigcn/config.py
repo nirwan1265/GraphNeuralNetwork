@@ -34,6 +34,10 @@ class Config:
     min_coverage: float = 0.10      # drop an algorithm that scores fewer than
                                     # this fraction of candidate pairs above
                                     # zero (ARACNE, C3NET: a few hundred pairs)
+    node_features: Optional[str] = None   # .npz from multigcn.features.sequence
+    feature_mode: str = "identity"  # joint model input: "identity" (one-hot per
+                                    # gene), "features" (node_features only) or
+                                    # "both"
     model: str = "joint"
     joint_bases: int = 8            # relations share this many weight bases
     hidden: int = 16

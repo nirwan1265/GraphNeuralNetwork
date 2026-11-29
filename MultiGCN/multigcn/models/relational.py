@@ -39,20 +39,36 @@ class JointEncoder(nn.Module):
     """Two R-GCN layers, n -> 2*dim -> dim, ReLU + dropout in between."""
 
     def __init__(self, num_nodes: int, num_relations: int, dim: int = 16,
-                 num_bases: int = 8, dropout: float = 0.01, n_roles: int = 1):
-        """n_roles=2: the output is [regulator vector | target vector] per gene."""
+                 num_bases: int = 8, dropout: float = 0.01, n_roles: int = 1,
+                 feat_dim: int = 0, use_identity: bool = True):
+        """
+        n_roles=2: the output is [regulator vector | target vector] per gene.
+        feat_dim > 0: genes also have a feature vector (e.g. sequence
+        embeddings), read by its own first-layer convolution; use_identity
+        keeps the per-gene one-hot input alongside it (or alone, the default).
+        """
         super().__init__()
+        if not use_identity and feat_dim <= 0:
+            raise ValueError("need identity input, features, or both")
         nb = num_bases if num_bases and num_bases < num_relations else None
-        self.conv1 = RGCNConv(num_nodes, 2 * dim, num_relations, num_bases=nb)
+        self.conv1 = (RGCNConv(num_nodes, 2 * dim, num_relations, num_bases=nb)
+                      if use_identity else None)
+        self.conv1_feat = (RGCNConv(feat_dim, 2 * dim, num_relations, num_bases=nb)
+                           if feat_dim > 0 else None)
         self.conv2 = RGCNConv(2 * dim, n_roles * dim, num_relations, num_bases=nb)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index, edge_type):
-        """x=None means one-hot identity features: RGCNConv then indexes its
-        weights directly instead of multiplying by an n x n identity matrix -
-        the same model, but O(n) instead of O(n^2) work in the first layer."""
-        x = self.dropout(F.relu(self.conv1(x, edge_index, edge_type)))
-        return self.conv2(x, edge_index, edge_type)
+        """x: gene features (n x feat_dim) or None. The identity branch passes
+        None to RGCNConv, which then indexes its weights directly instead of
+        multiplying by an n x n identity matrix."""
+        h = 0
+        if self.conv1 is not None:
+            h = h + self.conv1(None, edge_index, edge_type)
+        if self.conv1_feat is not None:
+            h = h + self.conv1_feat(x, edge_index, edge_type)
+        h = self.dropout(F.relu(h))
+        return self.conv2(h, edge_index, edge_type)
 
 
 class DistMultDecoder(nn.Module):
