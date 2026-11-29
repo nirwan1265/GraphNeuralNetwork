@@ -119,21 +119,34 @@ def _simpls_vip_batched(Xb: np.ndarray, Y: np.ndarray, ncomp: int,
     return dx * np.einsum("jpk,jk->jp", W ** 2, pct_y) / denom[:, None]
 
 
-def _plsnet_rounds(X, n_rounds, ncomp, seed):
+def _plsnet_rounds(X, n_rounds, ncomp, seed, regulators=None, chunk=128):
+    """
+    regulators: optional predictor indices (e.g. TFs). Targets are processed in
+    chunks so memory is chunk x samples x predictors, not genes^2 x samples.
+    """
     rng = np.random.default_rng(seed)
     N, p = X.shape
-    total = np.zeros((p, p))                         # [target, regulator]
-    diag = np.arange(p)
+    reg = np.arange(p) if regulators is None else np.asarray(regulators)
+    pos = {g: k for k, g in enumerate(reg)}
+    total = np.zeros((p, len(reg)))                  # [target, regulator]
     for _ in range(n_rounds):
         Zb = _zscore_ddof1(X[rng.integers(0, N, N)])
-        Xb = np.broadcast_to(Zb, (p, N, p)).copy()
-        Xb[diag, :, diag] = 0.0          # target j never predicts itself
-        total += _simpls_vip_batched(Xb, Zb.T, ncomp, dx=p - 1)
+        R = Zb[:, reg]
+        for start in range(0, p, chunk):
+            tg = np.arange(start, min(start + chunk, p))
+            Xb = np.broadcast_to(R, (len(tg), N, len(reg))).copy()
+            for k, j in enumerate(tg):               # target j never predicts itself
+                if j in pos:
+                    Xb[k, :, pos[j]] = 0.0
+            dx = len(reg) - np.isin(tg, reg).astype(int)
+            vip = _simpls_vip_batched(Xb, Zb[:, tg].T, ncomp, dx=1)
+            total[tg] += vip * dx[:, None]
     return total
 
 
 def plsnet(X: np.ndarray, n_components: int = 5, n_iter: int = 1000,
-           seed: int = 777, n_jobs: int = -1, **_) -> np.ndarray:
+           seed: int = 777, n_jobs: int = -1, regulators=None,
+           **_) -> np.ndarray:
     """
     PLSNET: bootstrap-aggregated PLS variable importance (VIP).
 
@@ -149,11 +162,16 @@ def plsnet(X: np.ndarray, n_components: int = 5, n_iter: int = 1000,
     seeds = np.random.SeedSequence(seed).spawn(len(chunks))
 
     parts = Parallel(n_jobs=workers)(
-        delayed(_plsnet_rounds)(X, len(c), n_components, s.generate_state(1)[0])
+        delayed(_plsnet_rounds)(X, len(c), n_components, s.generate_state(1)[0],
+                                regulators)
         for c, s in zip(chunks, seeds) if len(c))
-    vim = sum(parts).T                               # [regulator, target]
+    sub = sum(parts).T                               # [regulator, target]
 
-    theta = vim.var(axis=1, ddof=1)
-    vim = vim * theta[:, None]
+    theta = sub.var(axis=1, ddof=1)
+    sub = sub * theta[:, None]
+    p = X.shape[1]
+    reg = np.arange(p) if regulators is None else np.asarray(regulators)
+    vim = np.zeros((p, p))
+    vim[reg] = sub
     np.fill_diagonal(vim, 0.0)
     return vim
