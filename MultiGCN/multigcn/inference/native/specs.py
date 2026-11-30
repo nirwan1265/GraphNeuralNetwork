@@ -149,6 +149,24 @@ _native("KO_ZSCORE", "perturbation", DataRequirement.KNOCKOUT, "ko_zscore", {
             "Needs infer(knockouts=...).")
 
 
+# --- stability selection / ANOVA -----------------------------------------------
+_native("TIGRESS_LITE", "regression", _SS, "tigresslite", {
+    "n_runs": ParamSpec("n_runs", 50, int, minimum=2,
+                        help="Random sample halves (TIGRESS used 1000)."),
+    "n_steps": ParamSpec("n_steps", 5, int, minimum=1, help="LARS steps L."),
+    "alpha": ParamSpec("alpha", 0.2, float, minimum=0.0, maximum=1.0,
+                       help="Randomised-lasso weights drawn from [alpha, 1]."),
+    "seed": _SEED, "n_jobs": _JOBS,
+}, "scikit-learn (lars_path_gram)",
+   "TIGRESS (stability selection with randomised LARS), Gram-matrix form so it "
+   "runs at thousands of genes. Takes infer(regulators=...).")
+
+_native("ANOVA", "anova", _SS, "anova", {
+    "n_bins": ParamSpec("n_bins", 0, int, minimum=0, help="0 = N^(1/3)."),
+}, "numpy", "eta^2 of each gene grouped by a regulator's expression level "
+            "(ANOVerence-style): non-linear dependence. Takes infer(regulators=...).")
+
+
 NATIVE_NAMES = ["PEARSON", "WGCNA", "GLASSO", "ELASTICNET", "PLSNET",
                 "NONLINEARODES", "PIDC", "PUC", "SINCERITIES", "SCODE",
-                "PORTIA", "KO_ZSCORE"]
+                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA"]

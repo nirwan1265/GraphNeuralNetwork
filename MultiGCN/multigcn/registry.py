@@ -646,7 +646,8 @@ DEFAULT_METHODS: List[str] = [n for n, s in ALGORITHMS.items() if not s.slow]
 
 # Algorithms that restrict their predictors to infer(regulators=...).
 REGULATOR_AWARE = {"GENIE3_RF", "GENIE3_ET", "GRNBOOST2", "ELASTICNET", "PORTIA",
-                   "DYNGENIE3", "PLSNET", "NONLINEARODES"}
+                   "DYNGENIE3", "PLSNET", "NONLINEARODES", "TIGRESS_LITE",
+                   "ANOVA", "INFERELATOR"}
 
 
 def resolve(methods=None, all_methods: bool = False,

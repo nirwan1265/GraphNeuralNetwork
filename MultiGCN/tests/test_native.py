@@ -29,6 +29,7 @@ FAST = {
     "ELASTICNET": {"n_jobs": 1},
     "SINCERITIES": {"n_lambdas": 5, "n_jobs": 1},
     "SCODE": {"n_runs": 3, "n_iter": 30},
+    "TIGRESS_LITE": {"n_runs": 20, "n_jobs": 1},
 }
 
 

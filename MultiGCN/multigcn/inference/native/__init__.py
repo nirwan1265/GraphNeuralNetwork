@@ -25,6 +25,7 @@ from .dynamics import scode, sincerities
 from .graphical import glasso
 from .information import pidc, puc
 from .perturbation import ko_zscore, portia
+from .stability import anova_eta, tigress_lite
 from .regression import elasticnet, plsnet
 from .trees import nonlinearodes
 
@@ -48,11 +49,14 @@ NATIVE: Dict[str, NativeAlgorithm] = {
     "SCODE": NativeAlgorithm(scode, True),
     "PORTIA": NativeAlgorithm(portia, False, "optional"),
     "KO_ZSCORE": NativeAlgorithm(ko_zscore, False, "required"),
+    "TIGRESS_LITE": NativeAlgorithm(tigress_lite, False),
+    "ANOVA": NativeAlgorithm(anova_eta, False),
 }
 
 
 # Algorithms that can restrict their predictors to a regulator list.
-REGULATOR_AWARE = {"ELASTICNET", "PORTIA", "PLSNET", "NONLINEARODES"}
+REGULATOR_AWARE = {"ELASTICNET", "PORTIA", "PLSNET", "NONLINEARODES",
+                   "TIGRESS_LITE", "ANOVA"}
 
 
 def infer(name: str, expression=None, time_series=None, knockouts=None,
