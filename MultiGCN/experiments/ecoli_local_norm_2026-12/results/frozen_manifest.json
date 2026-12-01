@@ -1,0 +1,93 @@
+{
+ "sha256": {
+  "E1 global rank-average": "76a14a7b0a09bc66c535da704a908a071aa7eca5cbf7f2d7aaf341505609ddd0",
+  "E2 target-specific rank-average": "fdec421aec87d6914155fe132fbdf82f8d0210e0eb7d3f454c4383abcda204ca",
+  "E3 TF-specific rank-average": "97b468c6f10ae8a14c1adee3972f6fd534cfe7d7083a60b076e4f65010fa03f8",
+  "E4 global + local rank-average": "8fe888fbd2ea4e4121f2de41d6b63f1b69a0e4742576f98ef4d58f62e8f2dc88",
+  "E0 vote (global)": "f648d9d43d3c91e92b5f9dcc506ee01c07dd90660f8d845fe6f9f7164adac2fb",
+  "E5 vote (global + local)": "67c0465eb1fd03d3424ef43e9d6b0b2e530e5aa3da044149ffddbf71835e65b6",
+  "E6 R-GCN, global top-k | model alone": "d307a2f692f47c93b5f6d393702ec67b185c0a313e3bca68461a8a24a823e7c5",
+  "E6 R-GCN, global top-k | pipeline": "104dcdd4cbf6ece8d1f9d925cec31f260f6614549bf1cc4d2f465e2fa4b29dc1",
+  "E7 R-GCN, top regulator per target | model alone": "7da2ef832aeaa53ca39360259c0065470910802bcfcc6c7a6f8585de5b736e7a",
+  "E7 R-GCN, top regulator per target | pipeline": "6b8fdf9d7f53da304115f9ef21a6a078c9ed3918453c4e8dcd72857f58aa2c5e",
+  "E8 R-GCN, half global + per target | model alone": "2c4c4db5714f8703a20d2b7192605fe9655ede6a6ba15eb592666afd3a99f73f",
+  "E8 R-GCN, half global + per target | pipeline": "b0f1e041349065776e48965dbcb24f0f2e3a1d29a84d1fd5e791054ba34e23c1"
+ },
+ "graphs": {
+  "E6 R-GCN, global top-k": {
+   "edges_per_alg": [
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511
+   ],
+   "distinct_targets_mean": 1957.611111111111,
+   "distinct_tfs_mean": 231.05555555555554,
+   "minutes": 3.9
+  },
+  "E7 R-GCN, top regulator per target": {
+   "edges_per_alg": [
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511
+   ],
+   "distinct_targets_mean": 4511.0,
+   "distinct_tfs_mean": 295.8333333333333,
+   "minutes": 3.9
+  },
+  "E8 R-GCN, half global + per target": {
+   "edges_per_alg": [
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511,
+    4511
+   ],
+   "distinct_targets_mean": 3505.8333333333335,
+   "distinct_tfs_mean": 263.44444444444446,
+   "minutes": 3.7
+  }
+ }
+}
