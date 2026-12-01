@@ -1,0 +1,49 @@
+method,reference,budget,true_gained,true_lost,false_added,false_removed,net_TP
+"GCN model only, context 2",raw rank-average (agreement),100,31,22,18,27,9
+"GCN model only, context 2",raw rank-average (agreement),500,34,40,142,136,-6
+"GCN model only, context 2",raw rank-average (agreement),1000,32,25,336,343,7
+"GCN model only, context 2",raw rank-average (agreement),2000,80,32,791,839,48
+"pipeline (GCN + raw blend), context 2",raw rank-average (agreement),100,18,10,8,16,8
+"pipeline (GCN + raw blend), context 2",raw rank-average (agreement),500,22,20,66,68,2
+"pipeline (GCN + raw blend), context 2",raw rank-average (agreement),1000,13,7,173,179,6
+"pipeline (GCN + raw blend), context 2",raw rank-average (agreement),2000,34,15,477,496,19
+"GCN model only, context 8",raw rank-average (agreement),100,35,25,17,27,10
+"GCN model only, context 8",raw rank-average (agreement),500,31,36,141,136,-5
+"GCN model only, context 8",raw rank-average (agreement),1000,25,29,341,337,-4
+"GCN model only, context 8",raw rank-average (agreement),2000,86,33,756,809,53
+"pipeline (GCN + raw blend), context 8",raw rank-average (agreement),100,17,8,7,16,9
+"pipeline (GCN + raw blend), context 8",raw rank-average (agreement),500,23,19,64,68,4
+"pipeline (GCN + raw blend), context 8",raw rank-average (agreement),1000,12,6,166,172,6
+"pipeline (GCN + raw blend), context 8",raw rank-average (agreement),2000,31,20,444,455,11
+"GCN model only, context 16",raw rank-average (agreement),100,30,26,23,27,4
+"GCN model only, context 16",raw rank-average (agreement),500,31,41,137,127,-10
+"GCN model only, context 16",raw rank-average (agreement),1000,30,29,335,336,1
+"GCN model only, context 16",raw rank-average (agreement),2000,71,34,754,791,37
+"pipeline (GCN + raw blend), context 16",raw rank-average (agreement),100,17,11,8,14,6
+"pipeline (GCN + raw blend), context 16",raw rank-average (agreement),500,22,18,61,65,4
+"pipeline (GCN + raw blend), context 16",raw rank-average (agreement),1000,11,6,172,177,5
+"pipeline (GCN + raw blend), context 16",raw rank-average (agreement),2000,28,16,421,433,12
+"GCN model only, context 2","raw vote (top 4,511 each)",100,30,25,13,18,5
+"GCN model only, context 2","raw vote (top 4,511 each)",500,5,51,142,96,-46
+"GCN model only, context 2","raw vote (top 4,511 each)",1000,9,62,259,206,-53
+"GCN model only, context 2","raw vote (top 4,511 each)",2000,16,50,560,526,-34
+"pipeline (GCN + raw blend), context 2","raw vote (top 4,511 each)",100,21,17,12,16,4
+"pipeline (GCN + raw blend), context 2","raw vote (top 4,511 each)",500,5,43,108,70,-38
+"pipeline (GCN + raw blend), context 2","raw vote (top 4,511 each)",1000,8,62,240,186,-54
+"pipeline (GCN + raw blend), context 2","raw vote (top 4,511 each)",2000,15,78,515,452,-63
+"GCN model only, context 8","raw vote (top 4,511 each)",100,33,27,12,18,6
+"GCN model only, context 8","raw vote (top 4,511 each)",500,6,51,143,98,-45
+"GCN model only, context 8","raw vote (top 4,511 each)",1000,9,73,276,212,-64
+"GCN model only, context 8","raw vote (top 4,511 each)",2000,29,58,600,571,-29
+"pipeline (GCN + raw blend), context 8","raw vote (top 4,511 each)",100,21,16,13,18,5
+"pipeline (GCN + raw blend), context 8","raw vote (top 4,511 each)",500,7,43,104,68,-36
+"pipeline (GCN + raw blend), context 8","raw vote (top 4,511 each)",1000,6,60,249,195,-54
+"pipeline (GCN + raw blend), context 8","raw vote (top 4,511 each)",2000,13,84,554,483,-71
+"GCN model only, context 16","raw vote (top 4,511 each)",100,29,29,18,18,0
+"GCN model only, context 16","raw vote (top 4,511 each)",500,7,57,143,93,-50
+"GCN model only, context 16","raw vote (top 4,511 each)",1000,11,70,281,222,-59
+"GCN model only, context 16","raw vote (top 4,511 each)",2000,18,63,634,589,-45
+"pipeline (GCN + raw blend), context 16","raw vote (top 4,511 each)",100,21,19,13,15,2
+"pipeline (GCN + raw blend), context 16","raw vote (top 4,511 each)",500,8,44,105,69,-36
+"pipeline (GCN + raw blend), context 16","raw vote (top 4,511 each)",1000,7,62,254,199,-55
+"pipeline (GCN + raw blend), context 16","raw vote (top 4,511 each)",2000,14,84,571,501,-70

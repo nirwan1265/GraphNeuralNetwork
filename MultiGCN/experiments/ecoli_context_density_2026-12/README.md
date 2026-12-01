@@ -131,3 +131,68 @@ No further sweep was run, and the objective was not changed after scoring.
 
 Large files (raw scores, per-seed outputs, frozen predictions) are kept
 outside Git in `/home/claude/dream5/ctx/`.
+
+## Diagnostics on the frozen predictions (`scripts/05_diagnostics.py`, no training)
+
+New label-free scores were computed and hashed (`results/diagnostics_frozen_sha256.json`)
+before the gold standard was read. Counts are over the top N **labelled** pairs
+(2,066 true edges in total; unlabelled pairs are never counted as false positives).
+
+**True positives at fixed budgets** (FP = N − TP, FN = 2,066 − TP):
+
+| | top 100 | 500 | 1,000 | 2,000 | AUPR |
+|---|---|---|---|---|---|
+| PORTIA (best single) | 66 | 241 | **317** | **391** | **0.122** |
+| raw vote (top 4,511 each) | 64 | 210 | 272 | 341 | 0.106 |
+| raw multi-depth agreement (d = 0.5–16) | 69 | 204 | 258 | 327 | 0.106 |
+| GCN persistence across densities | 69 | 191 | 244 | 296 | 0.095 |
+| GCN model only, context 2 / 8 / 16 | 69 / 70 / 64 | 164 / 165 / 160 | 219 / 208 / 213 | 307 / 312 / 296 | 0.088 / 0.091 / 0.084 |
+| pipeline, context 2 / 8 / 16 | 68 / 69 / 66 | 172 / 174 / 174 | 218 / 218 / 217 | 278 / 270 / 271 | 0.088 / 0.088 / 0.086 |
+| raw rank-average (agreement) | 60 | 170 | 212 | 259 | 0.080 |
+
+**Against the raw vote at 1,000 (GCN model only):** the GCN gains 9–11 true
+edges but loses 62–73, for a net 53–64 fewer TP. Against the agreement
+rank-average it is roughly even at 500–1,000 (net −5 to +7) and ahead at 2,000
+(net +37 to +53). `results/diag_gain_loss.csv`
+
+**New proposals outside the input edges are no better than chance.** At 1,000,
+the context-2 GCN puts 103 pairs outside the union of the algorithms' input
+edges; 1 is true (1%, base rate 1.1%). Almost everything it ranks highly is
+already an input edge; it re-orders them. `results/diag_inside_outside.csv`
+
+**False-positive types (top 1,000):**
+
+| | reversed true edge | indirect A→B→C | shared regulator A←B→C | any |
+|---|---|---|---|---|
+| all labelled negatives (base rate) | 0.1% | 0.7% | 5.8% | 6.3% |
+| raw vote / rank-average | 0.5 / 0.3% | 2.5 / 2.4% | 17.6 / 15.9% | 19.0 / 16.9% |
+| PORTIA | 0.7% | 3.2% | 20.5% | 23.6% |
+| GCN model only (context 2 / 8 / 16) | 0.3–0.4% | 2.7–3.3% | 16.3–17.7% | 17.3–19.1% |
+| pipeline | 0.3–0.4% | 2.8–3.2% | 15.5–15.9% | 17.0–17.4% |
+
+Errors from shared regulators and indirect paths are about 3x the base rate
+for every method. The GCN does not add more of them than the algorithms
+themselves.
+
+**Strict consensus networks (≥ 90% = ≥ 17 of 18 algorithms):**
+
+| | pairs | labelled | TP | precision (labelled) | recall |
+|---|---|---|---|---|---|
+| top k(degree 2) of ≥ 17 algorithms | 62 | 22 | 16 | 0.73 | 0.8% |
+| top k(degree 8) | 163 | 53 | 36 | 0.68 | 1.7% |
+| top k(degree 16) | 319 | 95 | 54 | 0.57 | 2.6% |
+| GCN persistence ≥ 0.9 | 77 | 17 | 14 | 0.82 | 0.7% |
+
+They are precise but tiny, about what the top 100 of a good method gives
+(WGCNA 76/100, PORTIA 66/100). As a full ranking, multi-depth agreement ties
+the vote (AUPR 0.106).
+
+**Diagnostic answers:**
+- **Is the GCN adding true edges at the cost of false ones?** No. At a fixed
+  budget it swaps true edges the vote had for false ones: net −53 to −64 TP
+  at 1,000.
+- **Are the GCN's errors more "structural" than the algorithms'?** No. Its
+  share of indirect and shared-regulator errors (17–19%) matches the raw
+  fusion and is lower than PORTIA's (24%).
+- **Does it discover anything new?** Rarely: its proposals outside the input
+  edges are true at the base rate.

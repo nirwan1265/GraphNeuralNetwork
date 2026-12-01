@@ -1,0 +1,37 @@
+method,input_edges,budget,inside,inside_TP,outside_new,outside_TP,inside_precision,outside_precision
+"GCN model only, context 2",context 2 union,100,100,69,0,0,0.69,
+"GCN model only, context 2",context 2 union,500,481,164,19,0,0.340956340956341,0.0
+"GCN model only, context 2",context 2 union,1000,897,218,103,1,0.24303232998885171,0.009708737864077669
+"GCN model only, context 2",context 2 union,2000,1503,301,497,6,0.20026613439787092,0.012072434607645875
+"pipeline (GCN + raw blend), context 2",context 2 union,100,100,68,0,0,0.68,
+"pipeline (GCN + raw blend), context 2",context 2 union,500,496,172,4,0,0.3467741935483871,0.0
+"pipeline (GCN + raw blend), context 2",context 2 union,1000,950,218,50,0,0.2294736842105263,0.0
+"pipeline (GCN + raw blend), context 2",context 2 union,2000,1492,263,508,15,0.17627345844504022,0.02952755905511811
+raw rank-average (agreement),context 2 union,100,100,60,0,0,0.6,
+raw rank-average (agreement),context 2 union,500,489,169,11,1,0.3456032719836401,0.09090909090909091
+raw rank-average (agreement),context 2 union,1000,854,210,146,2,0.2459016393442623,0.0136986301369863
+raw rank-average (agreement),context 2 union,2000,1254,237,746,22,0.18899521531100477,0.029490616621983913
+"GCN model only, context 8",context 8 union,100,100,70,0,0,0.7,
+"GCN model only, context 8",context 8 union,500,500,165,0,0,0.33,
+"GCN model only, context 8",context 8 union,1000,985,208,15,0,0.21116751269035533,0.0
+"GCN model only, context 8",context 8 union,2000,1849,309,151,3,0.1671173607355327,0.019867549668874173
+"pipeline (GCN + raw blend), context 8",context 8 union,100,100,69,0,0,0.69,
+"pipeline (GCN + raw blend), context 8",context 8 union,500,500,174,0,0,0.348,
+"pipeline (GCN + raw blend), context 8",context 8 union,1000,1000,218,0,0,0.218,
+"pipeline (GCN + raw blend), context 8",context 8 union,2000,1967,270,33,0,0.13726487036095578,0.0
+raw rank-average (agreement),context 8 union,100,100,60,0,0,0.6,
+raw rank-average (agreement),context 8 union,500,500,170,0,0,0.34,
+raw rank-average (agreement),context 8 union,1000,1000,212,0,0,0.212,
+raw rank-average (agreement),context 8 union,2000,1968,257,32,2,0.13058943089430894,0.0625
+"GCN model only, context 16",context 16 union,100,100,64,0,0,0.64,
+"GCN model only, context 16",context 16 union,500,500,160,0,0,0.32,
+"GCN model only, context 16",context 16 union,1000,992,213,8,0,0.21471774193548387,0.0
+"GCN model only, context 16",context 16 union,2000,1894,294,106,2,0.15522703273495247,0.018867924528301886
+"pipeline (GCN + raw blend), context 16",context 16 union,100,100,66,0,0,0.66,
+"pipeline (GCN + raw blend), context 16",context 16 union,500,500,174,0,0,0.348,
+"pipeline (GCN + raw blend), context 16",context 16 union,1000,1000,217,0,0,0.217,
+"pipeline (GCN + raw blend), context 16",context 16 union,2000,2000,271,0,0,0.1355,
+raw rank-average (agreement),context 16 union,100,100,60,0,0,0.6,
+raw rank-average (agreement),context 16 union,500,500,170,0,0,0.34,
+raw rank-average (agreement),context 16 union,1000,1000,212,0,0,0.212,
+raw rank-average (agreement),context 16 union,2000,2000,259,0,0,0.1295,
