@@ -227,8 +227,11 @@ specific false edges each model adds or removes.
 - **Message passing is not the cause.** The control loses the same evidence;
   the GCN is slightly better on model-only AUPR. Under the pre-agreed decision
   rule: both lose similarly, so swapping GCN for GraphSAGE or GAT is unlikely
-  to help. The shared part is the problem: a 16-dimensional embedding plus a
-  DistMult decoder trained to reconstruct binary targets.
+  to help. What the two share is the problem: the reconstruction setup (per-gene
+  embeddings, DistMult decoder, binary targets, this objective). The control
+  does **not** isolate which part; in particular it does not show that the
+  16-dimensional size is the cause, so it is no reason to enlarge the model
+  or switch encoders.
 - **Which edges move (budget 1,000, vs the raw vote):**
 
 | GCN | edges | algorithms with it as a target (median) | its reconstruction percentile in those algorithms |
@@ -261,3 +264,42 @@ share is similar between added and removed false edges.
   the whole subset.
 - Similar overall error-type shares do not show the GCN is uninvolved; the
   added-edge breakdown above is the direct check.
+
+## Vote-preserving test: GCN score only as a tie-breaker (`scripts/09_vote_tiebreak.py`)
+
+This had not been run before. Earlier "vote over raw + model" tests let the
+model outputs vote and displace pairs; this ranking cannot change the vote
+order.
+
+The rankings, highest first, were frozen and hashed before scoring (the vote
+order is checked to be preserved):
+
+- A = (raw vote count, raw mean-rank tie-breaker): the existing vote.
+- B = (raw vote count, degree-2 3-seed GCN-only ensemble, raw tie-breaker).
+- Reference = the same as B, with the no-message-passing score.
+
+No retraining, no tuning.
+
+| | AUPR | AUROC | TP@100 | TP@500 | TP@1000 | TP@2000 |
+|---|---|---|---|---|---|---|
+| A: existing vote | **0.1066** | **0.669** | 64 | 210 | 272 | 341 |
+| B: GCN as tie-breaker | 0.1023 | 0.623 | 65 | 208 | 271 | **354** |
+| reference: no message passing | 0.1031 | 0.619 | 64 | 208 | 271 | 342 |
+
+(FP = N − TP, FN = 2,066 − TP; per-budget counts in `results/tiebreak_scores.csv`.)
+
+- **Top 100–1,000:** no change (±2 true edges).
+- **Top 2,000:** B gains 25 true edges and loses 12, a net +13. This is
+  inside the lowest vote tiers, where the GCN orders 1-vote pairs slightly
+  better than the raw tie-breaker (within-tier AUROC 0.52 vs 0.44). The
+  no-message-passing score gains nothing there (+1).
+- **AUPR and AUROC fall because of the zero-vote tail.** 81% of true edges
+  (1,681 of 2,066) have no votes at all. In that tier the GCN orders them
+  worse than the raw mean rank (AUROC 0.545 vs 0.603).
+- **Within the voted tiers, the GCN's ordering is inconsistent:** better
+  than raw in tiers 12–16, worse in 4–11. These tiers hold 11–152 labelled
+  pairs each, so this is noisy (`results/tiebreak_within_tiers.csv`).
+
+**Answer:** inside the vote, the GCN adds a little at 2,000 and nothing at
+the top. Below the vote it is worse than the raw scores. It does not improve
+AUPR.

@@ -1,0 +1,5 @@
+{
+ "A: (vote, raw tie-breaker)": "9091d12db77b675f6f2c4019ad7b2a8bfc10b1b6aa2aa6215e319cd2e16f553c",
+ "B: (vote, GCN score, raw tie-breaker)": "c1a3e3cc0d0b5815241404f43d815b64c540ee6e110949dadc36a1d05d20d459",
+ "reference: (vote, no-message-passing score, raw tie-breaker)": "c577a388f4c980bcb6e84557d7a4b600594876909e3efc88455d86db2482c2c5"
+}

@@ -1,0 +1,9 @@
+ranking,budget,true_gained,true_lost,false_added,false_removed
+"B: (vote, GCN score, raw tie-breaker)",100,2,1,0,1
+"B: (vote, GCN score, raw tie-breaker)",500,1,3,5,3
+"B: (vote, GCN score, raw tie-breaker)",1000,2,3,40,39
+"B: (vote, GCN score, raw tie-breaker)",2000,25,12,169,182
+"reference: (vote, no-message-passing score, raw tie-breaker)",100,2,2,0,0
+"reference: (vote, no-message-passing score, raw tie-breaker)",500,1,3,4,2
+"reference: (vote, no-message-passing score, raw tie-breaker)",1000,2,3,41,40
+"reference: (vote, no-message-passing score, raw tie-breaker)",2000,16,15,194,195
