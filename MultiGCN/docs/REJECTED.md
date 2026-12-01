@@ -67,6 +67,12 @@ Re-testing any of it without new evidence repeats finished work.
 | Denser message-passing context with fixed degree-2 targets (E. coli) | pipeline 0.0880 -> 0.0875 / 0.0862; model-only +0.003 / -0.003, within seed noise | context density is not what limits the model (`experiments/ecoli_context_density_2026-12/`) |
 | Denser inputs on E. coli (degree 8, 16) | pipeline 0.076 / 0.067 vs 0.087 at degree 2 | sparser is better on real data |
 
+## Rejected Dec 1 (adaptive ElasticNet, Stage 1)
+
+| Idea | Result | Why rejected |
+| --- | --- | --- |
+| Per-gene ElasticNet with a fixed algorithm prior (mean or family-balanced percentile), gamma tuned on held-out expression | DREAM4 0.124 (gamma = 0 chosen on 5/5 networks) vs vote 0.140, rank-average 0.142, R-GCN 0.165 | the prior lowers held-out expression fit; forced gamma 1 gives 0.130, still below the vote (`experiments/adaptive_en_stage1_2026-12/`) |
+
 ## Open items
 
 1. **E. coli / DREAM5 validation** — highest priority. Every result above is from
