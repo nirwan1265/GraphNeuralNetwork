@@ -133,3 +133,12 @@ def test_masking_recovers_pairs_better_than_chance():
     _, info = train_joint(views, epochs=150, seed=0, mask_ratio=0.2, val_frac=0.15,
                           exclude_positives=True, eval_every=50, return_info=True)
     assert info["best_val_auroc"] > 0.7
+
+
+def test_relation_negative_exclusion_runs_and_rejects_bad_value():
+    import pytest
+    _, views = _views()
+    out = train_joint(views, epochs=20, seed=0, mask_ratio=0.2, exclude_positives="relation")
+    assert set(out) == set(views)
+    with pytest.raises(ValueError):
+        train_joint(views, epochs=1, seed=0, exclude_positives="everything")

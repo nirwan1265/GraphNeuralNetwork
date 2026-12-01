@@ -131,7 +131,11 @@ def train_joint(
                    from EVERY algorithm's graph so no channel can leak them;
                    every eval_every epochs the model's AUROC on them (vs fixed
                    non-links) picks the checkpoint that is returned.
-      exclude_positives  never sample a selected link as a negative.
+      exclude_positives  never sample a selected link as a negative: True or
+                         "union" excludes every algorithm's links (on small
+                         networks the union covers most pairs, leaving only
+                         pairs nobody picked - DREAM4 net 3 AUPR 0.22 -> 0.14);
+                         "relation" excludes only that algorithm's own links.
 
     Defaults are the DREAM4-validated settings. Longer training and larger
     embeddings lower the loss but lower AUPR too (1200 epochs / dim 64: loss
@@ -164,6 +168,9 @@ def train_joint(
 
     code = lambda i, j: i * n + j                     # pair id (i < j when undirected)
     union = np.unique(np.concatenate([code(i, j) for i, j in ij]))
+    rel_codes = [torch.tensor(np.sort(code(i, j)), device=device) for i, j in ij]
+    if exclude_positives not in (False, True, "union", "relation"):
+        raise ValueError("exclude_positives must be False, True/'union' or 'relation'")
     rng = np.random.default_rng(0 if seed is None else seed)
 
     # fixed validation links, removed from every channel
@@ -201,7 +208,7 @@ def train_joint(
          torch.tensor(np.asarray(node_features, dtype=np.float32), device=device))
     bce = torch.nn.functional.binary_cross_entropy_with_logits
 
-    def sample_neg(m):
+    def sample_neg(m, r):
         if reg is not None:
             neg = torch.stack([reg[torch.randint(0, len(reg), (m,), device=device)],
                                torch.randint(0, n, (m,), device=device)])
@@ -211,7 +218,8 @@ def train_joint(
             a, b = neg
             if not directed:
                 a, b = torch.minimum(a, b), torch.maximum(a, b)
-            bad = torch.isin(a * n + b, union_t) | (neg[0] == neg[1])
+            excl = rel_codes[r] if exclude_positives == "relation" else union_t
+            bad = torch.isin(a * n + b, excl) | (neg[0] == neg[1])
             neg = neg[:, ~bad]
         return neg
 
@@ -262,7 +270,7 @@ def train_joint(
         loss = 0.0
         for r in range(R):
             p = tgt[r]
-            neg = sample_neg(negatives * p.shape[1])
+            neg = sample_neg(negatives * p.shape[1], r)
             lp, ln = decoder(zs, p, r, zt), decoder(zs, neg, r, zt)
             loss = loss + bce(lp, torch.ones_like(lp)) + bce(ln, torch.zeros_like(ln))
         loss = loss / R
