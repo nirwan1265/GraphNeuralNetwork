@@ -1,0 +1,23 @@
+{
+ "stage 1: raw vote over the binary targets": "b36aa60480eaf839a5c2e11e72edcd1e8909dcf9fcb592435d8752e49aa06b06",
+ "GCN (R-GCN, context 2) | stage 2: vote over reconstructions": "ac66e5394178a13c2b0f5d1042f3b874463c101c592f17765fd4bc041c7d51f4",
+ "GCN (R-GCN, context 2) | stage 3: flat mean of reconstructions": "f814fd6329882697f405cf34680a6081b9928ef58a543f7bebf9638c21378946",
+ "GCN (R-GCN, context 2) | stage 4: agreement-weighted model output": "802b14a7a71de11807788ba2a5f66d524207005550ad1dd9e4fce33e71fe9dfb",
+ "GCN (R-GCN, context 2) | stage 5: final pipeline": "1e57011bf8236657ceec153f3c0a3cdc357a53a2ef62187852628d2de1f96c4e",
+ "GCN (R-GCN, context 2) | seed 0 model": "91d76651bca90213eb13c5fd2891f0a3e6c86f7281cefcae14a98faa8e310f1c",
+ "GCN (R-GCN, context 2) | seed 0 pipeline": "3743da9d8434798883c327a8f274174cceea19e172f157c31b90090f028dec97",
+ "GCN (R-GCN, context 2) | seed 1 model": "a1bd26f15feeb5fe0d8999520c128094c6cc5a8e2cc8a86100cb24f22ea23d1a",
+ "GCN (R-GCN, context 2) | seed 1 pipeline": "fcae7b2e70e4c15cef9a4e865eeb1360ce9927021421fa365f8bc057c9366bfe",
+ "GCN (R-GCN, context 2) | seed 2 model": "a7ad41916d9f4b71db73b22d9ca8d35541febf560441153cc1a89dcb349337de",
+ "GCN (R-GCN, context 2) | seed 2 pipeline": "5504b856dffbd2b0923c4dcc2a7d2928d4fe4078502f493c0855bdb80755bc04",
+ "no message passing | stage 2: vote over reconstructions": "a887d418b08e7c1240ddf1aa6fcf76e076bf66f1891077b47c714941f59640e1",
+ "no message passing | stage 3: flat mean of reconstructions": "829a013fc5c96f1f3bfd4f2fb306d77248528cb6db8d8662914469ecabb9fc70",
+ "no message passing | stage 4: agreement-weighted model output": "77c541ddc4495f9eaba4907dd5cf8de95824c24489eccc840904d13c4d60d71b",
+ "no message passing | stage 5: final pipeline": "fd47ba56eb77ab6672818aac7b2c81902ad9b56b2758d12e9bc20b475aaf321c",
+ "no message passing | seed 0 model": "f610f244875e6a2b18acfe98db567914090656830e8967f1d72a3c51bcc4f2c2",
+ "no message passing | seed 0 pipeline": "ee0b6c0dfda33ff33ed9afd64339c2dfa8a95e3d56a3e87f6583ca52df51ba96",
+ "no message passing | seed 1 model": "0357ffec18e14a5b9782efd4beecc83dd8f051e89610ea18f1c620bc0f00841e",
+ "no message passing | seed 1 pipeline": "dd8bfaf8af5138a88192b30e2b67071a7a7891341b257f7e8a7f9041204e5f2c",
+ "no message passing | seed 2 model": "58b2d6be32466ddd641833065e94d244ad848fedc10badaf5a3e105569b78b60",
+ "no message passing | seed 2 pipeline": "b0b66232d9ae7acfad8fd470b1b533e2d568ac70532db65e33a3fe0e1be0fea0"
+}

@@ -1,0 +1,8 @@
+model,group,n,reversed,indirect,shared_regulator,any
+GCN model only (context 2),"false edges ADDED (model top, not vote top)",259,0.003861003861003861,0.02702702702702703,0.14285714285714285,0.15444015444015444
+GCN model only (context 2),"false edges REMOVED (vote top, not model top)",206,0.009708737864077669,0.0,0.13106796116504854,0.1407766990291262
+no message passing,"false edges ADDED (model top, not vote top)",198,0.0,0.04040404040404041,0.10101010101010101,0.12626262626262627
+no message passing,"false edges REMOVED (vote top, not model top)",159,0.006289308176100629,0.0,0.14465408805031446,0.1509433962264151
+GCN pipeline (context 2),"false edges ADDED (model top, not vote top)",240,0.0,0.025,0.12916666666666668,0.14166666666666666
+GCN pipeline (context 2),"false edges REMOVED (vote top, not model top)",186,0.010752688172043012,0.0,0.1881720430107527,0.1989247311827957
+-,all labelled negatives (base rate),150214,0.0005858308812760461,0.007389457707004673,0.057604484269109406,0.06305670576643987

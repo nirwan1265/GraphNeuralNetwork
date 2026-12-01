@@ -71,6 +71,23 @@ class JointEncoder(nn.Module):
         return self.conv2(h, edge_index, edge_type)
 
 
+class DirectEmbedding(nn.Module):
+    """
+    No-message-passing control: every gene has free trainable vectors
+    ([regulator | target] when n_roles=2), learned directly from the edges they
+    must reconstruct. Same output shape as JointEncoder; the graph is ignored.
+    """
+
+    def __init__(self, num_nodes: int, dim: int = 16, dropout: float = 0.01, n_roles: int = 1):
+        super().__init__()
+        self.weight = nn.Parameter(torch.empty(num_nodes, n_roles * dim))
+        nn.init.xavier_uniform_(self.weight)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x, edge_index, edge_type):
+        return self.dropout(self.weight)
+
+
 class DistMultDecoder(nn.Module):
     """
     One diagonal relation vector per algorithm, initialised near ones.

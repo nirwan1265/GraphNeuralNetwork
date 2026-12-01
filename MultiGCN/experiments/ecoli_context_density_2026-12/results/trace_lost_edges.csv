@@ -1,0 +1,7 @@
+model,group,edges,algorithms_with_it_as_target,raw_mean_pct,reconstruction_pct_where_target,reconstruction_pct_all_algs,flat_mean_pct,weighted_model_pct
+"GCN (R-GCN, context 2)","lost true (in vote top, not model top)",62,4.0,0.93292737,0.9963812828063965,0.9752636,0.99275297,0.99070764
+"GCN (R-GCN, context 2)",kept true (in both),210,11.0,0.9762821,0.999045729637146,0.99496377,0.99942476,0.99920535
+"GCN (R-GCN, context 2)","added false (in model top, not vote top)",259,1.0,0.86113185,0.9963958859443665,0.9793754,0.9949367,0.99485177
+no message passing,"lost true (in vote top, not model top)",48,4.0,0.8824238,0.9948872923851013,0.9886477,0.9913748,0.9905174
+no message passing,kept true (in both),224,11.0,0.97401077,0.9985960721969604,0.99713445,0.9985226,0.99844426
+no message passing,"added false (in model top, not vote top)",198,1.0,0.86618507,0.995805561542511,0.99194074,0.9948485,0.9945915

@@ -1,0 +1,22 @@
+score,aupr,auroc,TP_at_1000
+stage 1: raw vote over the binary targets,0.1065989240342058,0.6693783148819334,272
+"GCN (R-GCN, context 2) | stage 2: vote over reconstructions",0.08953598116768491,0.6211306155138643,253
+"GCN (R-GCN, context 2) | stage 3: flat mean of reconstructions",0.08860808948095544,0.6134883609934949,229
+"GCN (R-GCN, context 2) | stage 4: agreement-weighted model output",0.08747351635958313,0.6223595527753751,219
+"GCN (R-GCN, context 2) | stage 5: final pipeline",0.08797879161985933,0.6591164820409621,218
+"GCN (R-GCN, context 2) | seed 0 model",0.08348950586133684,0.6075990380216642,197
+"GCN (R-GCN, context 2) | seed 0 pipeline",0.08677954042455467,0.6502383398651999,217
+"GCN (R-GCN, context 2) | seed 1 model",0.07535516887018164,0.6218324329055633,202
+"GCN (R-GCN, context 2) | seed 1 pipeline",0.08515879683072343,0.659590877840354,215
+"GCN (R-GCN, context 2) | seed 2 model",0.07811908638216325,0.6432296135860692,193
+"GCN (R-GCN, context 2) | seed 2 pipeline",0.08736471162506479,0.673485975110488,220
+no message passing | stage 2: vote over reconstructions,0.08812512195717702,0.6150540588553812,251
+no message passing | stage 3: flat mean of reconstructions,0.0874128769856478,0.6123072354818323,242
+no message passing | stage 4: agreement-weighted model output,0.08218293298631688,0.6177599290388307,233
+no message passing | stage 5: final pipeline,0.08697039186760995,0.6562610188876583,222
+no message passing | seed 0 model,0.06956221373423696,0.6095065360833839,214
+no message passing | seed 0 pipeline,0.08179125633564407,0.6514912361687645,219
+no message passing | seed 1 model,0.07147397970142971,0.6146463281923017,224
+no message passing | seed 1 pipeline,0.08528447007561912,0.6548284789080067,219
+no message passing | seed 2 model,0.07598476761897546,0.6117339198206944,227
+no message passing | seed 2 pipeline,0.08749311287300712,0.6526554061993852,223

@@ -196,3 +196,68 @@ the vote (AUPR 0.106).
   fusion and is lower than PORTIA's (24%).
 - **Does it discover anything new?** Rarely: its proposals outside the input
   edges are true at the base rate.
+
+## Where is the evidence lost? No-message-passing control and stage trace
+
+`scripts/06_no_mp_control.py` is the matched control. Each gene gets free
+regulator and target vectors (`train_joint(..., encoder_type="none")`), with
+the same DistMult decoder, degree-2 targets, negatives (identical
+fingerprints, seed for seed), seeds, hyperparameters and fusion as the
+context-2 GCN. Its predictions were frozen before scoring.
+
+`scripts/07_trace.py` scores the pipeline stage by stage (label-free scores
+hashed first). `scripts/08_added_fp_types.py` gives the error types of the
+specific false edges each model adds or removes.
+
+**AUPR by stage (E. coli, 3-seed ensemble):**
+
+| stage | GCN | no message passing |
+|---|---|---|
+| 1. raw vote over the binary targets the model is given | 0.107 | 0.107 |
+| 2. vote over each algorithm's **reconstruction** (its top 4,511) | 0.090 | 0.088 |
+| 3. flat mean of reconstructions | 0.089 | 0.087 |
+| 4. agreement-weighted model output | 0.088 | 0.082 |
+| 5. final pipeline (50/50 with raw rank-average) | 0.088 | 0.087 |
+| per-seed model-only (seeds 0 / 1 / 2) | 0.084 / 0.075 / 0.078 | 0.070 / 0.072 / 0.076 |
+
+- **Most of the loss is in reconstruction itself (stage 1 → 2).** Each
+  algorithm's reconstruction keeps only 62% (GCN) or 56% (no message passing)
+  of its own 4,511 training targets in its top 4,511 (range 30–80% across
+  algorithms). Fusion and weighting cost little beyond that.
+- **Message passing is not the cause.** The control loses the same evidence;
+  the GCN is slightly better on model-only AUPR. Under the pre-agreed decision
+  rule: both lose similarly, so swapping GCN for GraphSAGE or GAT is unlikely
+  to help. The shared part is the problem: a 16-dimensional embedding plus a
+  DistMult decoder trained to reconstruct binary targets.
+- **Which edges move (budget 1,000, vs the raw vote):**
+
+| GCN | edges | algorithms with it as a target (median) | its reconstruction percentile in those algorithms |
+|---|---|---|---|
+| true edges lost | 62 | 4 of 18 | 0.996 |
+| true edges kept | 210 | 11 of 18 | 0.999 |
+| false edges added | 259 | 1 of 18 | 0.996 |
+
+  The model demotes edges backed by a minority of algorithms (median 4) and
+  promotes edges that only one algorithm picked. A low-rank reconstruction
+  scores a pair by how well it fits the shared gene vectors, not by how many
+  algorithms chose it. The control behaves the same way (48 lost, 198 added).
+
+**Error types of the specific false edges added vs removed** (vote top 1,000;
+base rate in brackets):
+
+| | added: indirect A→B→C | added: shared regulator | removed: indirect | removed: shared regulator |
+|---|---|---|---|---|
+| GCN model only | 2.7% (0.7%) | 14.3% (5.8%) | 0.0% | 13.1% |
+| no message passing | 4.0% | 10.1% | 0.0% | 14.5% |
+
+The models do add indirect-path errors (7 of 259 added) and remove none, so
+they are not neutral on that type. The control does the same, so it comes
+from the low-rank reconstruction, not message passing. The shared-regulator
+share is similar between added and removed false edges.
+
+**Caveats:**
+- The 82% figure for GCN persistence ≥ 0.9 is 14 of 17 labelled pairs; most
+  of its 77 pairs are unlabelled, so it does not establish the precision of
+  the whole subset.
+- Similar overall error-type shares do not show the GCN is uninvolved; the
+  added-edge breakdown above is the direct check.

@@ -103,6 +103,7 @@ def train_joint(
     return_info: bool = False,
     target_adjacencies: Optional[dict] = None,
     neg_seed: Optional[int] = None,
+    encoder_type: str = "rgcn",
 ):
     """
     Train ONE multi-relational GAE over every algorithm's graph.
@@ -149,6 +150,9 @@ def train_joint(
       neg_seed            draw negatives from a separate CPU generator with
                           this seed, so matched runs get identical negatives
                           whatever the context graph.
+      encoder_type        "rgcn" (default) or "none": the no-message-passing
+                          control, free per-gene vectors with the same decoder,
+                          targets and negatives.
     info also carries per-epoch losses and SHA-256 fingerprints of the positive
     pairs and of every negative sample used.
 
@@ -158,7 +162,7 @@ def train_joint(
     has memorised them instead of keeping what they share.
     """
     import copy, hashlib
-    from ..models.relational import DistMultDecoder, JointEncoder
+    from ..models.relational import DirectEmbedding, DistMultDecoder, JointEncoder
 
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     if seed is not None:
@@ -234,9 +238,16 @@ def train_joint(
     edge_index, edge_type = mp_graph(pos)
 
     feat_dim = 0 if node_features is None else node_features.shape[1]
-    encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
-                           n_roles=2 if directed else 1, feat_dim=feat_dim,
-                           use_identity=use_identity).to(device)
+    if encoder_type == "rgcn":
+        encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
+                               n_roles=2 if directed else 1, feat_dim=feat_dim,
+                               use_identity=use_identity).to(device)
+    elif encoder_type == "none":
+        if node_features is not None:
+            raise ValueError("encoder_type='none' takes no node features")
+        encoder = DirectEmbedding(n, dim, dropout, n_roles=2 if directed else 1).to(device)
+    else:
+        raise ValueError("encoder_type must be 'rgcn' or 'none'")
     reg = (torch.tensor(sorted(regulators), dtype=torch.long, device=device)
            if directed and regulators is not None else None)
     decoder = DistMultDecoder(R, dim).to(device)

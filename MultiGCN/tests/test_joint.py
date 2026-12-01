@@ -179,3 +179,13 @@ def test_context_equals_targets_matches_default_training():
     b = train_joint(views, epochs=20, seed=0, target_adjacencies=views)
     for k in a:
         assert np.array_equal(a[k], b[k])
+
+
+def test_no_message_passing_control_runs_with_same_contract():
+    _, views = _views()
+    regs = [0, 1, 2, 12, 13]
+    directed = {k: np.triu(v) for k, v in views.items()}
+    out = train_joint(directed, epochs=20, seed=0, directed=True, regulators=regs,
+                      encoder_type="none", neg_seed=1, exclude_positives="relation")
+    for m in out.values():
+        assert set(np.flatnonzero(m.sum(1) > 0)) <= set(regs)
