@@ -1,0 +1,172 @@
+data,method,aupr,auroc,val_auroc,best_epoch,minutes
+DREAM4 net1,raw vote,0.11808737801508765,0.760111081237179,,,
+DREAM4 net1,raw rank-average (agreement),0.12795403437753838,0.7711233594232341,,,
+DREAM4 net1,best single (GENIE3_ET),0.1305698587349927,0.7753729262512199,,,
+DREAM4 net1,deg10 legacy | model alone,0.1415717289126534,0.7723656170958555,,300.0,2.2
+DREAM4 net1,deg10 legacy | pipeline (50/50 with rank-average),0.13911784389472456,0.7812450210113322,,300.0,2.2
+DREAM4 net1,deg10 legacy | vote over model outputs,0.14988266546627135,0.7740385572882436,,300.0,2.2
+DREAM4 net1,deg10 legacy | vote over raw + model outputs,0.132811654873668,0.7692300989822947,,300.0,2.2
+DREAM4 net1,deg10 recon-noval | model alone,0.13582448028805738,0.7626478759634343,,300.0,2.1
+DREAM4 net1,deg10 recon-noval | pipeline (50/50 with rank-average),0.15481723965218136,0.7807682828463882,,300.0,2.1
+DREAM4 net1,deg10 recon-noval | vote over model outputs,0.13401596603510038,0.7629161189779131,,300.0,2.1
+DREAM4 net1,deg10 recon-noval | vote over raw + model outputs,0.12780712860928706,0.7613047937702895,,300.0,2.1
+DREAM4 net1,deg10 recon-val | model alone,0.1292457883077066,0.7506385552966481,0.8566319471637037,216.66666666666666,2.3
+DREAM4 net1,deg10 recon-val | pipeline (50/50 with rank-average),0.14210718652199128,0.7738910547489594,0.8566319471637037,216.66666666666666,2.3
+DREAM4 net1,deg10 recon-val | vote over model outputs,0.1292306703878931,0.7510169584354026,0.8566319471637037,216.66666666666666,2.3
+DREAM4 net1,deg10 recon-val | vote over raw + model outputs,0.12315012205016404,0.7541979098205572,0.8566319471637037,216.66666666666666,2.3
+DREAM4 net1,deg10 mask-noval | model alone,0.13718134307410007,0.7634855908067953,,300.0,1.7
+DREAM4 net1,deg10 mask-noval | pipeline (50/50 with rank-average),0.14987594390169334,0.7794295572683276,,300.0,1.7
+DREAM4 net1,deg10 mask-noval | vote over model outputs,0.14122234585700086,0.7640139859791679,,300.0,1.7
+DREAM4 net1,deg10 mask-noval | vote over raw + model outputs,0.13659417999019877,0.7622147039493338,,300.0,1.7
+DREAM4 net1,deg10 mask-val | model alone,0.13844351266856117,0.7621431309872337,0.8466076696165192,275.0,2.9
+DREAM4 net1,deg10 mask-val | pipeline (50/50 with rank-average),0.14427928652227062,0.7785874858098822,0.8466076696165192,275.0,2.9
+DREAM4 net1,deg10 mask-val | vote over model outputs,0.1368217241195102,0.7619010276632611,0.8466076696165192,275.0,2.9
+DREAM4 net1,deg10 mask-val | vote over raw + model outputs,0.12370346927792386,0.7595857979327241,0.8466076696165192,275.0,2.9
+DREAM4 net1,deg16 mask-noval | model alone,0.1440464046867941,0.7702787984704547,,300.0,2.6
+DREAM4 net1,deg16 mask-noval | pipeline (50/50 with rank-average),0.15280889736161718,0.7837693682659178,,300.0,2.6
+DREAM4 net1,deg16 mask-noval | vote over model outputs,0.14488279985583152,0.7694622443289321,,300.0,2.6
+DREAM4 net1,deg16 mask-noval | vote over raw + model outputs,0.1425871912844075,0.7675820537332456,,300.0,2.6
+DREAM4 net2,raw vote,0.1179703907582825,0.6645273595454628,,,
+DREAM4 net2,raw rank-average (agreement),0.11448817098052982,0.6644529016124328,,,
+DREAM4 net2,best single (PUC),0.12977198409692575,0.6723833323493724,,,
+DREAM4 net2,deg10 legacy | model alone,0.11754863942945915,0.6544570342480057,,300.0,1.4
+DREAM4 net2,deg10 legacy | pipeline (50/50 with rank-average),0.1234585611914556,0.6671087147503368,,300.0,1.4
+DREAM4 net2,deg10 legacy | vote over model outputs,0.11418734547624662,0.6534503101238998,,300.0,1.4
+DREAM4 net2,deg10 legacy | vote over raw + model outputs,0.12324196333071434,0.6679634389519847,,300.0,1.4
+DREAM4 net2,deg10 recon-noval | model alone,0.08750203674953314,0.6373519763073975,,300.0,3.0
+DREAM4 net2,deg10 recon-noval | pipeline (50/50 with rank-average),0.10937541250748414,0.658662806015496,,300.0,3.0
+DREAM4 net2,deg10 recon-noval | vote over model outputs,0.08702214605285499,0.6377612746493208,,300.0,3.0
+DREAM4 net2,deg10 recon-noval | vote over raw + model outputs,0.10839433226872033,0.6554223439004854,,300.0,3.0
+DREAM4 net2,deg10 recon-val | model alone,0.09051333569799548,0.6408180151189258,0.7895592286501377,158.33333333333334,3.2
+DREAM4 net2,deg10 recon-val | pipeline (50/50 with rank-average),0.10954903066873822,0.6621279636680534,0.7895592286501377,158.33333333333334,3.2
+DREAM4 net2,deg10 recon-val | vote over model outputs,0.09032586420303146,0.6409259570928451,0.7895592286501377,158.33333333333334,3.2
+DREAM4 net2,deg10 recon-val | vote over raw + model outputs,0.10889446473667394,0.6587169972921986,0.7895592286501377,158.33333333333334,3.2
+DREAM4 net2,deg10 mask-noval | model alone,0.09935682428045008,0.6499384510458917,,300.0,1.9
+DREAM4 net2,deg10 mask-noval | pipeline (50/50 with rank-average),0.11589505783318468,0.6654869416646327,,300.0,1.9
+DREAM4 net2,deg10 mask-noval | vote over model outputs,0.0990856301129463,0.6498732452820546,,300.0,1.9
+DREAM4 net2,deg10 mask-noval | vote over raw + model outputs,0.11371571187455491,0.6625817605380004,,300.0,1.9
+DREAM4 net2,deg10 mask-val | model alone,0.09015715390395294,0.6470222554321248,0.8157575757575758,233.33333333333334,2.8
+DREAM4 net2,deg10 mask-val | pipeline (50/50 with rank-average),0.11043581550752232,0.665039312907481,0.8157575757575758,233.33333333333334,2.8
+DREAM4 net2,deg10 mask-val | vote over model outputs,0.09051634661145266,0.6471227075547926,0.8157575757575758,233.33333333333334,2.8
+DREAM4 net2,deg10 mask-val | vote over raw + model outputs,0.10121108691855785,0.6631210298281124,0.8157575757575758,233.33333333333334,2.8
+DREAM4 net2,deg16 mask-noval | model alone,0.09912348922809248,0.6487220110867421,,300.0,8.5
+DREAM4 net2,deg16 mask-noval | pipeline (50/50 with rank-average),0.11734886935560056,0.6659592428729659,,300.0,8.5
+DREAM4 net2,deg16 mask-noval | vote over model outputs,0.09932478713422009,0.6494969904015354,,300.0,8.5
+DREAM4 net2,deg16 mask-noval | vote over raw + model outputs,0.1234070706063709,0.6661790920361733,,300.0,8.5
+DREAM4 net3,raw vote,0.23397667395543204,0.7276469274529714,,,
+DREAM4 net3,raw rank-average (agreement),0.2315806038874451,0.7291557797900698,,,
+DREAM4 net3,best single (PUC),0.21918914338203574,0.7052583751481074,,,
+DREAM4 net3,deg10 legacy | model alone,0.21859520117706738,0.7274725540695006,,300.0,5.8
+DREAM4 net3,deg10 legacy | pipeline (50/50 with rank-average),0.2384487046229083,0.7346576175865184,,300.0,5.8
+DREAM4 net3,deg10 legacy | vote over model outputs,0.22922525653546075,0.7247007323682106,,300.0,5.8
+DREAM4 net3,deg10 legacy | vote over raw + model outputs,0.24526731361140955,0.7333236887066557,,300.0,5.8
+DREAM4 net3,deg10 recon-noval | model alone,0.13643065464120563,0.7236594427312704,,300.0,5.8
+DREAM4 net3,deg10 recon-noval | pipeline (50/50 with rank-average),0.2250445503337236,0.737360129993432,,300.0,5.8
+DREAM4 net3,deg10 recon-noval | vote over model outputs,0.13744833329189196,0.7233183969970373,,300.0,5.8
+DREAM4 net3,deg10 recon-noval | vote over raw + model outputs,0.23112884261319439,0.7319132995734728,,300.0,5.8
+DREAM4 net3,deg10 recon-val | model alone,0.1385750490316367,0.7310326314758809,0.8304487430495732,225.0,7.0
+DREAM4 net3,deg10 recon-val | pipeline (50/50 with rank-average),0.21440914832761562,0.7413410138299545,0.8304487430495732,225.0,7.0
+DREAM4 net3,deg10 recon-val | vote over model outputs,0.13516593583199996,0.7301101577721572,0.8304487430495732,225.0,7.0
+DREAM4 net3,deg10 recon-val | vote over raw + model outputs,0.22594005359426775,0.7382842539184504,0.8304487430495732,225.0,7.0
+DREAM4 net3,deg10 mask-noval | model alone,0.1531679838165553,0.7184040379814933,,300.0,11.0
+DREAM4 net3,deg10 mask-noval | pipeline (50/50 with rank-average),0.23250809905714956,0.7334821099509444,,300.0,11.0
+DREAM4 net3,deg10 mask-noval | vote over model outputs,0.1486477205188948,0.7184249407845592,,300.0,11.0
+DREAM4 net3,deg10 mask-noval | vote over raw + model outputs,0.2150832954654648,0.7292575434365749,,300.0,11.0
+DREAM4 net3,deg10 mask-val | model alone,0.13814673435579466,0.7260660154526722,0.8225128566580521,300.0,1.8
+DREAM4 net3,deg10 mask-val | pipeline (50/50 with rank-average),0.21771711197612414,0.7381797399031209,0.8225128566580521,300.0,1.8
+DREAM4 net3,deg10 mask-val | vote over model outputs,0.13883189942867616,0.7252728090836981,0.8225128566580521,300.0,1.8
+DREAM4 net3,deg10 mask-val | vote over raw + model outputs,0.20189747084156,0.7347137251105373,0.8225128566580521,300.0,1.8
+DREAM4 net3,deg16 mask-noval | model alone,0.13658387742367561,0.7232072820965292,,300.0,9.9
+DREAM4 net3,deg16 mask-noval | pipeline (50/50 with rank-average),0.20567097503410284,0.7365372196411539,,300.0,9.9
+DREAM4 net3,deg16 mask-noval | vote over model outputs,0.1377039166154068,0.7223662193100094,,300.0,9.9
+DREAM4 net3,deg16 mask-noval | vote over raw + model outputs,0.2030038086340712,0.7304336011459136,,300.0,9.9
+DREAM4 net4,raw vote,0.12924134991593936,0.6871817645999443,,,
+DREAM4 net4,raw rank-average (agreement),0.14191262808131486,0.7022933414103049,,,
+DREAM4 net4,best single (WGCNA),0.13629042584066992,0.6747675142029175,,,
+DREAM4 net4,deg10 legacy | model alone,0.14599020093240225,0.6916298973460601,,300.0,6.0
+DREAM4 net4,deg10 legacy | pipeline (50/50 with rank-average),0.15170815852450725,0.7026448329212986,,300.0,6.0
+DREAM4 net4,deg10 legacy | vote over model outputs,0.1401723970497855,0.6912850570572536,,300.0,6.0
+DREAM4 net4,deg10 legacy | vote over raw + model outputs,0.1399035319627976,0.6870451587288594,,300.0,6.0
+DREAM4 net1,deg10 mask-noval-noex | model alone,0.13499985870030212,0.7676729202764334,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-noex | pipeline (50/50 with rank-average),0.138651651071176,0.7804714106470694,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-noex | vote over model outputs,0.1333431811793294,0.7674084115034554,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-noex | vote over raw + model outputs,0.1265391216427857,0.7652201459839477,,300.0,0.3
+DREAM4 net1,deg10 recon-noval-rel | model alone,0.13930181160915153,0.7720320248551115,,300.0,0.4
+DREAM4 net1,deg10 recon-noval-rel | pipeline (50/50 with rank-average),0.13857465287322676,0.7809792674911873,,300.0,0.4
+DREAM4 net1,deg10 recon-noval-rel | vote over model outputs,0.13783685926502193,0.7708327109597498,,300.0,0.4
+DREAM4 net1,deg10 recon-noval-rel | vote over raw + model outputs,0.13413183146287985,0.7669895540817747,,300.0,0.4
+DREAM4 net1,deg10 mask-noval-rel | model alone,0.13515382590498573,0.7682492382147337,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-rel | pipeline (50/50 with rank-average),0.13895893314342028,0.7795527872378561,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-rel | vote over model outputs,0.13523928883843075,0.7696495787775587,,300.0,0.3
+DREAM4 net1,deg10 mask-noval-rel | vote over raw + model outputs,0.12976352447689318,0.7657497859034873,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-noex | model alone,0.11616785726144803,0.6562669347739696,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-noex | pipeline (50/50 with rank-average),0.1251648567786846,0.6696213395554906,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-noex | vote over model outputs,0.1238667165246097,0.6579755020182947,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-noex | vote over raw + model outputs,0.12445659923932335,0.6723203294829624,,300.0,0.3
+DREAM4 net2,deg10 recon-noval-rel | model alone,0.11355916397178158,0.6450145347172228,,300.0,0.3
+DREAM4 net2,deg10 recon-noval-rel | pipeline (50/50 with rank-average),0.1196220695919927,0.6607035701918018,,300.0,0.3
+DREAM4 net2,deg10 recon-noval-rel | vote over model outputs,0.1178107147215782,0.6465279252495222,,300.0,0.3
+DREAM4 net2,deg10 recon-noval-rel | vote over raw + model outputs,0.12222312066915447,0.6621706998781357,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-rel | model alone,0.12100880784264395,0.6546782051496692,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-rel | pipeline (50/50 with rank-average),0.1249851996662982,0.6677942564295967,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-rel | vote over model outputs,0.12176555778188326,0.6569793518018379,,300.0,0.3
+DREAM4 net2,deg10 mask-noval-rel | vote over raw + model outputs,0.12775511565681624,0.6721260339299073,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-noex | model alone,0.1938278959320719,0.7199288424577736,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-noex | pipeline (50/50 with rank-average),0.23188231266281736,0.7320381663181033,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-noex | vote over model outputs,0.20062522754796638,0.7192863563003797,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-noex | vote over raw + model outputs,0.23165208565258955,0.7317125226492872,,300.0,0.3
+DREAM4 net3,deg10 recon-noval-rel | model alone,0.2103635896570893,0.7246561763932543,,300.0,0.3
+DREAM4 net3,deg10 recon-noval-rel | pipeline (50/50 with rank-average),0.23289768654985737,0.7337967521444626,,300.0,0.3
+DREAM4 net3,deg10 recon-noval-rel | vote over model outputs,0.210466302588313,0.7225856987422012,,300.0,0.3
+DREAM4 net3,deg10 recon-noval-rel | vote over raw + model outputs,0.23580503921603946,0.7300237961910692,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-rel | model alone,0.20184681146022274,0.7249213119479322,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-rel | pipeline (50/50 with rank-average),0.23112786397566643,0.7341972058453039,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-rel | vote over model outputs,0.1978546804733849,0.7250725822332775,,300.0,0.3
+DREAM4 net3,deg10 mask-noval-rel | vote over raw + model outputs,0.23444206574666676,0.7330536024880936,,300.0,0.3
+DREAM4 net4,deg10 recon-noval | model alone,0.09820754016639507,0.6751783550811244,,300.0,0.4
+DREAM4 net4,deg10 recon-noval | pipeline (50/50 with rank-average),0.13753245631951827,0.6986392622669002,,300.0,0.4
+DREAM4 net4,deg10 recon-noval | vote over model outputs,0.09866522418293623,0.6746713272974344,,300.0,0.4
+DREAM4 net4,deg10 recon-noval | vote over raw + model outputs,0.12476277103357712,0.683058518476072,,300.0,0.4
+DREAM4 net4,deg10 mask-noval | model alone,0.1227139797697477,0.6797247212626271,,300.0,0.3
+DREAM4 net4,deg10 mask-noval | pipeline (50/50 with rank-average),0.14614998283636776,0.6993816409895381,,300.0,0.3
+DREAM4 net4,deg10 mask-noval | vote over model outputs,0.12378587794711109,0.6791706232911475,,300.0,0.3
+DREAM4 net4,deg10 mask-noval | vote over raw + model outputs,0.14187988835689858,0.6841431793251362,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-noex | model alone,0.14890650071038156,0.6927073953404607,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-noex | pipeline (50/50 with rank-average),0.15262680003925588,0.705014202917533,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-noex | vote over model outputs,0.1433505209614368,0.6926956277935133,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-noex | vote over raw + model outputs,0.1370374174736883,0.688880896052653,,300.0,0.3
+DREAM4 net4,deg10 recon-noval-rel | model alone,0.14572206074019645,0.6924055321796361,,300.0,0.3
+DREAM4 net4,deg10 recon-noval-rel | pipeline (50/50 with rank-average),0.15002122238237056,0.7040681944694576,,300.0,0.3
+DREAM4 net4,deg10 recon-noval-rel | vote over model outputs,0.1498041523485573,0.6905784926079339,,300.0,0.3
+DREAM4 net4,deg10 recon-noval-rel | vote over raw + model outputs,0.13588137994038027,0.6864813397403363,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-rel | model alone,0.15295829948551526,0.7020436647620295,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-rel | pipeline (50/50 with rank-average),0.150110380339762,0.7095841041929305,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-rel | vote over model outputs,0.15021888959797797,0.7009364920840224,,300.0,0.3
+DREAM4 net4,deg10 mask-noval-rel | vote over raw + model outputs,0.13322508626579327,0.6932154463891026,,300.0,0.3
+DREAM4 net5,raw vote,0.17618520723994494,0.7460918841220698,,,
+DREAM4 net5,raw rank-average (agreement),0.1955761425581777,0.7440413533834587,,,
+DREAM4 net5,best single (PUC),0.18338966412255966,0.7303781512605042,,,
+DREAM4 net5,deg10 legacy | model alone,0.20117352629912383,0.735202344095533,,300.0,0.3
+DREAM4 net5,deg10 legacy | pipeline (50/50 with rank-average),0.21453865420277968,0.7466817779743475,,300.0,0.3
+DREAM4 net5,deg10 legacy | vote over model outputs,0.18415084525224729,0.7381059265811588,,300.0,0.3
+DREAM4 net5,deg10 legacy | vote over raw + model outputs,0.19607499215785262,0.7460415745245468,,300.0,0.3
+DREAM4 net5,deg10 recon-noval | model alone,0.17117272560006366,0.7413876603272889,,300.0,0.4
+DREAM4 net5,deg10 recon-noval | pipeline (50/50 with rank-average),0.2164377585804455,0.7574718045112782,,300.0,0.4
+DREAM4 net5,deg10 recon-noval | vote over model outputs,0.1719590937114985,0.7409630694383018,,300.0,0.4
+DREAM4 net5,deg10 recon-noval | vote over raw + model outputs,0.1991914928428176,0.7469698142414861,,300.0,0.4
+DREAM4 net5,deg10 mask-noval | model alone,0.19034510144454672,0.7402885891198583,,300.0,0.3
+DREAM4 net5,deg10 mask-noval | pipeline (50/50 with rank-average),0.2275081829470174,0.7537218045112781,,300.0,0.3
+DREAM4 net5,deg10 mask-noval | vote over model outputs,0.18615900511840594,0.7408425475453339,,300.0,0.3
+DREAM4 net5,deg10 mask-noval | vote over raw + model outputs,0.20929221029661926,0.7456562361786819,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-noex | model alone,0.19751920720211263,0.7280650154798761,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-noex | pipeline (50/50 with rank-average),0.21477067311235007,0.7440982972136223,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-noex | vote over model outputs,0.1835643828040341,0.7299756744803184,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-noex | vote over raw + model outputs,0.19177050589570635,0.741546881910659,,300.0,0.3
+DREAM4 net5,deg10 recon-noval-rel | model alone,0.21482067745708067,0.7378494029190624,,300.0,0.4
+DREAM4 net5,deg10 recon-noval-rel | pipeline (50/50 with rank-average),0.22544579243590973,0.7483055064130916,,300.0,0.4
+DREAM4 net5,deg10 recon-noval-rel | vote over model outputs,0.2154332601278161,0.7412256744803185,,300.0,0.4
+DREAM4 net5,deg10 recon-noval-rel | vote over raw + model outputs,0.21953387426167587,0.7469217160548429,,300.0,0.4
+DREAM4 net5,deg10 mask-noval-rel | model alone,0.2056483556847332,0.7351437417072093,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-rel | pipeline (50/50 with rank-average),0.22273276822723317,0.7473324856258292,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-rel | vote over model outputs,0.2040044944261477,0.7373739495798318,,300.0,0.3
+DREAM4 net5,deg10 mask-noval-rel | vote over raw + model outputs,0.20520357310075452,0.7458900928792569,,300.0,0.3

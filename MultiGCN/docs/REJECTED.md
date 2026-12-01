@@ -57,6 +57,15 @@ Re-testing any of it without new evidence repeats finished work.
 | Max instead of mean within groups | Clearly worse everywhere | Far more sensitive to single-algorithm noise spikes. |
 | Algorithm ablation | Non-monotonic | Below ~8 algorithms clearly hurts; partial removal down to ~10 is sometimes neutral or slightly better. Real redundancy exists, but "more is always better" is not proven. |
 
+## Rejected Dec 1
+
+| Idea | Result | Why rejected |
+|---|---|---|
+| Masked-edge (MaskGAE-style) training, 20% per epoch | DREAM4 pipeline 0.174 = default; E. coli 0.075-0.086 vs 0.076-0.087 | no gain at any density |
+| Negatives exclude the union of all algorithms' links | DREAM4 model-only 0.165 -> 0.126 | union covers 46% of pairs; use per-algorithm exclusion |
+| 5% links held out for checkpoint selection | DREAM4 net 1 pipeline 0.155 -> 0.142 | loses training data |
+| Denser inputs on E. coli (degree 8, 16) | pipeline 0.076 / 0.067 vs 0.087 at degree 2 | sparser is better on real data |
+
 ## Open items
 
 1. **E. coli / DREAM5 validation** — highest priority. Every result above is from

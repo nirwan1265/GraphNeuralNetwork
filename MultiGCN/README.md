@@ -182,6 +182,15 @@ multigcn plan --all              # what can run here
 multigcn run expression.csv --all -c config.yaml --gold-standard gs.csv
 ```
 
+Two ways to combine the algorithms:
+
+| `--model` | What it does | Where it has been best |
+|---|---|---|
+| `joint` (default) | one relational GCN over every algorithm's top edges, blended 50/50 with the agreement-weighted rank-average | DREAM4: 0.174 AUPR; beats every single algorithm from 20 to 210 samples |
+| `vote` | each algorithm votes for its top `--vote-depth` x #genes pairs; no training | DREAM5 E. coli: 0.105 AUPR (joint model 0.087) |
+
+Both are label-free: no known regulatory edges are used.
+
 ### Parameters
 
 Algorithm parameters are flat and namespaced by the originating **package**:

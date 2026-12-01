@@ -149,7 +149,8 @@ Not the target use case.
 | Method | AUPR | AUROC |
 |---|---|---|
 | PORTIA alone (best single algorithm) | **0.121** | 0.645 |
-| **Vote: each algorithm's top (1 x #genes) pairs, flat votes, ties by mean rank** | **0.105** | 0.659 |
+| **Vote: each algorithm's top (1 x #genes) pairs, flat votes, ties by mean rank** (`--model vote`) | **0.105** | 0.659 |
+| Joint GCN, directed, degree 0.5, vote over raw + model | 0.104 | |
 | Individual GCN per algorithm, then vote | 0.097 | 0.557 |
 | Joint GCN, directed, degree 2, 19 algorithms (full pipeline) | 0.087 | 0.65 |
 | Agreement-weighted rank-average | 0.080 | 0.656 |
@@ -223,6 +224,63 @@ ANOVA, TIGRESS_LITE, INFERELATOR: -0.002 in total.
 - An earlier scoring bug (undirected AUPR read only the upper triangle of an
   asymmetric prediction) was fixed in `evaluation/metrics.py`.
 - PORTIA alone on DREAM4 time series only: 0.102; as a 24th algorithm: tie.
+
+### 6e. Masked-edge training x input density; low-sample test (Dec 1)
+
+Scripts: `experiments/dream5_ecoli_2026-11/scripts/exp_mask.py`, `low_sample.py`;
+results in `results/dec01/`. 3 seeds, 300 epochs, AUPR.
+
+**Masked-edge training (MaskGAE-style: hide 20% of each algorithm's edges from
+message passing every epoch and recover them).** No gain once negative
+sampling is done right.
+
+| DREAM4, degree 10 (mean of 5 nets) | model alone | full pipeline |
+|---|---|---|
+| Current default (plain reconstruction) | 0.165 | 0.174 |
+| Masked, per-algorithm negative exclusion | 0.163 | 0.174 |
+| Masked, no exclusion | 0.158 | 0.173 |
+| Masked, union exclusion | 0.141 | 0.174 |
+| Plain, union exclusion | 0.126 | 0.169 |
+| Plain, 5% links held out for checkpoint choice (net 1 only) | 0.129 vs 0.136 | 0.142 vs 0.155 |
+
+- Excluding the **union** of all algorithms' links from the negatives is
+  harmful: on DREAM4 the union covers 46% of pairs, so negatives are only pairs
+  nobody picked. Per-algorithm exclusion (`exclude_positives="relation"`)
+  matches the default.
+- Holding out validation links costs training data; the checkpoint it picks
+  does not make up for it.
+
+| E. coli (directed, TF list, 18 algorithms) | model alone | full pipeline | vote over raw + model |
+|---|---|---|---|
+| degree 0.5 | **0.090** | 0.087 | **0.104** |
+| degree 1 | 0.086 | 0.085 | 0.103 |
+| degree 1, masked (per-algorithm) | 0.079 | 0.086 | 0.101 |
+| degree 2 | 0.085 | 0.086 | 0.098 |
+| degree 2, masked (per-algorithm) | 0.078 | 0.085 | 0.098 |
+| degree 8 / masked | 0.061 / 0.066 | 0.076 / 0.075 | 0.088 / 0.092 |
+| degree 16 | 0.047 | 0.067 | 0.086 |
+| *raw vote / agreement rank-average / PORTIA* | | | *0.104 / 0.079 / 0.121* |
+
+- On E. coli the model gets steadily better as the input graphs get sparser
+  (0.047 at degree 16 -> 0.090 at degree 0.5) but never reaches the raw vote.
+  DREAM4 is the opposite (denser was fine). Masking does not help at any density.
+
+**Low-sample test (DREAM4, the few-sample RNA-seq case).** Random subsets of the
+210 samples; the 10 algorithms that run in Python here re-run on each subset
+(PEARSON, WGCNA, ELASTICNET, PORTIA, ANOVA, TIGRESS_LITE, GENIE3_RF, GENIE3_ET,
+PLSNET, GLASSO); mean of 5 networks.
+
+| samples | best single | vote | agreement rank-avg | **joint GCN pipeline** | joint GCN, masked |
+|---|---|---|---|---|---|
+| 20 | 0.103 (PEARSON) | 0.100 | 0.102 | **0.109** | 0.111 |
+| 50 | 0.121 (GENIE3_RF) | 0.125 | 0.127 | **0.130** | 0.114 |
+| 100 | 0.142 (ANOVA) | 0.136 | 0.143 | **0.155** | 0.133 |
+| 210 | 0.154 (ANOVA) | 0.145 | 0.150 | **0.165** | 0.143 |
+
+- The joint GCN beats the vote on 19 of 20 network x sample-size runs and
+  beats the best single algorithm at every sample size. On DREAM4 its lead
+  over the alternatives grows with more samples (+0.006 at 20 -> +0.011 at 210 over the best
+  single algorithm).
 
 ---
 

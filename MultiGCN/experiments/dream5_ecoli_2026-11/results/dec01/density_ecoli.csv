@@ -1,0 +1,36 @@
+data,method,aupr,auroc,val_auroc,best_epoch,minutes
+E. coli,raw vote,0.1039933218526552,0.6607181015491148,,,
+E. coli,raw rank-average (agreement),0.0794026969767175,0.6593550848417857,,,
+E. coli,best single (PORTIA),0.12100314693928038,0.6445921614559809,,,
+E. coli,deg2 mask-noval-rel | model alone,0.07836541429629423,0.6149539950947813,,300.0,3.2
+E. coli,deg2 mask-noval-rel | pipeline (50/50 with rank-average),0.08483615794532308,0.6493072545317761,,300.0,3.2
+E. coli,deg2 mask-noval-rel | vote over model outputs,0.08113345083365871,0.6185374306454124,,300.0,3.2
+E. coli,deg2 mask-noval-rel | vote over raw + model outputs,0.09812064714902548,0.6424068764187487,,300.0,3.2
+E. coli,deg8 legacy | model alone,0.06067937208694234,0.6482663935753692,,300.0,7.1
+E. coli,deg8 legacy | pipeline (50/50 with rank-average),0.07602266806060477,0.665661692448815,,300.0,7.1
+E. coli,deg8 legacy | vote over model outputs,0.052846724566089714,0.6365555405556224,,300.0,7.1
+E. coli,deg8 legacy | vote over raw + model outputs,0.0884425749153586,0.6550821537845761,,300.0,7.1
+E. coli,deg8 mask-noval-rel | model alone,0.06600713185767342,0.6425591261339695,,300.0,5.7
+E. coli,deg8 mask-noval-rel | pipeline (50/50 with rank-average),0.07513790496079008,0.6637736890013681,,300.0,5.7
+E. coli,deg8 mask-noval-rel | vote over model outputs,0.061642868655803235,0.6356219918118495,,300.0,5.7
+E. coli,deg8 mask-noval-rel | vote over raw + model outputs,0.09191563238387085,0.6583436913643086,,300.0,5.7
+E. coli,deg2.0 legacy | model alone,0.08450412393257387,0.5981065013269034,,300.0,4.4
+E. coli,deg2.0 legacy | pipeline (50/50 with rank-average),0.0857347399441247,0.6390601908750227,,300.0,4.4
+E. coli,deg2.0 legacy | vote over model outputs,0.08379527950677614,0.5987737310839569,,300.0,4.4
+E. coli,deg2.0 legacy | vote over raw + model outputs,0.09817133843871809,0.626673051963774,,300.0,4.4
+E. coli,deg1.0 legacy | model alone,0.0858143675999977,0.5849523717895286,,300.0,3.2
+E. coli,deg1.0 legacy | pipeline (50/50 with rank-average),0.08455953551999705,0.6345084191664552,,300.0,3.2
+E. coli,deg1.0 legacy | vote over model outputs,0.0885701643619372,0.5919790782252944,,300.0,3.2
+E. coli,deg1.0 legacy | vote over raw + model outputs,0.10252177269129537,0.6274215436509676,,300.0,3.2
+E. coli,deg1.0 mask-noval-rel | model alone,0.07863382552941942,0.6150833587772957,,300.0,3.0
+E. coli,deg1.0 mask-noval-rel | pipeline (50/50 with rank-average),0.08587296637075145,0.6539620045263337,,300.0,3.0
+E. coli,deg1.0 mask-noval-rel | vote over model outputs,0.08078017036576508,0.6259358832641101,,300.0,3.0
+E. coli,deg1.0 mask-noval-rel | vote over raw + model outputs,0.10120821365401364,0.6550501729504178,,300.0,3.0
+E. coli,deg0.5 legacy | model alone,0.09025068774976173,0.5607542564863028,,300.0,2.8
+E. coli,deg0.5 legacy | pipeline (50/50 with rank-average),0.08672142697195476,0.619974565553982,,300.0,2.8
+E. coli,deg0.5 legacy | vote over model outputs,0.09167219468159868,0.5740659750076339,,300.0,2.8
+E. coli,deg0.5 legacy | vote over raw + model outputs,0.10398754547984702,0.6202837259694723,,300.0,2.8
+E. coli,deg16.0 legacy | model alone,0.047427923763924046,0.6552989532287922,,300.0,12.0
+E. coli,deg16.0 legacy | pipeline (50/50 with rank-average),0.06671118128572492,0.6696391463764036,,300.0,12.0
+E. coli,deg16.0 legacy | vote over model outputs,0.047081281278474864,0.6434887791771381,,300.0,12.0
+E. coli,deg16.0 legacy | vote over raw + model outputs,0.08612474357771803,0.6644730091490899,,300.0,12.0
