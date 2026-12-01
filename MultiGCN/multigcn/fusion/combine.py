@@ -157,6 +157,39 @@ def rank_average(matrices: Dict[str, np.ndarray],
     return _from_pairs(v.astype(np.float32), n, symmetric, sup)
 
 
+def rank_vote(matrices: Dict[str, np.ndarray], depth: float = 1.0,
+              symmetric: bool = True) -> np.ndarray:
+    """
+    Vote over each algorithm's top hits; no model, no gold standard.
+
+    Every algorithm puts one vote on each of its top round(depth * n_genes)
+    pairs (its own ranking); a pair's score is its vote count, ties broken by
+    the mean rank across algorithms. Flat votes: no algorithm counts more than
+    another.
+
+    Best combination on real data so far: DREAM5 E. coli AUPR 0.105 with 18
+    algorithms (agreement-weighted rank-average 0.080, joint GCN <= 0.10);
+    DREAM4 0.155-0.157 (agreement rank-average 0.162).
+    """
+    names = list(matrices)
+    n = matrices[names[0]].shape[0]
+    sup = _support(matrices, symmetric)
+    N = len(sup[0])
+    if N == 0:
+        return np.zeros((n, n), dtype=np.float32)
+    k = max(1, int(round(depth * n)))
+    cut = 1.0 - k / max(N - 1, 1)            # pair ranks are (rank - 1) / (N - 1)
+    votes = np.zeros(N, dtype=np.float32)
+    mean = np.zeros(N, dtype=np.float64)
+    for a in names:
+        r = _pair_ranks(matrices[a], symmetric, sup)
+        votes += r >= cut
+        mean += r
+    mean /= len(names)
+    v = (votes + 1e-3 * mean) / (len(names) + 1e-3)   # in [0, 1]
+    return _from_pairs(v.astype(np.float32), n, symmetric, sup)
+
+
 def blend_with_inputs(fused: np.ndarray, matrices: Dict[str, np.ndarray],
                       share: float = 0.5,
                       weights: Optional[Dict[str, float]] = None,

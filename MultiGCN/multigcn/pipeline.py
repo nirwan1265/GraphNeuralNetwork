@@ -11,7 +11,7 @@ from .config import Config
 from .data.loaders import (DataError, load_algorithm_matrices, load_edge_list,
                            load_prior_network, read_expression)
 from .evaluation.metrics import binary_metrics, ranking_metrics
-from .fusion.combine import agreement_weights, blend_with_inputs, fuse
+from .fusion.combine import agreement_weights, blend_with_inputs, fuse, rank_vote
 from .inference.runners import get_runner
 from .postprocessing.tukey import tukey_cutoff
 from .params import ParamError, describe, resolved_for, route
@@ -272,16 +272,16 @@ class MultiGCN:
         if not self.matrices:
             self.load()
         cfg = self.config
-        if cfg.model not in ("joint", "separate"):
-            raise ValueError(f"model must be 'joint' or 'separate', got {cfg.model!r}")
+        if cfg.model not in ("joint", "separate", "vote"):
+            raise ValueError(f"model must be 'joint', 'separate' or 'vote', got {cfg.model!r}")
         if cfg.fusion_weights not in ("agreement", "flat"):
             raise ValueError("fusion_weights must be 'agreement' or 'flat'")
         n = len(self.genes)
 
         top_x = cfg.top_x if cfg.degree is None else min(1.0, cfg.degree / (n - 1))
         directed = cfg.directed
-        if directed and cfg.model != "joint":
-            raise ValueError("directed=True needs model='joint'")
+        if directed and cfg.model == "separate":
+            raise ValueError("directed=True needs model='joint' or 'vote'")
         sym = cfg.symmetric and not directed
 
         # Candidate pairs. Directed: regulator rows of the max-symmetrised
@@ -317,6 +317,17 @@ class MultiGCN:
                 self._log(f"  dropping near-empty: {', '.join(self.dropped)} "
                           f"(< {cfg.min_coverage:.0%} of candidate pairs scored)")
                 cand = {a: C for a, C in cand.items() if a not in self.dropped}
+
+        self.reconstructions = {}
+        if cfg.model == "vote":
+            self.weights, self.model_output = None, None
+            self._log(f"  voting: {len(cand)} algorithms x top "
+                      f"{max(1, int(round(cfg.vote_depth * n)))} pairs each")
+            self.fused = rank_vote(cand, cfg.vote_depth, symmetric=sym)
+            if directed and reg_idx is not None:
+                keep = np.zeros(n, dtype=bool); keep[reg_idx] = True
+                self.fused[~keep] = 0.0
+            return self.fused
 
         adjs = {}
         k_dir = max(1, int(round(top_x * n * (n - 1) / 2)))

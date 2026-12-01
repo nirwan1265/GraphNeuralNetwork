@@ -24,6 +24,9 @@ class Config:
     #          per-algorithm model on all five DREAM4 networks, held-out
     #          networks included.
     # "separate": the original one-GAE-per-algorithm model.
+    # "vote": no model - each algorithm votes for its top vote_depth x n_genes
+    #         pairs, ties broken by mean rank. Best on real data (DREAM5
+    #         E. coli) so far; the joint model is best on DREAM4.
     degree: Optional[float] = None  # average neighbours per gene in each input
                                     # graph; overrides top_x when set
                                     # (top_x = degree / (n - 1)). Use for large
@@ -47,6 +50,8 @@ class Config:
                                     # separate model only
 
     # --- fusion ---
+    vote_depth: float = 1.0         # model="vote": each algorithm votes for its
+                                    # top vote_depth x n_genes pairs
     fusion_weights: str = "agreement"   # "agreement" or "flat"
     agreement_power: float = 2.0
     input_blend: float = 0.5        # share of the rank-average of the raw

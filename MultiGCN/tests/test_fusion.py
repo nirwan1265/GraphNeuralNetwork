@@ -76,3 +76,30 @@ def test_rank_average_tracks_the_truth():
     ra = rank_average(mats, agreement_weights(mats))
     from scipy.stats import spearmanr
     assert spearmanr(ra[iu], truth[iu]).statistic > 0.8
+
+
+def test_rank_vote_counts_top_hits_and_breaks_ties_by_mean_rank():
+    from multigcn.fusion.combine import rank_vote
+    n = 6
+    base = np.arange(n * n, dtype=float).reshape(n, n); base = base + base.T
+    a, b, c = base.copy(), base.copy(), base.copy()
+    b[0, 1] = b[1, 0] = 1e6                       # b and c push (0,1) to their top
+    c[0, 1] = c[1, 0] = 1e6
+    out = rank_vote({"a": a, "b": b, "c": c}, depth=0.5)   # top 3 pairs each
+    assert np.allclose(out, out.T)
+    # (0,1) got two votes; a pair in all three tops ranks above it
+    assert out[4, 5] > out[0, 1] > out[0, 2]
+
+
+def test_vote_pipeline_runs_without_torch_training(tmp_path):
+    from multigcn import MultiGCN
+    from multigcn.config import Config
+    rng = np.random.default_rng(0)
+    n = 12
+    genes = [f"G{i}" for i in range(n)]
+    m = MultiGCN(methods=["PEARSON"], config=Config(model="vote"))
+    m.genes = genes
+    m.matrices = {f"alg{k}": (lambda x: x + x.T)(rng.random((n, n))) for k in range(4)}
+    out = m.fit_predict()
+    assert out.shape == (n, n) and np.allclose(out, out.T)
+    assert m.model_output is None and out.max() <= 1 + 1e-6
