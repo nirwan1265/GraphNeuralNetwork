@@ -271,6 +271,24 @@ the top 4,511, identical negatives per seed, predictions frozen before scoring.
 Pipeline AUPR 0.0880 / 0.0875 / 0.0862; no gain. Details:
 `experiments/ecoli_context_density_2026-12/README.md`.
 
+**Status after the Dec 1 E. coli diagnostics (reconstruction route closed):**
+- Context density, masking, the encoder (GCN vs no message passing) and fusion
+  (blend, vote over outputs, GCN as a tie-breaker inside vote tiers) were all
+  tested. None beats the raw vote (0.107).
+- Most evidence is lost when each algorithm's graph is reconstructed, which
+  keeps about 60% of its own targets.
+- 1,681 of the 2,066 true edges get no votes at degree 2, so they get no
+  positive supervision. There the GCN orders pairs worse than the raw
+  continuous scores (AUROC 0.545 vs 0.603).
+- Conclusion: reconstructing sparse algorithm graphs does not teach this
+  model the relationships the algorithms miss. That is not evidence that a
+  GCN cannot help.
+- No further density, encoder or fusion sweeps on this setup.
+- No tier-specific rules (e.g. "GCN only in the 1–2-vote tiers"): those
+  tiers were found using the gold standard.
+- The next change would be the training objective (e.g. predicting held-out
+  expression), specified and reviewed before any run.
+
 **Low-sample test (DREAM4, the few-sample RNA-seq case).** Random subsets of the
 210 samples; the 10 algorithms that run in Python here re-run on each subset
 (PEARSON, WGCNA, ELASTICNET, PORTIA, ANOVA, TIGRESS_LITE, GENIE3_RF, GENIE3_ET,
