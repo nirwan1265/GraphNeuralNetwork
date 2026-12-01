@@ -96,7 +96,12 @@ def train_joint(
     regulators=None,
     node_features: Optional[np.ndarray] = None,
     use_identity: bool = True,
-) -> Dict[str, np.ndarray]:
+    mask_ratio: float = 0.0,
+    val_frac: float = 0.0,
+    exclude_positives: bool = False,
+    eval_every: int = 25,
+    return_info: bool = False,
+):
     """
     Train ONE multi-relational GAE over every algorithm's graph.
 
@@ -106,7 +111,8 @@ def train_joint(
     negatives (binary cross-entropy), averaged over algorithms.
 
     Returns {name: dense reconstruction under that algorithm's decoder,
-    min-max scaled to [0, 1]}.
+    min-max scaled to [0, 1]} (and, with return_info, a dict with the
+    validation history).
 
     directed=True: adjacencies are regulator -> target (row -> column). Every
     gene gets a regulator vector and a target vector, message passing uses one
@@ -115,11 +121,24 @@ def train_joint(
     are drawn from regulator -> gene pairs only and only regulator rows are
     scored - the training task then matches the evaluation.
 
+    Self-supervised options (all label-free; targets are the algorithms' own
+    predicted links, never known biology):
+      mask_ratio   each epoch, hide this share of every algorithm's training
+                   edges from message passing (both directions) and train the
+                   decoder to recover exactly those (MaskGAE-style). Inference
+                   uses the full training graph.
+      val_frac     hold out this share of the distinct predicted links, removed
+                   from EVERY algorithm's graph so no channel can leak them;
+                   every eval_every epochs the model's AUROC on them (vs fixed
+                   non-links) picks the checkpoint that is returned.
+      exclude_positives  never sample a selected link as a negative.
+
     Defaults are the DREAM4-validated settings. Longer training and larger
     embeddings lower the loss but lower AUPR too (1200 epochs / dim 64: loss
     0.44, AUPR 0.151 vs 0.166) - a model that can rebuild every graph exactly
     has memorised them instead of keeping what they share.
     """
+    import copy
     from ..models.relational import DistMultDecoder, JointEncoder
 
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -128,8 +147,8 @@ def train_joint(
 
     names = list(adjacencies)
     n = next(iter(adjacencies.values())).shape[0]
-    pos, src, dst, typ = [], [], [], []
     R = len(names)
+    ij = []
     for r, name in enumerate(names):
         A = adjacencies[name]
         if hasattr(A, "tocoo"):                       # scipy.sparse
@@ -141,12 +160,32 @@ def train_joint(
             keep = i != j; i, j = i[keep], j[keep]
         if len(i) == 0:
             raise ValueError(f"{name}: empty input topology")
-        pos.append(torch.tensor(np.vstack([i, j]), dtype=torch.long, device=device))
-        src += [i, j]; dst += [j, i]
-        typ.append(np.r_[np.full(len(i), r), np.full(len(i), r + R if directed else r)])
-    edge_index = torch.tensor(np.vstack([np.concatenate(src), np.concatenate(dst)]),
-                              dtype=torch.long, device=device)
-    edge_type = torch.tensor(np.concatenate(typ), dtype=torch.long, device=device)
+        ij.append((i.astype(np.int64), j.astype(np.int64)))
+
+    code = lambda i, j: i * n + j                     # pair id (i < j when undirected)
+    union = np.unique(np.concatenate([code(i, j) for i, j in ij]))
+    rng = np.random.default_rng(0 if seed is None else seed)
+
+    # fixed validation links, removed from every channel
+    val_codes = np.array([], dtype=np.int64)
+    if val_frac > 0:
+        val_codes = rng.choice(union, size=max(1, int(round(val_frac * len(union)))),
+                               replace=False)
+        ij = [(i[~np.isin(code(i, j), val_codes)], j[~np.isin(code(i, j), val_codes)])
+              for i, j in ij]
+    pos = [torch.tensor(np.vstack([i, j]), dtype=torch.long, device=device) for i, j in ij]
+    union_t = torch.tensor(np.sort(union), device=device)
+
+    def mp_graph(edges):
+        """message-passing graph from per-relation (2, m) edge tensors"""
+        src, dst, typ = [], [], []
+        for r, e in enumerate(edges):
+            src += [e[0], e[1]]; dst += [e[1], e[0]]
+            typ += [torch.full((e.shape[1],), r, device=device),
+                    torch.full((e.shape[1],), r + R if directed else r, device=device)]
+        return torch.stack([torch.cat(src), torch.cat(dst)]), torch.cat(typ)
+
+    edge_index, edge_type = mp_graph(pos)
 
     feat_dim = 0 if node_features is None else node_features.shape[1]
     encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
@@ -162,25 +201,85 @@ def train_joint(
          torch.tensor(np.asarray(node_features, dtype=np.float32), device=device))
     bce = torch.nn.functional.binary_cross_entropy_with_logits
 
+    def sample_neg(m):
+        if reg is not None:
+            neg = torch.stack([reg[torch.randint(0, len(reg), (m,), device=device)],
+                               torch.randint(0, n, (m,), device=device)])
+        else:
+            neg = torch.randint(0, n, (2, m), device=device)
+        if exclude_positives:
+            a, b = neg
+            if not directed:
+                a, b = torch.minimum(a, b), torch.maximum(a, b)
+            bad = torch.isin(a * n + b, union_t) | (neg[0] == neg[1])
+            neg = neg[:, ~bad]
+        return neg
+
+    # validation: held-out links vs fixed non-links, scored by the mean logit
+    # over all algorithm decoders
+    info = {"val_auroc": []}
+    if val_frac > 0:
+        vi, vj = torch.tensor(val_codes // n, device=device), torch.tensor(val_codes % n, device=device)
+        g = torch.Generator(device="cpu").manual_seed(12345)
+        cand = []
+        while sum(len(c[0]) for c in cand) < len(val_codes):
+            m = 4 * len(val_codes)
+            a = (reg[torch.randint(0, len(reg), (m,), generator=g)] if reg is not None
+                 else torch.randint(0, n, (m,), generator=g))
+            b = torch.randint(0, n, (m,), generator=g)
+            if not directed:
+                a, b = torch.minimum(a, b), torch.maximum(a, b)
+            ok = (a != b) & ~torch.isin(a * n + b, union_t.cpu())
+            cand.append((a[ok], b[ok]))
+        ni = torch.cat([c[0] for c in cand])[:len(val_codes)].to(device)
+        nj = torch.cat([c[1] for c in cand])[:len(val_codes)].to(device)
+        val_pairs = torch.stack([torch.cat([vi, ni]), torch.cat([vj, nj])])
+        val_y = np.r_[np.ones(len(val_codes)), np.zeros(len(ni))]
+        best, best_state = -1.0, None
+
+    def val_score():
+        from sklearn.metrics import roc_auc_score
+        encoder.eval()
+        with torch.no_grad():
+            z = encoder(x, edge_index, edge_type)
+            zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
+            s = torch.stack([decoder(zs, val_pairs, r, zt) for r in range(R)]).mean(0)
+        return roc_auc_score(val_y, s.cpu().numpy())
+
     for epoch in range(epochs):
         encoder.train(); opt.zero_grad()
-        z = encoder(x, edge_index, edge_type)
+        if mask_ratio > 0:
+            vis, tgt = [], []
+            for p in pos:
+                perm = torch.randperm(p.shape[1], device=device)
+                k = max(1, int(round(mask_ratio * p.shape[1])))
+                tgt.append(p[:, perm[:k]]); vis.append(p[:, perm[k:]])
+            ei, et = mp_graph(vis)
+        else:
+            tgt, ei, et = pos, edge_index, edge_type
+        z = encoder(x, ei, et)
         zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         loss = 0.0
         for r in range(R):
-            p = pos[r]
-            m = negatives * p.shape[1]
-            if reg is not None:
-                neg = torch.stack([reg[torch.randint(0, len(reg), (m,), device=device)],
-                                   torch.randint(0, n, (m,), device=device)])
-            else:
-                neg = torch.randint(0, n, (2, m), device=device)
+            p = tgt[r]
+            neg = sample_neg(negatives * p.shape[1])
             lp, ln = decoder(zs, p, r, zt), decoder(zs, neg, r, zt)
             loss = loss + bce(lp, torch.ones_like(lp)) + bce(ln, torch.zeros_like(ln))
         loss = loss / R
         loss.backward(); opt.step()
+        if val_frac > 0 and ((epoch + 1) % eval_every == 0 or epoch + 1 == epochs):
+            v = val_score(); info["val_auroc"].append((epoch + 1, v))
+            if v > best:
+                best = v
+                best_state = (copy.deepcopy(encoder.state_dict()),
+                              copy.deepcopy(decoder.state_dict()))
         if verbose and (epoch + 1) % 50 == 0:
             print(f"    epoch {epoch + 1:4d}/{epochs}  loss {loss.item():.4f}")
+
+    if val_frac > 0 and best_state is not None:
+        encoder.load_state_dict(best_state[0]); decoder.load_state_dict(best_state[1])
+        info["best_val_auroc"] = best
+        info["best_epoch"] = max(info["val_auroc"], key=lambda t: t[1])[0]
 
     encoder.eval()
     out = {}
@@ -200,4 +299,4 @@ def train_joint(
             if rows is not None:
                 s[~rows] = 0.0
             out[name] = s
-    return out
+    return (out, info) if return_info else out

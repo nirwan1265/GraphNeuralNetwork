@@ -106,3 +106,30 @@ def test_load_sequence_features(tmp_path):
     assert F.shape == (51, 18)
     assert (F[-1] == 0).all()                       # unknown gene: all zeros
     assert F[45:50, 8].sum() == 0 and F[:45, 8].all()   # G4..G0 lack protein
+
+
+def test_masked_training_with_validation_checkpoint():
+    _, views = _views()
+    out, info = train_joint(views, epochs=60, seed=0, mask_ratio=0.2, val_frac=0.1,
+                            exclude_positives=True, eval_every=20, return_info=True)
+    assert set(out) == set(views)
+    assert [e for e, _ in info["val_auroc"]] == [20, 40, 60]
+    assert info["best_epoch"] in (20, 40, 60) and 0 <= info["best_val_auroc"] <= 1
+
+
+def test_masked_directed_keeps_regulator_rows_only():
+    _, views = _views()
+    regs = [0, 1, 2, 12, 13]
+    directed = {k: np.triu(v) for k, v in views.items()}
+    out = train_joint(directed, epochs=20, seed=0, directed=True, regulators=regs,
+                      mask_ratio=0.2, val_frac=0.1, exclude_positives=True)
+    for m in out.values():
+        assert set(np.flatnonzero(m.sum(1) > 0)) <= set(regs)
+
+
+def test_masking_recovers_pairs_better_than_chance():
+    """Hidden-across-all-channels validation links should be recovered."""
+    _, views = _views(keep=0.6, n_views=4)
+    _, info = train_joint(views, epochs=150, seed=0, mask_ratio=0.2, val_frac=0.15,
+                          exclude_positives=True, eval_every=50, return_info=True)
+    assert info["best_val_auroc"] > 0.7
