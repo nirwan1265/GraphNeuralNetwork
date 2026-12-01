@@ -1,0 +1,5 @@
+prediction,outside_target_union,distinct_TFs_in_top1000,top1000_in_own_context_union,top1000_in_deg16_context_union,labelled_of_1000,labelled_positive,precision_among_labelled
+ctx2_tgt2|ensemble|model,1476243,119,0.0,956,75,0,0.0
+ctx8_tgt2|ensemble|model,1476243,116,905.0,963,80,2,0.025
+ctx16_tgt2|ensemble|model,1476243,121,965.0,965,75,4,0.05333333333333334
+raw_rank_average_agreement,1476243,141,,1000,81,1,0.012345679012345678

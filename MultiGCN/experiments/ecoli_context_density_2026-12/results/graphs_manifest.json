@@ -1,0 +1,53 @@
+{
+ "algorithms": [
+  "ANOVA",
+  "CLR",
+  "DYNGENIE3",
+  "ELASTICNET",
+  "GENENET",
+  "GENIE3_ET",
+  "GENIE3_RF",
+  "GRNBOOST2",
+  "KBOOST",
+  "LEAP",
+  "MRNET",
+  "MRNETB",
+  "PCIT",
+  "PEARSON",
+  "PLSNET",
+  "PORTIA",
+  "TIGRESS_LITE",
+  "WGCNA"
+ ],
+ "directed": [
+  "ANOVA",
+  "DYNGENIE3",
+  "ELASTICNET",
+  "GENIE3_ET",
+  "GENIE3_RF",
+  "GRNBOOST2",
+  "KBOOST",
+  "LEAP",
+  "PLSNET",
+  "PORTIA",
+  "TIGRESS_LITE"
+ ],
+ "undirected": [
+  "CLR",
+  "GENENET",
+  "MRNET",
+  "MRNETB",
+  "PCIT",
+  "PEARSON",
+  "WGCNA"
+ ],
+ "n_genes": 4511,
+ "n_tfs": 334,
+ "n_candidates": 1506340,
+ "edge_budget": {
+  "2": 4511,
+  "8": 18044,
+  "16": 36088
+ },
+ "scores_sha256": "c8f033c011d8c312ee571d1f64ec84e89ec1bdc6255c013f4d2b7a2275955da6"
+}

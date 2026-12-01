@@ -101,6 +101,8 @@ def train_joint(
     exclude_positives: bool = False,
     eval_every: int = 25,
     return_info: bool = False,
+    target_adjacencies: Optional[dict] = None,
+    neg_seed: Optional[int] = None,
 ):
     """
     Train ONE multi-relational GAE over every algorithm's graph.
@@ -137,12 +139,25 @@ def train_joint(
                          pairs nobody picked - DREAM4 net 3 AUPR 0.22 -> 0.14);
                          "relation" excludes only that algorithm's own links.
 
+    Context vs targets (experimental, off by default):
+      target_adjacencies  {name: adjacency}; when given, `adjacencies` is only
+                          the message-passing context and the positives of the
+                          loss come from these targets alone (context-only
+                          edges are never positives). "relation" negative
+                          exclusion then excludes the relation's targets.
+                          Not combined with mask_ratio / val_frac.
+      neg_seed            draw negatives from a separate CPU generator with
+                          this seed, so matched runs get identical negatives
+                          whatever the context graph.
+    info also carries per-epoch losses and SHA-256 fingerprints of the positive
+    pairs and of every negative sample used.
+
     Defaults are the DREAM4-validated settings. Longer training and larger
     embeddings lower the loss but lower AUPR too (1200 epochs / dim 64: loss
     0.44, AUPR 0.151 vs 0.166) - a model that can rebuild every graph exactly
     has memorised them instead of keeping what they share.
     """
-    import copy
+    import copy, hashlib
     from ..models.relational import DistMultDecoder, JointEncoder
 
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -152,6 +167,24 @@ def train_joint(
     names = list(adjacencies)
     n = next(iter(adjacencies.values())).shape[0]
     R = len(names)
+    if target_adjacencies is not None:
+        if set(target_adjacencies) != set(names):
+            raise ValueError("target_adjacencies must have the same algorithms as adjacencies")
+        if mask_ratio > 0 or val_frac > 0:
+            raise ValueError("target_adjacencies is not combined with mask_ratio / val_frac")
+
+    def edges_of(A, name):
+        if hasattr(A, "tocoo"):                       # scipy.sparse
+            A = A.tocoo()
+            keep = (A.col != A.row) if directed else (A.col > A.row)
+            i, j = A.row[keep], A.col[keep]
+        else:
+            i, j = np.nonzero(A if directed else np.triu(A, 1))
+            keep = i != j; i, j = i[keep], j[keep]
+        if len(i) == 0:
+            raise ValueError(f"{name}: empty input topology")
+        return i.astype(np.int64), j.astype(np.int64)
+
     ij = []
     for r, name in enumerate(names):
         A = adjacencies[name]
@@ -168,7 +201,9 @@ def train_joint(
 
     code = lambda i, j: i * n + j                     # pair id (i < j when undirected)
     union = np.unique(np.concatenate([code(i, j) for i, j in ij]))
-    rel_codes = [torch.tensor(np.sort(code(i, j)), device=device) for i, j in ij]
+    tij = ([edges_of(target_adjacencies[a], a) for a in names]
+           if target_adjacencies is not None else None)
+    rel_codes = [torch.tensor(np.sort(code(i, j)), device=device) for i, j in (tij or ij)]
     if exclude_positives not in (False, True, "union", "relation"):
         raise ValueError("exclude_positives must be False, True/'union' or 'relation'")
     rng = np.random.default_rng(0 if seed is None else seed)
@@ -181,6 +216,10 @@ def train_joint(
         ij = [(i[~np.isin(code(i, j), val_codes)], j[~np.isin(code(i, j), val_codes)])
               for i, j in ij]
     pos = [torch.tensor(np.vstack([i, j]), dtype=torch.long, device=device) for i, j in ij]
+    pos_tgt = (pos if tij is None else
+               [torch.tensor(np.vstack([i, j]), dtype=torch.long, device=device) for i, j in tij])
+    neg_gen = (None if neg_seed is None
+               else torch.Generator(device="cpu").manual_seed(int(neg_seed)))
     union_t = torch.tensor(np.sort(union), device=device)
 
     def mp_graph(edges):
@@ -209,7 +248,13 @@ def train_joint(
     bce = torch.nn.functional.binary_cross_entropy_with_logits
 
     def sample_neg(m, r):
-        if reg is not None:
+        if neg_gen is not None:                   # independent stream, CPU
+            if reg is not None:
+                neg = torch.stack([reg.cpu()[torch.randint(0, len(reg), (m,), generator=neg_gen)],
+                                   torch.randint(0, n, (m,), generator=neg_gen)]).to(device)
+            else:
+                neg = torch.randint(0, n, (2, m), generator=neg_gen).to(device)
+        elif reg is not None:
             neg = torch.stack([reg[torch.randint(0, len(reg), (m,), device=device)],
                                torch.randint(0, n, (m,), device=device)])
         else:
@@ -225,7 +270,12 @@ def train_joint(
 
     # validation: held-out links vs fixed non-links, scored by the mean logit
     # over all algorithm decoders
-    info = {"val_auroc": []}
+    info = {"val_auroc": [], "loss": []}
+    neg_hash = hashlib.sha256()
+    info["positive_sha256"] = [hashlib.sha256(np.sort((p[0] * n + p[1]).cpu().numpy()).tobytes()).hexdigest()
+                               for p in pos_tgt]
+    info["n_positive"] = [int(p.shape[1]) for p in pos_tgt]
+    info["n_context"] = [int(p.shape[1]) for p in pos]
     if val_frac > 0:
         vi, vj = torch.tensor(val_codes // n, device=device), torch.tensor(val_codes % n, device=device)
         g = torch.Generator(device="cpu").manual_seed(12345)
@@ -264,17 +314,19 @@ def train_joint(
                 tgt.append(p[:, perm[:k]]); vis.append(p[:, perm[k:]])
             ei, et = mp_graph(vis)
         else:
-            tgt, ei, et = pos, edge_index, edge_type
+            tgt, ei, et = pos_tgt, edge_index, edge_type
         z = encoder(x, ei, et)
         zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         loss = 0.0
         for r in range(R):
             p = tgt[r]
             neg = sample_neg(negatives * p.shape[1], r)
+            neg_hash.update(neg.cpu().numpy().tobytes())
             lp, ln = decoder(zs, p, r, zt), decoder(zs, neg, r, zt)
             loss = loss + bce(lp, torch.ones_like(lp)) + bce(ln, torch.zeros_like(ln))
         loss = loss / R
         loss.backward(); opt.step()
+        info["loss"].append(float(loss.item()))
         if val_frac > 0 and ((epoch + 1) % eval_every == 0 or epoch + 1 == epochs):
             v = val_score(); info["val_auroc"].append((epoch + 1, v))
             if v > best:
@@ -289,6 +341,7 @@ def train_joint(
         info["best_val_auroc"] = best
         info["best_epoch"] = max(info["val_auroc"], key=lambda t: t[1])[0]
 
+    info["negative_sha256"] = neg_hash.hexdigest()
     encoder.eval()
     out = {}
     rows = None

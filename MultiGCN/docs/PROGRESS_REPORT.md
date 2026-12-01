@@ -265,6 +265,12 @@ sampling is done right.
   (0.047 at degree 16 -> 0.090 at degree 0.5) but never reaches the raw vote.
   DREAM4 is the opposite (denser was fine). Masking does not help at any density.
 
+**Denser context, fixed targets (E. coli, controlled):** message passing over
+each algorithm's top 4,511 / 18,044 / 36,088 directed edges, positives fixed at
+the top 4,511, identical negatives per seed, predictions frozen before scoring.
+Pipeline AUPR 0.0880 / 0.0875 / 0.0862; no gain. Details:
+`experiments/ecoli_context_density_2026-12/README.md`.
+
 **Low-sample test (DREAM4, the few-sample RNA-seq case).** Random subsets of the
 210 samples; the 10 algorithms that run in Python here re-run on each subset
 (PEARSON, WGCNA, ELASTICNET, PORTIA, ANOVA, TIGRESS_LITE, GENIE3_RF, GENIE3_ET,

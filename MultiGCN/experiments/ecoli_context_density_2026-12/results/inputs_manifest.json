@@ -1,0 +1,33 @@
+{
+ "n_genes": 4511,
+ "n_tfs": 334,
+ "n_candidates": 1506340,
+ "expression_sha256": "2ccc5a84b3fee6c390ac3ecccebf4ee33cddf8c631517a56ca70ee75169a8634",
+ "tf_list_sha256": "69dff62d76c1cf5cb45ecfa4301734b8c4885bd8cdbc0d1d1a824fab7ab8cd5b",
+ "algorithms": [
+  "ANOVA",
+  "CLR",
+  "DYNGENIE3",
+  "ELASTICNET",
+  "GENENET",
+  "GENIE3_ET",
+  "GENIE3_RF",
+  "GRNBOOST2",
+  "KBOOST",
+  "LEAP",
+  "MRNET",
+  "MRNETB",
+  "PCIT",
+  "PEARSON",
+  "PLSNET",
+  "PORTIA",
+  "TIGRESS_LITE",
+  "WGCNA"
+ ],
+ "excluded_low_coverage": [
+  "ARACNE",
+  "C3NET",
+  "DYNUGENE",
+  "INFERELATOR"
+ ]
+}

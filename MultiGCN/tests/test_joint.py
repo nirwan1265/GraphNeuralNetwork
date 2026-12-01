@@ -142,3 +142,40 @@ def test_relation_negative_exclusion_runs_and_rejects_bad_value():
     assert set(out) == set(views)
     with pytest.raises(ValueError):
         train_joint(views, epochs=1, seed=0, exclude_positives="everything")
+
+
+def test_context_targets_split_uses_only_targets_as_positives():
+    import hashlib
+    _, views = _views()
+    names = list(views)
+    n = views[names[0]].shape[0]
+    tgt = {}
+    for k, v in views.items():                 # targets: a subset of each context graph
+        t = np.triu(v, 1).copy(); i, j = np.nonzero(t); t[i[::2], j[::2]] = 0
+        tgt[k] = t + t.T
+    _, info = train_joint(views, epochs=5, seed=0, target_adjacencies=tgt, neg_seed=7,
+                          exclude_positives="relation", return_info=True)
+    for r, k in enumerate(names):
+        i, j = np.nonzero(np.triu(tgt[k], 1))
+        assert info["positive_sha256"][r] == hashlib.sha256(np.sort(i * n + j).astype(np.int64).tobytes()).hexdigest()
+        assert info["n_positive"][r] < info["n_context"][r]
+
+
+def test_neg_seed_gives_identical_negatives_across_contexts():
+    _, views = _views()
+    tgt = {k: v.copy() for k, v in views.items()}
+    denser = {k: np.maximum(v, np.eye(v.shape[0], k=1) + np.eye(v.shape[0], k=-1)) for k, v in views.items()}
+    _, a = train_joint(views, epochs=5, seed=0, target_adjacencies=tgt, neg_seed=3,
+                       exclude_positives="relation", return_info=True)
+    _, b = train_joint(denser, epochs=5, seed=0, target_adjacencies=tgt, neg_seed=3,
+                       exclude_positives="relation", return_info=True)
+    assert a["negative_sha256"] == b["negative_sha256"]
+    assert a["n_context"] != b["n_context"]
+
+
+def test_context_equals_targets_matches_default_training():
+    _, views = _views()
+    a = train_joint(views, epochs=20, seed=0)
+    b = train_joint(views, epochs=20, seed=0, target_adjacencies=views)
+    for k in a:
+        assert np.array_equal(a[k], b[k])

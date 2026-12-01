@@ -64,6 +64,7 @@ Re-testing any of it without new evidence repeats finished work.
 | Masked-edge (MaskGAE-style) training, 20% per epoch | DREAM4 pipeline 0.174 = default; E. coli 0.075-0.086 vs 0.076-0.087 | no gain at any density |
 | Negatives exclude the union of all algorithms' links | DREAM4 model-only 0.165 -> 0.126 | union covers 46% of pairs; use per-algorithm exclusion |
 | 5% links held out for checkpoint selection | DREAM4 net 1 pipeline 0.155 -> 0.142 | loses training data |
+| Denser message-passing context with fixed degree-2 targets (E. coli) | pipeline 0.0880 -> 0.0875 / 0.0862; model-only +0.003 / -0.003, within seed noise | context density is not what limits the model (`experiments/ecoli_context_density_2026-12/`) |
 | Denser inputs on E. coli (degree 8, 16) | pipeline 0.076 / 0.067 vs 0.087 at degree 2 | sparser is better on real data |
 
 ## Open items
