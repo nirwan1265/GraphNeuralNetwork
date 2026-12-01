@@ -41,7 +41,7 @@ def rgcn(mats, genes):
 
 
 rows = []
-for net in (1, 2):
+for net in [int(x) for x in os.environ.get("NETS", "1,2").split(",")]:
     genes = list(pd.read_csv(f"{DATA}/Database.DREAM4/EXP/dream4_100_0{net}_exp.csv", index_col=0).index)
     G = load_gold_standard(f"{DATA}/Database.DREAM4/GS/dream4_100_0{net}_gs.csv", genes)
     add = lambda name, S: rows.append(dict(net=net, method=name, **ranking_metrics(S, G, undirected=True)))
@@ -63,7 +63,7 @@ for net in (1, 2):
     add("B5 R-GCN on subset-averaged algorithm scores", rgcn(avgP, genes))
     add("B5b same + all-sample scores in the average", rgcn({a: (5 * avgP[a] + Pf[a]) / 6 for a in ALGS}, genes))
     print(f"net{net} done", flush=True)
-df = pd.DataFrame(rows); df.to_csv(f"{OUT}/bagging_dream4_nets12.csv", index=False)
+df = pd.DataFrame(rows); df.to_csv(f"{OUT}/bagging_dream4_nets" + os.environ.get("NETS", "1,2").replace(",", "") + ".csv", index=False)
 pd.set_option("display.width", 200)
 t = df.pivot_table(index="method", columns="net", values="aupr", sort=False); t["mean"] = t.mean(1)
 a = df.pivot_table(index="method", columns="net", values="auroc", sort=False).mean(1).rename("auroc mean")
