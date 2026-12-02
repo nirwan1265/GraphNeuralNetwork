@@ -26,6 +26,16 @@ export COMBINE_MEM=96G
 export COMBINE_CPUS=16
 export MAX_PARALLEL=40            # array jobs running at once
 
+# One job per dataset (run_dataset.sbatch): one node runs every algorithm,
+# PARALLEL_ALGS at a time, each with (node CPUs / PARALLEL_ALGS) threads.
+export PARALLEL_ALGS="${PARALLEL_ALGS:-4}"
+export ALG_TIMEOUT="${ALG_TIMEOUT:-60h}"   # per algorithm; leaves time in a 3-day job
+                                           # for the combine. Unfinished ones are skipped.
+
+# Container algorithms (--containers) run with Apptainer.
+export APPTAINER_MODULE="${APPTAINER_MODULE:-apptainer/1.4.2-1}"
+export APPTAINER_TMPDIR="${APPTAINER_TMPDIR:-$MULTIGCN_SIF_DIR/tmp}"
+
 export DYNGENIE3_PATH="$MULTIGCN_EXT/dynGENIE3/dynGENIE3_python"
 export SWING_PATH="$MULTIGCN_EXT/SWING"
 
@@ -39,6 +49,7 @@ load_conda() {
 }
 
 activate_env() {
+  [ -n "$APPTAINER_MODULE" ] && module load "$APPTAINER_MODULE" >/dev/null 2>&1
   [ -n "${MULTIGCN_NO_ACTIVATE:-}" ] && return 0     # environment already active
   load_conda || return 1
   if [ "$CONDA_CMD" = conda ]; then eval "$(conda shell.bash hook)"; conda activate "$MULTIGCN_ENV"

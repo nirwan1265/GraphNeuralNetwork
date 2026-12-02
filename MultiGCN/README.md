@@ -138,7 +138,7 @@ environment (Python + R) and DREAM4 / DREAM5 benchmark preparation.
 bash hpc/setup.sh                       # once, login node
 python hpc/prepare_benchmarks.py --dream4 ... --dream5 ... --out benchmarks
 sbatch hpc/check.sh                     # smoke test on DREAM4 network 1
-bash hpc/submit.sh                      # ~270 jobs: 8 datasets x every algorithm
+sbatch hpc/run_dataset.sbatch dream4_1  # one dataset = one node = one job
 cat results/summary.csv
 ```
 

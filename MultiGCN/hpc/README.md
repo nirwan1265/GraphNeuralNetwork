@@ -1,12 +1,18 @@
 # Running MultiGCN on a Slurm cluster
 
-Every algorithm runs as its own Slurm job, so slow algorithms run side by side
-instead of one after another. When they finish, one job per dataset trains the
-R-GCN on all the edge lists and combines them with ACAT. A final step scores
-everything against the gold standard. The gold standard is read only in that
-scoring step.
+**One dataset = one node = one job** (`run_dataset.sbatch`). The job runs
+every algorithm on the node, several at once, each with its own share of the
+CPUs. It then trains the R-GCN on all the edge lists, combines them with ACAT,
+and scores the result if the dataset has a gold standard. The gold standard is
+read only in that last step. An algorithm that fails, or runs past its time
+limit (`ALG_TIMEOUT`, default 60 h), is left out, and the rest still get
+combined.
+
+The alternative (`submit.sh`) gives every algorithm its own Slurm job.
 
 ```
+run_dataset.sbatch        one dataset, one node, one job (algorithms -> combine -> score)
+pull_containers.sh        one time, only for --containers: images -> .sif (login node)
 setup.sh                  one time: conda env (Python + R), R extras, source clones
 prepare_benchmarks.py     DREAM4 1-5 and DREAM5 networks 1, 3, 4 -> benchmarks/
 check.sh                  smoke test: every algorithm on DREAM4 network 1
@@ -68,7 +74,26 @@ Runs each algorithm on DREAM4 network 1 and prints `ok` / `FAILED` per
 algorithm, then the combined score. Fix anything that failed before the big run
 (the per-algorithm log is in `logs/check_<ALG>.log`).
 
-## 4. Run everything
+## 4. Run: one job per dataset
+
+```bash
+sbatch hpc/run_dataset.sbatch dream4_1
+for d in dream4_1 dream4_2 dream4_3 dream4_4 dream4_5 dream5_net1_insilico dream5_net3_ecoli dream5_net4_yeast; do
+  sbatch -J "$d" hpc/run_dataset.sbatch "$d"
+done
+sbatch -J sorghum hpc/run_dataset.sbatch my_sorghum     # your data: benchmarks/my_sorghum/expression.csv
+sbatch hpc/run_dataset.sbatch dream5_net3_ecoli --containers
+```
+
+The job asks for a whole node (`--exclusive --mem=0`, 3 days). Settings in
+`config.sh`: `PARALLEL_ALGS` (algorithms at once, default 4) and `ALG_TIMEOUT`.
+Output goes to `results/<dataset>/`: `fused_edges.csv`, `lists/` (one edge
+list per algorithm), `status.tsv` (ok / FAILED / TIMEOUT and seconds per
+algorithm), `scores.csv`, plus `results/summary.csv` across datasets. If the
+node is hard to get, swap `--exclusive --mem=0` for, say, `--cpus-per-task=32
+--mem=128G`.
+
+## 4b. Alternative: one job per algorithm
 
 ```bash
 bash hpc/submit.sh                          # all 8 datasets, Python + R algorithms
@@ -107,11 +132,15 @@ by hand, for example after a slow algorithm finally finishes:
 Time-series algorithms run only on DREAM4, the only benchmark here with a time
 series. Knockout methods are left out: the benchmark is expression only.
 
-**Containers (experimental).** HPC clusters have Apptainer rather than Docker.
-MultiGCN pulls each image once into `$MULTIGCN_SIF_DIR` (several GB each: put it
-on scratch) and finds the image's working directory automatically. This path
-hasn't been tested on a cluster yet. Try `check.sh --containers` first. If an
-image fails to find its scripts, set `MULTIGCN_CONTAINER_WORKDIR`.
+**Containers (experimental).** With no Docker on the cluster, MultiGCN runs
+these images with Apptainer automatically; the code doesn't change. Every job
+loads `APPTAINER_MODULE` (default `apptainer/1.4.2-1`, set in `config.sh`).
+Pull the images once on a login node, since compute nodes may have no internet:
+`bash hpc/pull_containers.sh`. The `.sif` files are several GB each and go to
+`$MULTIGCN_SIF_DIR`, so put that on scratch. The script also prints the working
+directory it found inside each image. This path hasn't been tested on a
+cluster yet. Try `sbatch hpc/check.sh --containers` first. If an image can't
+find its scripts, set `MULTIGCN_CONTAINER_WORKDIR`.
 
 ## Using it on your own matrix (Python)
 

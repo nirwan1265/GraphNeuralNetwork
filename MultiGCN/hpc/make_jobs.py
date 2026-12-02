@@ -22,12 +22,13 @@ if __name__ == "__main__":
     ap.add_argument("--algorithms", help="comma separated subset (default: all)")
     ap.add_argument("--containers", action="store_true", help="include container-only algorithms (Apptainer)")
     a = ap.parse_args()
-    names = a.datasets.split(",") if a.datasets else sorted(p.name for p in a.bench.iterdir() if (p / "meta.json").exists())
+    names = a.datasets.split(",") if a.datasets else sorted(p.name for p in a.bench.iterdir() if (p / "expression.csv").exists())
     only = set(a.algorithms.split(",")) if a.algorithms else None
     a.out.mkdir(parents=True, exist_ok=True)
     fast, slow = [], []
     for d in names:
-        meta = json.load(open(a.bench / d / "meta.json"))
+        mf = a.bench / d / "meta.json"          # optional for your own data
+        meta = json.load(open(mf)) if mf.exists() else {"time_series": (a.bench / d / "timeseries.csv").exists()}
         for alg, s in ALGORITHMS.items():
             if only and alg not in only:
                 continue
