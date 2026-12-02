@@ -8,7 +8,7 @@ DREAM5 (eval "directed"): regulator -> target pairs listed in the gold
 standard (the official DREAM5 convention: unlabelled pairs are not scored).
 
 Usage:
-    python hpc/score_benchmarks.py --bench benchmarks --results results [--dataset dream4_1]
+    python hpc/score_benchmarks.py --bench benchmarks --results results [--dataset dream4_ts100_1]
 Writes results/<dataset>/scores.csv and results/summary.csv.
 """
 import argparse, json

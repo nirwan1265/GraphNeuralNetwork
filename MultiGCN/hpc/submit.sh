@@ -1,7 +1,7 @@
 #!/bin/bash
 # Submit everything: one job per (dataset, algorithm), then the combination.
 #     bash hpc/submit.sh                       # all datasets, Python + R algorithms
-#     bash hpc/submit.sh --datasets dream4_1   # one dataset
+#     bash hpc/submit.sh --datasets dream4_ts100_1   # one dataset
 #     bash hpc/submit.sh --containers          # also the container algorithms (Apptainer)
 # Two combine passes per dataset: a first look once the fast algorithms are
 # done, and the final one once the slow ones are done (or hit their time limit).
