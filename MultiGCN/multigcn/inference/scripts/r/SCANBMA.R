@@ -58,7 +58,7 @@ cat("ScanBMA:", nTimePoints, "time points,", ncol(expr), "genes\n")
 edges <- networkBMA(
   data = expr, nTimePoints = nTimePoints, ordering = "bic1",
   nvar = min(nvar, ncol(expr)), self = TRUE,
-  control = ScanBMAcontrol(gCtrl = g, OR = oddsR)
+  control = ScanBMAcontrol(gCtrl = gControl(g0 = g), OR = oddsR)
 )
 
 conf <- data.frame(

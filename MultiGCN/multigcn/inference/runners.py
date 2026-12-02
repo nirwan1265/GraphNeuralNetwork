@@ -170,6 +170,96 @@ class DockerRunner(BaseRunner):
         shutil.rmtree(work, ignore_errors=True)
 
 
+class ApptainerRunner(DockerRunner):
+    """
+    Runs the same container images with Apptainer/Singularity, which HPC
+    clusters provide instead of Docker. Images are pulled once to a .sif in
+    $MULTIGCN_SIF_DIR (default ~/.cache/multigcn/sif; point it at scratch,
+    MATLAB-runtime images are several GB).
+
+    Apptainer does not apply the image's WORKDIR, and GENECI's wrappers need it
+    (relative entrypoints, ./data_out). It is found by locating the
+    entrypoint's relative script inside the image, or set explicitly with
+    $MULTIGCN_CONTAINER_WORKDIR.
+    """
+    CANDIDATES = "/ /app /usr/src/app /home /opt /root /code /src /workdir /work"
+
+    @staticmethod
+    def executable():
+        return shutil.which("apptainer") or shutil.which("singularity")
+
+    def available(self) -> bool:
+        return self.executable() is not None
+
+    def sif(self) -> Path:
+        import os
+        d = Path(os.environ.get("MULTIGCN_SIF_DIR", "~/.cache/multigcn/sif")).expanduser()
+        d.mkdir(parents=True, exist_ok=True)
+        return d / (self.spec.docker_image.replace("/", "_").replace(":", "_") + ".sif")
+
+    def pull(self, quiet: bool = False) -> None:
+        sif = self.sif()
+        if sif.exists():
+            return
+        if not quiet:
+            print(f"    pulling {self.spec.docker_image} -> {sif} (first use only) ...")
+        _run([self.executable(), "pull", str(sif), f"docker://{self.spec.docker_image}"],
+             name=f"pull {self.spec.docker_image}")
+
+    def workdir(self) -> str:
+        import os, shlex
+        if os.environ.get("MULTIGCN_CONTAINER_WORKDIR"):
+            return os.environ["MULTIGCN_CONTAINER_WORKDIR"].rstrip("/")
+        exe, sif = self.executable(), str(self.sif())
+        rs = subprocess.run([exe, "exec", sif, "cat", "/.singularity.d/runscript"],
+                            capture_output=True, text=True).stdout
+        tokens = []
+        for line in rs.splitlines():
+            if line.startswith(("OCI_ENTRYPOINT=", "OCI_CMD=")):
+                val = line.split("=", 1)[1].strip().strip("'\"")
+                try:
+                    tokens += shlex.split(val)
+                except ValueError:
+                    tokens += val.split()
+        rel = [t.strip("'\",[]") for t in tokens]
+        rel = [t for t in rel if t and not t.startswith(("/", "-", "$"))
+               and ("/" in t or t.endswith((".py", ".R", ".r", ".sh", ".jl")))]
+        for t in rel:
+            probe = (f'for d in {self.CANDIDATES}; do [ -e "$d/{t}" ] && {{ echo "$d"; exit 0; }}; done; '
+                     f'p=$(find / -xdev -path "*/{t}" 2>/dev/null | head -1); '
+                     f'[ -n "$p" ] && echo "${{p%/{t}}}"')
+            out = subprocess.run([exe, "exec", sif, "sh", "-c", probe],
+                                 capture_output=True, text=True).stdout.strip()
+            if out:
+                return out.splitlines()[0].rstrip("/")
+        return ""
+
+    def _execute(self, expression_file: Path, output_dir: Path) -> None:
+        if not self.available():
+            raise RunnerError(f"{self.spec.name} needs apptainer or singularity on PATH.")
+        self.pull()
+        work = output_dir / f"_container_in_{self.spec.name}"
+        work.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(expression_file, work / expression_file.name)
+        wd = self.workdir()
+        cmd = [self.executable(), "run", "--cleanenv", "--writable-tmpfs",
+               "--pwd", wd or "/",
+               "--bind", f"{work}:{wd}/data_in", "--bind", f"{output_dir}:{wd}/data_out",
+               str(self.sif()), f"data_in/{expression_file.name}", "data_out",
+               ] + list(self.spec.extra_args)
+        _run(cmd, name=self.spec.name)
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def _container_runner(spec, params, time_series, platform):
+    """Docker when it is installed, else Apptainer/Singularity (HPC)."""
+    if shutil.which("docker") is None and ApptainerRunner.executable():
+        return ApptainerRunner(spec, params, time_series)
+    r = DockerRunner(spec, params, time_series)
+    r.platform = platform
+    return r
+
+
 RUNNERS = {
     Runtime.R: RScriptRunner,
     Runtime.PYTHON: PythonRunner,
@@ -182,13 +272,10 @@ def get_runner(spec: AlgorithmSpec, prefer_docker: bool = False,
                params=None, time_series=None,
                docker_platform: str = "linux/amd64") -> BaseRunner:
     if prefer_docker and spec.docker_image:
-        runner = DockerRunner(spec, params, time_series)
-        runner.platform = docker_platform
-        return runner
+        return _container_runner(spec, params, time_series, docker_platform)
     cls = RUNNERS.get(spec.runtime)
     if cls is None:
         raise RunnerError(f"No runner for runtime {spec.runtime}")
-    runner = cls(spec, params, time_series)
-    if isinstance(runner, DockerRunner):
-        runner.platform = docker_platform
-    return runner
+    if cls is DockerRunner:
+        return _container_runner(spec, params, time_series, docker_platform)
+    return cls(spec, params, time_series)

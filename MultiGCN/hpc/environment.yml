@@ -1,0 +1,42 @@
+# MultiGCN on an HPC: Python + R in one conda environment.
+# Every R package that exists on conda-forge/bioconda is installed here;
+# the rest (LEAP, G1DBN, tigress, networkBMA) are installed by hpc/install_r_extras.R.
+# Tested: this file solves and every R wrapper runs (DREAM4 network 1).
+name: multigcn
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - r-base=4.2                # bioconda Bioconductor builds (CeTF, KBoost, minet, TDARACNE) solve together on 4.2
+  - r-jsonlite
+  - r-remotes
+  - r-lars                    # tigress
+  - r-mass
+  - r-igraph                  # G1DBN
+  - r-bma                     # networkBMA dependencies, so only it compiles
+  - r-leaps
+  - r-rcpp
+  - r-rcpparmadillo
+  - r-rcppeigen
+  - r-bh
+  - make                      # compilers for the few R packages built from source
+  - c-compiler
+  - cxx-compiler
+  - fortran-compiler
+  - bioconductor-biobase
+  - bioconductor-minet        # ARACNE, CLR, MRNET, MRNETB
+  - r-bc3net                  # BC3NET
+  - r-c3net                   # C3NET
+  - bioconductor-cetf         # PCIT
+  - bioconductor-kboost       # KBOOST
+  - r-biocmanager            # networkBMA comes from Bioconductor (install_r_extras.R)
+  - bioconductor-tdaracne     # TDARACNE (time series)
+  - r-bnlearn                 # BNLEARN
+  - r-ppcor                   # PPCOR
+  - r-genenet                 # GENENET
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch
+      - torch-geometric

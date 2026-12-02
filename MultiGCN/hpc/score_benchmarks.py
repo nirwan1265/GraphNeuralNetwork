@@ -1,0 +1,101 @@
+"""
+Score every algorithm and the MultiGCN output against the gold standard.
+The gold standard is read here and nowhere else in the pipeline.
+
+DREAM4 (eval "undirected"): every gene pair once, both directions merged.
+DREAM5 (eval "directed"): regulator -> target pairs listed in the gold
+standard (the official DREAM5 convention: unlabelled pairs are not scored).
+
+Usage:
+    python hpc/score_benchmarks.py --bench benchmarks --results results [--dataset dream4_1]
+Writes results/<dataset>/scores.csv and results/summary.csv.
+"""
+import argparse, json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+from multigcn.data.loaders import load_edge_list
+from multigcn.evaluation.metrics import load_gold_standard
+
+# Algorithms whose scores have no direction (pair scored by the max of both orders)
+UNDIRECTED = {"PEARSON", "WGCNA", "PCIT", "CLR", "MRNET", "MRNETB", "ARACNE", "C3NET",
+              "BC3NET", "GENENET", "GLASSO", "PPCOR", "PIDC", "PUC", "BNLEARN"}
+
+
+def genes_of(expr):
+    return list(pd.read_csv(expr, index_col=0, usecols=[0]).index)
+
+
+def score_dataset(bench: Path, results: Path, name: str) -> pd.DataFrame:
+    b, r = bench / name, results / name
+    meta = json.load(open(b / "meta.json"))
+    genes = genes_of(b / "expression.csv"); n = len(genes); gp = {g: i for i, g in enumerate(genes)}
+    gold = next(p for p in b.iterdir() if p.stem == "gold")
+    if meta["eval"] == "undirected":
+        G = load_gold_standard(gold, genes); iu = np.triu_indices(n, 1)
+        y = (np.maximum(G, G.T)[iu] > 0).astype(int)
+        pick = lambda M, alg: np.maximum(M, M.T)[iu]
+    else:
+        gs = pd.read_csv(gold, sep="\t", header=None)
+        gs = gs[gs[0].isin(gp) & gs[1].isin(gp)]
+        I, J = gs[0].map(gp).to_numpy(), gs[1].map(gp).to_numpy(); y = gs[2].to_numpy().astype(int)
+        pick = lambda M, alg: np.maximum(M[I, J], M[J, I]) if alg in UNDIRECTED else M[I, J]
+    rows = []
+    for f in sorted((r / "lists").glob("GRN_*.csv")):
+        alg = f.stem[4:]
+        try:
+            s = pick(load_edge_list(f, genes), alg)
+        except Exception as e:                      # a broken list is reported, not fatal
+            rows.append(dict(dataset=name, method=alg, kind="algorithm", error=str(e)[:200])); continue
+        rows.append(dict(dataset=name, method=alg, kind="algorithm", coverage=float((s > 0).mean()),
+                         aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
+    fe = r / "fused_edges.csv"
+    if fe.exists():
+        e = pd.read_csv(fe)
+        M = np.zeros((n, n), np.float32)
+        M[e.regulator.map(gp).to_numpy(), e.target.map(gp).to_numpy()] = e.score.to_numpy()
+        if meta["eval"] == "undirected":
+            M = np.maximum(M, M.T)
+        s = pick(M, "MultiGCN") if meta["eval"] == "undirected" else M[I, J]
+        rows.append(dict(dataset=name, method="MultiGCN", kind="combined",
+                         aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
+    df = pd.DataFrame(rows)
+    if "aupr" in df:
+        df = df.sort_values("aupr", ascending=False)
+    df["positives"] = int(y.sum()); df["scored_pairs"] = len(y)
+    df.to_csv(r / "scores.csv", index=False)
+    return df
+
+
+def summary(results: Path) -> pd.DataFrame:
+    parts = [pd.read_csv(p) for p in sorted(results.glob("*/scores.csv"))]
+    if not parts:
+        return pd.DataFrame()
+    df = pd.concat(parts)
+    t = df.pivot_table(index="method", columns="dataset", values="aupr")
+    d4 = [c for c in t.columns if c.startswith("dream4_")]
+    if d4:
+        t.insert(0, "DREAM4 mean", t[d4].mean(axis=1))
+    t = t.sort_values(t.columns[0], ascending=False)
+    t.round(4).to_csv(results / "summary.csv")
+    return t
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bench", type=Path, default=Path("benchmarks"))
+    ap.add_argument("--results", type=Path, default=Path("results"))
+    ap.add_argument("--dataset", action="append", help="default: every dataset with results")
+    a = ap.parse_args()
+    names = a.dataset or sorted(p.name for p in a.results.iterdir() if (p / "lists").is_dir())
+    for nm in names:
+        df = score_dataset(a.bench, a.results, nm)
+        print(f"\n== {nm} ==")
+        print(df[[c for c in ("method", "aupr", "auroc", "coverage", "error") if c in df]].round(4).to_string(index=False))
+    t = summary(a.results)
+    if len(t):
+        print("\nAUPR summary ->", a.results / "summary.csv")
+        print(t.round(4).to_string())

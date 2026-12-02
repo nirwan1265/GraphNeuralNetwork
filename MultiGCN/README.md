@@ -112,6 +112,36 @@ tested and did worse.
 
 ---
 
+## Quick start from a matrix (Python)
+
+```python
+import multigcn
+
+# X: n genes x m samples (numpy array or DataFrame with gene ids as the index)
+edges = multigcn.infer_grn(X, genes=gene_ids, regulators=tf_ids,   # TFs optional
+                           methods="local", output_dir="my_run")
+edges.head()      # regulator, target, score, rank  (also my_run/fused_edges.csv)
+```
+
+`methods="local"` runs every fast Python and R algorithm installed on the
+machine. Algorithms that need time series or knockouts are skipped when none
+are given. The output is the default combination: R-GCN, then ACAT over raw
+scores and reconstructions.
+
+## Run every algorithm on a Slurm cluster
+
+[`hpc/`](hpc/README.md) runs each algorithm as its own Slurm job, then the
+R-GCN + ACAT combination, then scoring. It includes a tested conda
+environment (Python + R) and DREAM4 / DREAM5 benchmark preparation.
+
+```bash
+bash hpc/setup.sh                       # once, login node
+python hpc/prepare_benchmarks.py --dream4 ... --dream5 ... --out benchmarks
+sbatch hpc/check.sh                     # smoke test on DREAM4 network 1
+bash hpc/submit.sh                      # ~270 jobs: 8 datasets x every algorithm
+cat results/summary.csv
+```
+
 ## Install
 
 ```bash

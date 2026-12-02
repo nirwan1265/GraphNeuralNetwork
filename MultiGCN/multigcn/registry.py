@@ -493,6 +493,7 @@ register(AlgorithmSpec(
           "compiled from source. Kept registered so it works for anyone who "
           "does have 2.x; excluded from the default tiers. NETWORKBMA is the "
           "working alternative and runs fine on 1.0.0.",
+    slow=True,
 ))
 
 register(AlgorithmSpec(
@@ -513,6 +514,7 @@ register(AlgorithmSpec(
           "gene changes first, which plain ARACNE cannot do. Needs an "
           "ExpressionSet, which the wrapper builds. Verify availability - it has "
           "been deprecated in some Bioconductor releases.",
+    slow=True,
 ))
 
 register(AlgorithmSpec(
@@ -647,7 +649,7 @@ DEFAULT_METHODS: List[str] = [n for n, s in ALGORITHMS.items() if not s.slow]
 # Algorithms that restrict their predictors to infer(regulators=...).
 REGULATOR_AWARE = {"GENIE3_RF", "GENIE3_ET", "GRNBOOST2", "ELASTICNET", "PORTIA",
                    "DYNGENIE3", "PLSNET", "NONLINEARODES", "TIGRESS_LITE",
-                   "ANOVA", "INFERELATOR"}
+                   "ANOVA", "INFERELATOR", "TIGRESS"}
 
 
 def resolve(methods=None, all_methods: bool = False,

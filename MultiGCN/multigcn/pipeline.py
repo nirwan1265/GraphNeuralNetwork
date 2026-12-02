@@ -464,6 +464,35 @@ class MultiGCN:
         pd.DataFrame(self.fused, index=self.genes, columns=self.genes).to_csv(path)
         return path
 
+    def edges(self, top: Optional[int] = None):
+        """Ranked edge list of the fused network: regulator, target, score,
+        rank. Undirected runs list each pair once (upper triangle); directed
+        runs list regulator -> target. Pairs scored 0 are left out."""
+        import pandas as pd
+        if self.fused is None:
+            raise RuntimeError("Nothing to list - call fit_predict() first.")
+        F = self.fused
+        sym = self.config.symmetric and not self.config.directed
+        if sym:
+            i, j = np.triu_indices(F.shape[0], 1)
+        else:
+            i, j = np.nonzero(~np.eye(F.shape[0], dtype=bool))
+        v = F[i, j]
+        keep = v > 0
+        i, j, v = i[keep], j[keep], v[keep]
+        order = np.argsort(-v, kind="stable")
+        if top is not None:
+            order = order[:top]
+        g = np.asarray(self.genes)
+        return pd.DataFrame({"regulator": g[i[order]], "target": g[j[order]],
+                             "score": v[order], "rank": np.arange(1, len(order) + 1)})
+
+    def save_edges(self, path=None, top: Optional[int] = None) -> Path:
+        path = Path(path or self.output_dir / "fused_edges.csv")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.edges(top).to_csv(path, index=False)
+        return path
+
     def save_matrices(self, directory=None, include_reconstructions: bool = True):
         """
         Write one weight matrix per algorithm as a labelled genes x genes CSV.

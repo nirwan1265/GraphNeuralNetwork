@@ -177,7 +177,18 @@ def cmd_run(args, extras):
 
     cfg = Config.from_file(args.config) if args.config else Config()
     cfg.output_dir = str(output)
-    cfg.top_x = args.top_x
+    if args.top_x is not None:
+        cfg.top_x = args.top_x
+    if args.degree is not None:
+        cfg.degree = args.degree
+    elif args.top_x is None and cfg.degree is None:
+        with open(args.expression) as fh:          # gene count without loading
+            n_genes = sum(1 for _ in fh) - 1
+        if n_genes > 1000:                         # 10% of thousands of genes is
+            cfg.degree = 2.0                       # millions of edges; degree 2
+            print(f"{n_genes} genes: input graphs use degree 2 (--degree to change)")
+    if args.directed or (args.regulators and not args.undirected):
+        cfg.directed = True
     cfg.epochs = args.epochs
     cfg.iterations = args.iterations
     if args.device:
@@ -216,7 +227,7 @@ def cmd_run(args, extras):
                     knockouts=args.knockouts, regulators=args.regulators,
                     skip_failures=not args.strict)
 
-    model.load(lists_dir, expression_file=args.expression)
+    model.load(lists_dir, expression_file=args.expression, regulators=args.regulators)
     print(f"\n{len(model.matrices)} algorithm matrices: "
           f"{', '.join(sorted(model.matrices))}")
 
@@ -226,8 +237,14 @@ def cmd_run(args, extras):
         return
 
     model.fit_predict()
-    print(f"\nFused network -> {model.save()}")
-    model.save_matrices()
+    print(f"\nRanked edges  -> {model.save_edges()}")
+    n = len(model.genes)
+    if args.save_matrices == "yes" or (args.save_matrices == "auto" and n <= 2000):
+        print(f"Fused network -> {model.save()}")
+        model.save_matrices()
+    else:
+        print("(dense genes x genes matrices not written at this size; "
+              "--save-matrices yes to force)")
 
     if args.gold_standard:
         table = model.per_algorithm_scores(args.gold_standard)
@@ -298,7 +315,19 @@ def main():
                    help="Stop on the first algorithm failure")
     p.add_argument("--dry-run", action="store_true",
                    help="Show the plan and exit")
-    p.add_argument("--top-x", type=float, default=0.10)
+    p.add_argument("--top-x", type=float,
+                   help="share of pairs kept per input graph (default 0.10; "
+                        "above 1,000 genes degree 2 is used instead)")
+    p.add_argument("--degree", type=float,
+                   help="average neighbours per gene in each input graph "
+                        "(overrides --top-x)")
+    p.add_argument("--directed", action="store_true",
+                   help="score regulator -> target (default when --regulators is given)")
+    p.add_argument("--undirected", action="store_true",
+                   help="score undirected pairs even with --regulators")
+    p.add_argument("--save-matrices", choices=["auto", "yes", "no"], default="auto",
+                   help="write dense genes x genes CSVs per algorithm "
+                        "(auto: only up to 2,000 genes)")
     p.add_argument("--epochs", type=int, default=300)
     p.add_argument("--iterations", type=int, default=3)
     p.add_argument("--device")
