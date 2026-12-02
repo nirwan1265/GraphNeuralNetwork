@@ -73,6 +73,16 @@ Re-testing any of it without new evidence repeats finished work.
 | --- | --- | --- |
 | Per-gene ElasticNet with a fixed algorithm prior (mean or family-balanced percentile), gamma tuned on held-out expression | DREAM4 0.124 (gamma = 0 chosen on 5/5 networks) vs vote 0.140, rank-average 0.142, R-GCN 0.165 | the prior lowers held-out expression fit; forced gamma 1 gives 0.130, still below the vote (`experiments/adaptive_en_stage1_2026-12/`) |
 
+## More algorithms for E. coli (Dec 2)
+
+| Algorithm | Result | Why not used |
+| --- | --- | --- |
+| SCODE (Python, 91 time courses) | AUPR 0.020 alone (chance 0.014); vote 0.107 -> 0.108 | too weak to matter |
+| SINCERITIES (Python) | stopped | pools samples by time value across unrelated experiments (built for single-cell snapshots); ~4.5M NNLS solves, days |
+| SCANBMA | not installable | networkBMA 2.x removed from Bioconductor |
+| PPCOR | not applicable | needs more samples than genes (805 vs 4,511); GENENET is the shrinkage version |
+| TDARACNE, NETWORKBMA (R) | not run | wrappers assume one series or equal-length replicates; E. coli has 91 uneven courses |
+
 ## Open items
 
 1. **E. coli / DREAM5 validation** — highest priority. Every result above is from
