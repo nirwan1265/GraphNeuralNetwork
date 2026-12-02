@@ -1,0 +1,36 @@
+{
+ "algorithms": [
+  "ANOVA",
+  "ELASTICNET",
+  "GENIE3_ET",
+  "PEARSON",
+  "PORTIA",
+  "TIGRESS_LITE",
+  "WGCNA"
+ ],
+ "family_weights": {
+  "ANOVA": 0.2,
+  "ELASTICNET": 0.1,
+  "GENIE3_ET": 0.2,
+  "PEARSON": 0.1,
+  "PORTIA": 0.2,
+  "TIGRESS_LITE": 0.1,
+  "WGCNA": 0.1
+ },
+ "sha256": {
+  "vote": "2a0a3a4dcf73897f05ec52945643a71841a0fa5506f6dfdd581131a0ea89d083",
+  "rank-average": "cd77268c9ceb1c80e125efb3a2dfea45fa5c4c5814076170e85e3886ad0e8742",
+  "Fisher": "4a8787b13c34cecc1cb0fd3abfa04235ff5051126c8f6273747e127b8eb35676",
+  "ACAT": "4f5f4c26947c1caa9a03cb833b306f789d8226355ff80c64214d08c844d30da0",
+  "ACAT-family": "c6ece4e97304fe7d11dffdd58dc736671f742e5f954f84215bbe9eb8857bad5a",
+  "ACAT-hub": "9ab2442e375d6f55a5de7cf0bdc8a84b37ff28351c8086a0dd470140e6ccf94a",
+  "R-GCN pipeline": "009b172d0e0b16ef3dda4cd590fa72cb1c8323512df753074518b77bf35fc874",
+  "single ANOVA": "1f73fad82dae91961f5b8737fc016fcd4ca478aa4053195a6beccdd102bb3566",
+  "single ELASTICNET": "b0e2f01fa5cbe598a5f1fea57af4dc15dbcbd26dc70a794abf120b505a6d805b",
+  "single GENIE3_ET": "37f593f12ae2eafebf091b35e212d6fcde4eb0713a5369a20e59ddfc9ed7a89b",
+  "single PEARSON": "e712e9202dc8f9872a0201ca891c404ae471d2ce08b85128aaeda0954901bed5",
+  "single PORTIA": "63ad0e16da25f2f35c3540aea65e592ce87f3628abdc7a0319578e1dbd9fe827",
+  "single TIGRESS_LITE": "ca3078ad534f18e0aa9b930e100821d9434c0a00fb3915c606401416b57f7d49",
+  "single WGCNA": "7c907b2eca7f562fa42c1e5c3e65a830d6b905542369282a0a130f07d8b5edef"
+ }
+}
