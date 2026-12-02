@@ -3,6 +3,7 @@ Score every algorithm and the MultiGCN output against the gold standard.
 The gold standard is read here and nowhere else in the pipeline.
 
 DREAM4 (eval "undirected"): every gene pair once, both directions merged.
+A "<family> mean" column averages the 5 networks of each DREAM4 set.
 DREAM5 (eval "directed"): regulator -> target pairs listed in the gold
 standard (the official DREAM5 convention: unlabelled pairs are not scored).
 
@@ -76,9 +77,15 @@ def summary(results: Path) -> pd.DataFrame:
         return pd.DataFrame()
     df = pd.concat(parts)
     t = df.pivot_table(index="method", columns="dataset", values="aupr")
-    d4 = [c for c in t.columns if c.startswith("dream4_")]
-    if d4:
-        t.insert(0, "DREAM4 mean", t[d4].mean(axis=1))
+    import re
+    fams = {}
+    for c in t.columns:                      # dream4_ts100_3 -> family dream4_ts100
+        m = re.match(r"(.+)_\d+$", c)
+        if m:
+            fams.setdefault(m.group(1), []).append(c)
+    for i, (fam, cols) in enumerate(sorted(fams.items())):
+        if len(cols) > 1:
+            t.insert(i, f"{fam} mean", t[cols].mean(axis=1))
     t = t.sort_values(t.columns[0], ascending=False)
     t.round(4).to_csv(results / "summary.csv")
     return t

@@ -4,7 +4,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/check_%j.out
-# Smoke test: every algorithm on DREAM4 network 1 (100 genes), one after the
+# Smoke test: every algorithm on DREAM4 time series network 1 (100 genes), one after the
 # other, then the combination. Tells you what works before the big submit.
 #     sbatch hpc/check.sh        (or: bash hpc/check.sh on an interactive node)
 set -uo pipefail
@@ -12,7 +12,7 @@ cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
 source hpc/config.sh
 activate_env
 mkdir -p logs
-D=dream4_1; B="$BENCH/$D"; R="check_results/$D"
+D=dream4_ts100_1; B="$BENCH/$D"; R="check_results/$D"
 python hpc/make_jobs.py --bench "$BENCH" --out check_jobs --datasets "$D" "$@" >/dev/null
 cat check_jobs/fast.tsv check_jobs/slow.tsv | while IFS=$'\t' read -r _ A TS; do
   args=(); [ "$TS" = 1 ] && args+=(--time-series "$B/timeseries.csv")

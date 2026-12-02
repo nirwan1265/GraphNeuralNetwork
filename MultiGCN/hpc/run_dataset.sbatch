@@ -9,10 +9,9 @@
 # One dataset = one node = one job: every algorithm (PARALLEL_ALGS at a time),
 # then R-GCN + ACAT, then scoring (if the dataset has a gold.* file).
 #
-#   sbatch hpc/run_dataset.sbatch dream4_1
+#   sbatch hpc/run_dataset.sbatch dream4_ts100_1
 #   sbatch hpc/run_dataset.sbatch dream5_net3_ecoli --containers
-#   sbatch -J sorghum hpc/run_dataset.sbatch my_sorghum      # benchmarks/my_sorghum/expression.csv
-#   sbatch hpc/run_dataset.sbatch dream4_1 --algorithms PORTIA,CLR,GENIE3_ET
+#   sbatch hpc/run_dataset.sbatch dream4_ts100_1 --algorithms PORTIA,CLR,GENIE3_ET
 #
 # Rerunning skips algorithms that already have an edge list.
 set -uo pipefail

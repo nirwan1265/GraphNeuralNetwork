@@ -136,9 +136,9 @@ environment (Python + R) and DREAM4 / DREAM5 benchmark preparation.
 
 ```bash
 bash hpc/setup.sh                       # once, login node
-python hpc/prepare_benchmarks.py --dream4 ... --dream5 ... --out benchmarks
+tar xzf multigcn_benchmarks.tar.gz      # 18 DREAM4/DREAM5 datasets (or hpc/prepare_benchmarks.py)
 sbatch hpc/check.sh                     # smoke test on DREAM4 network 1
-sbatch hpc/run_dataset.sbatch dream4_1  # one dataset = one node = one job
+sbatch hpc/run_dataset.sbatch dream4_ts100_1   # one dataset = one node = one job
 cat results/summary.csv
 ```
 

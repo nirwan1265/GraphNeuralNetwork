@@ -42,26 +42,34 @@ DYNUGENE needs your local copy of dynUGENE:
 
 ## 2. Benchmarks
 
-Copy the DREAM data to the cluster, then:
+Either untar the prepared bundle (`tar xzf multigcn_benchmarks.tar.gz` in this
+folder), or build it from the DREAM files:
 
 ```bash
 python hpc/prepare_benchmarks.py \
     --dream4 /path/to/Database.DREAM4 \
+    --dream4-multifactorial /path/to/DREAM4_InSilico_Size100_Multifactorial \
+    --dream4-gold /path/to/DREAM4_Challenge2_GoldStandards \
     --dream5 /path/to/DREAM5_network_inference_challenge \
     --out benchmarks
 ```
 
-| Dataset | Genes x samples | Regulators | Scored as |
-|---|---|---|---|
-| `dream4_1` ... `dream4_5` | 100 x 210 (time series) | all genes | every pair, undirected |
-| `dream5_net1_insilico` | 1,643 x 805 | 195 TFs | TF -> gene, gold-standard pairs |
-| `dream5_net3_ecoli` | 4,511 x 805 | 334 TFs | TF -> gene, gold-standard pairs |
-| `dream5_net4_yeast` | 5,950 x 536 | 333 TFs | TF -> gene, gold-standard pairs |
+18 datasets:
 
-Your own data uses the same layout: `benchmarks/<name>/expression.csv` (genes
-x samples, first column gene ids) plus an optional `regulators.txt` (one gene
-id per line) and `meta.json` (`{"eval": "directed", "time_series": false}`).
-Without a `gold.*` file, skip the scoring step.
+| Datasets | Data | Genes x samples | Regulators | Scored as |
+|---|---|---|---|---|
+| `dream4_ts10_1` ... `_5` | DREAM4 time series (simulated) | 10 x 105 | all genes | every pair, undirected |
+| `dream4_ts100_1` ... `_5` | DREAM4 time series (simulated) | 100 x 210 | all genes | every pair, undirected |
+| `dream4_mf100_1` ... `_5` | DREAM4 multifactorial (simulated, steady state) | 100 x 100 | all genes | every pair, undirected |
+| `dream5_net1_insilico` | DREAM5 network 1 (simulated) | 1,643 x 805 | 195 TFs | TF -> gene, gold-standard pairs |
+| `dream5_net3_ecoli` | DREAM5 network 3, *E. coli* | 4,511 x 805 | 334 TFs | TF -> gene, gold-standard pairs |
+| `dream5_net4_yeast` | DREAM5 network 4, *S. cerevisiae* | 5,950 x 536 | 333 TFs | TF -> gene, gold-standard pairs |
+
+DREAM5 data are expression compendia, not time series. Network 2 (*S.
+aureus*) is left out, as in the official DREAM5 scoring: its gold standard is
+not reliable. Time-series algorithms run only on the DREAM4 time-series sets.
+`results/summary.csv` also averages each DREAM4 set's 5 networks
+(`dream4_ts10 mean`, `dream4_ts100 mean`, `dream4_mf100 mean`).
 
 ## 3. Smoke test
 
@@ -70,18 +78,15 @@ sbatch hpc/check.sh         # ~1-2 h; or `bash hpc/check.sh` on an interactive n
 cat logs/check_*.out
 ```
 
-Runs each algorithm on DREAM4 network 1 and prints `ok` / `FAILED` per
+Runs each algorithm on DREAM4 time series network 1 (100 genes) and prints `ok` / `FAILED` per
 algorithm, then the combined score. Fix anything that failed before the big run
 (the per-algorithm log is in `logs/check_<ALG>.log`).
 
 ## 4. Run: one job per dataset
 
 ```bash
-sbatch hpc/run_dataset.sbatch dream4_1
-for d in dream4_1 dream4_2 dream4_3 dream4_4 dream4_5 dream5_net1_insilico dream5_net3_ecoli dream5_net4_yeast; do
-  sbatch -J "$d" hpc/run_dataset.sbatch "$d"
-done
-sbatch -J sorghum hpc/run_dataset.sbatch my_sorghum     # your data: benchmarks/my_sorghum/expression.csv
+sbatch hpc/run_dataset.sbatch dream4_ts100_1                 # one dataset
+for d in $(ls benchmarks); do sbatch -J "$d" hpc/run_dataset.sbatch "$d"; done   # all 18
 sbatch hpc/run_dataset.sbatch dream5_net3_ecoli --containers
 ```
 
@@ -96,16 +101,16 @@ node is hard to get, swap `--exclusive --mem=0` for, say, `--cpus-per-task=32
 ## 4b. Alternative: one job per algorithm
 
 ```bash
-bash hpc/submit.sh                          # all 8 datasets, Python + R algorithms
-bash hpc/submit.sh --datasets dream4_1,dream5_net3_ecoli
+bash hpc/submit.sh                          # all 18 datasets, Python + R algorithms
+bash hpc/submit.sh --datasets dream4_ts100_1,dream5_net3_ecoli
 bash hpc/submit.sh --algorithms PORTIA,GENIE3_ET,CLR
 bash hpc/submit.sh --containers             # also the MATLAB/container algorithms
 ```
 
 `submit.sh` submits:
-1. **Fast algorithms**: a job array, one task per (dataset, algorithm). About 200 tasks.
+1. **Fast algorithms**: a job array, one task per (dataset, algorithm). About 420 tasks.
 2. **First combine**: runs after (1) and gives a first result using the fast algorithms.
-3. **Slow algorithms**: TIGRESS, BNLEARN, GLASSO, PIDC, PUC, PLSNET, NONLINEARODES, BC3NET; time series G1DBN, SWING, SCANBMA (needs >6 GB even at 100 genes), TDARACNE. About 85 tasks with a long time limit.
+3. **Slow algorithms**: TIGRESS, BNLEARN, GLASSO, PIDC, PUC, PLSNET, NONLINEARODES, BC3NET; time series G1DBN, SWING, SCANBMA (needs >6 GB even at 100 genes), TDARACNE. About 185 tasks with a long time limit.
 4. **Final combine**: runs after (1) and (3), whether they succeeded, failed or ran out of time.
 
 Every combine uses whatever edge lists exist, so an algorithm that fails or
@@ -119,7 +124,7 @@ cat results/summary.csv         # AUPR: every algorithm and MultiGCN, every data
 
 Rerunning `submit.sh` skips finished (dataset, algorithm) pairs. To recombine
 by hand, for example after a slow algorithm finally finishes:
-`sbatch --array=1-8 hpc/combine.sbatch jobs/datasets.txt`.
+`sbatch --array=1-18 hpc/combine.sbatch jobs/datasets.txt`.
 
 ## What runs where
 
@@ -129,8 +134,7 @@ by hand, for example after a slow algorithm finally finishes:
 | R | ARACNE, CLR, MRNET, MRNETB, C3NET, BC3NET, PCIT, KBOOST, LEAP, TIGRESS, BNLEARN, PPCOR, GENENET; time series: NETWORKBMA, SCANBMA, TDARACNE, G1DBN, DYNUGENE | conda env + `install_r_extras.R` |
 | Container | MEOMI, NARROMI, CMI2NI, PCACMI, LOCPCACMI, RSNET; time series: JUMP3, GRNVBEM | `--containers`, Apptainer |
 
-Time-series algorithms run only on DREAM4, the only benchmark here with a time
-series. Knockout methods are left out: the benchmark is expression only.
+Knockout methods are left out: the benchmark is expression only.
 
 **Containers (optional, experimental).** These 8 are slow MATLAB tools and
 have added nothing so far (MEOMI, the only one in our DREAM4 runs, was dropped
@@ -168,6 +172,7 @@ gene.
 ## Tested
 
 The conda environment was built from `environment.yml` and every R wrapper was
-run on DREAM4 network 1. Python algorithms, DYNGENIE3 and SWING (from fresh
+run on DREAM4 network 1. `run_dataset.sbatch` was run end to end on
+`dream4_ts100_1`, `dream4_ts10_1` and `dream4_mf100_1`. Python algorithms, DYNGENIE3 and SWING (from fresh
 clones) were also run. The Slurm scripts themselves still need a first run on
 the cluster: start with `check.sh`.
