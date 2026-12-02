@@ -132,15 +132,19 @@ by hand, for example after a slow algorithm finally finishes:
 Time-series algorithms run only on DREAM4, the only benchmark here with a time
 series. Knockout methods are left out: the benchmark is expression only.
 
-**Containers (experimental).** With no Docker on the cluster, MultiGCN runs
-these images with Apptainer automatically; the code doesn't change. Every job
-loads `APPTAINER_MODULE` (default `apptainer/1.4.2-1`, set in `config.sh`).
-Pull the images once on a login node, since compute nodes may have no internet:
-`bash hpc/pull_containers.sh`. The `.sif` files are several GB each and go to
-`$MULTIGCN_SIF_DIR`, so put that on scratch. The script also prints the working
-directory it found inside each image. This path hasn't been tested on a
-cluster yet. Try `sbatch hpc/check.sh --containers` first. If an image can't
-find its scripts, set `MULTIGCN_CONTAINER_WORKDIR`.
+**Containers (optional, experimental).** These 8 are slow MATLAB tools and
+have added nothing so far (MEOMI, the only one in our DREAM4 runs, was dropped
+by the coverage filter on all 5 networks), so the default skips them. To use
+them anyway: with no Docker, MultiGCN runs the images with Apptainer, loading
+`APPTAINER_MODULE` (default `apptainer/1.4.2-1`). Each image becomes a `.sif`
+in `$MULTIGCN_SIF_DIR` (several GB each: use scratch).
+- If the cluster can reach Docker Hub: `bash hpc/pull_containers.sh` on a login node.
+- If it can't: on your laptop with Docker, run `bash hpc/save_docker_images.sh`,
+  copy `docker_images/*.tar` into `$MULTIGCN_SIF_DIR` on the cluster, then run
+  `bash hpc/pull_containers.sh`. It builds each `.sif` from its `.tar` with no internet.
+
+This hasn't been tested on a cluster yet, so try `sbatch hpc/check.sh --containers`
+first. If an image can't find its scripts, set `MULTIGCN_CONTAINER_WORKDIR`.
 
 ## Using it on your own matrix (Python)
 

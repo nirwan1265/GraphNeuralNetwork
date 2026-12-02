@@ -198,13 +198,27 @@ class ApptainerRunner(DockerRunner):
         return d / (self.spec.docker_image.replace("/", "_").replace(":", "_") + ".sif")
 
     def pull(self, quiet: bool = False) -> None:
+        """Make the .sif: from a `docker save` archive next to it
+        (<name>.tar, no internet needed), else pulled from Docker Hub."""
         sif = self.sif()
         if sif.exists():
             return
+        tar = sif.with_suffix(".tar")
+        if tar.exists():
+            if not quiet:
+                print(f"    building {sif.name} from {tar.name} (offline) ...")
+            _run([self.executable(), "build", str(sif), f"docker-archive://{tar}"],
+                 name=f"build {sif.name}")
+            return
         if not quiet:
             print(f"    pulling {self.spec.docker_image} -> {sif} (first use only) ...")
-        _run([self.executable(), "pull", str(sif), f"docker://{self.spec.docker_image}"],
-             name=f"pull {self.spec.docker_image}")
+        try:
+            _run([self.executable(), "pull", str(sif), f"docker://{self.spec.docker_image}"],
+                 name=f"pull {self.spec.docker_image}")
+        except RunnerError as e:
+            raise RunnerError(
+                f"{e}\nNo internet for Docker Hub? Save the image on a machine with "
+                f"Docker (hpc/save_docker_images.sh) and copy it to {tar}.") from None
 
     def workdir(self) -> str:
         import os, shlex
