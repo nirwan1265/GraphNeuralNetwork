@@ -50,12 +50,18 @@ class Config:
                                     # separate model only
 
     # --- fusion ---
+    combine: str = "acat"           # model joint/separate: "acat" (default) -
+                                    # ACAT of every algorithm's raw scores and
+                                    # its reconstruction as separate members;
+                                    # "blend" (previous default) - weighted
+                                    # reconstructions blended 50/50 with the
+                                    # raw rank-average (input_blend)
     vote_depth: float = 1.0         # model="vote": each algorithm votes for its
                                     # top vote_depth x n_genes pairs
     fusion_weights: str = "agreement"   # "agreement" or "flat"
     agreement_power: float = 2.0
-    input_blend: float = 0.5        # share of the rank-average of the raw
-                                    # scores in the final output; 0 = model only
+    input_blend: float = 0.5        # combine="blend": share of the rank-average
+                                    # of the raw scores; 0 = model only
 
     # --- training ---
     epochs: int = 300

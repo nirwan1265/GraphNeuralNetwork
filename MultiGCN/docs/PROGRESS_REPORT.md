@@ -306,6 +306,29 @@ PLSNET, GLASSO); mean of 5 networks.
   over the alternatives grows with more samples (+0.006 at 20 -> +0.011 at 210 over the best
   single algorithm).
 
+### 6f. New default: raw + reconstruction as separate ACAT members (Dec 2)
+
+12-way grid (inputs raw / reconstruction / both / merged x vote / rank-average
+/ ACAT; `experiments/acat_2026-12`). No version is best everywhere. Raw +
+reconstruction as separate members, ACAT-combined, is never below 92% of the
+best (DREAM4 0.161, E. coli 0.108, net1 0.293); the previous default falls to
+75% on E. coli. Made the package default (`combine="acat"`); the previous one
+stays as `combine="blend"`. End-to-end check through the package: DREAM4 mean
+0.161 (identical), net1 0.290 (`results/default_check.csv`).
+
+Algorithms used: DREAM4 23 lists, 19 after the coverage filter (ARACNE,
+BC3NET, C3NET, MEOMI dropped); E. coli 18; DREAM5 network 1 7 (fast Python
+ones only).
+
+Variance filter on E. coli (keep the most variable genes; cached scores, not
+re-run; `results/ecoli_gene_filter.csv`): keeping 50% of genes keeps 54% of
+true edges; 25% keeps 20%. AUPR on the full gold standard falls (default
+0.108 -> 0.082 -> 0.058). AUPR among kept genes rises (0.108 -> 0.139 -> 0.237)
+but the share of true pairs rises too (1.36% -> 2.25% -> 2.72%), so most of
+the rise is an easier task, not better inference. Among the most variable genes
+the combinations do relatively better than PORTIA (25%: raw ACAT 0.258,
+PORTIA 0.215).
+
 ---
 
 ## 7. Key insights so far

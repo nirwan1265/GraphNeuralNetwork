@@ -209,3 +209,77 @@ def blend_with_inputs(fused: np.ndarray, matrices: Dict[str, np.ndarray],
     model = _pair_ranks(fused, symmetric)            # every pair: the model scores all
     inputs = _pair_ranks(rank_average(matrices, weights, symmetric), symmetric)
     return _from_pairs((1 - share) * model + share * inputs, n, symmetric)
+
+
+# --------------------------------------------------------------------------
+# ACAT (Cauchy combination) of raw scores and model reconstructions
+# --------------------------------------------------------------------------
+
+def _rank_pvalues(v: np.ndarray) -> np.ndarray:
+    """Empirical p-value from rank: the top pair gets 1 / (N + 1), ties share
+    their average rank. Rank-based, not a calibrated test."""
+    from scipy.stats import rankdata
+    N = len(v)
+    return (N - rankdata(v) + 1) / (N + 1)
+
+
+def _cauchy(p: np.ndarray) -> np.ndarray:
+    small = p < 1e-16
+    return np.where(small, 1.0 / (np.maximum(p, 1e-300) * np.pi),
+                    np.tan((0.5 - np.where(small, 0.5, p)) * np.pi))
+
+
+def acat(members: List[np.ndarray]) -> np.ndarray:
+    """
+    ACAT / Cauchy combination (Liu & Xie 2020) of several score vectors over
+    the same pairs, equal weights. Each member is turned into rank p-values,
+    p -> tan((0.5 - p) pi), averaged, and mapped back to a combined p-value.
+    Returns -log10(combined p): higher = stronger. One very confident member
+    can lift a pair (unlike a rank-average); many weak members cannot.
+    """
+    if not members:
+        raise ValueError("No members to combine.")
+    T = np.zeros(len(members[0]), dtype=np.float64)
+    for m in members:
+        T += _cauchy(_rank_pvalues(np.asarray(m, dtype=np.float64)))
+    T /= len(members)
+    # combined p = 0.5 - arctan(T) / pi, computed without cancellation for T > 0
+    pos = T > 0
+    p = np.empty_like(T)
+    p[pos] = np.arctan(1.0 / T[pos]) / np.pi
+    p[~pos] = 0.5 - np.arctan(T[~pos]) / np.pi
+    return -np.log10(np.maximum(p, 1e-300))
+
+
+def candidate_pairs(n: int, symmetric: bool = True, rows=None):
+    """Pairs that are scored: the upper triangle (symmetric), else every
+    off-diagonal pair, restricted to `rows` (regulators) when given."""
+    if symmetric:
+        return np.triu_indices(n, 1)
+    keep = np.ones(n, dtype=bool) if rows is None else rows
+    return np.nonzero(keep[:, None] & ~np.eye(n, dtype=bool))
+
+
+def acat_combine(raw: Dict[str, np.ndarray], reconstructed: Dict[str, np.ndarray],
+                 symmetric: bool = True, rows=None) -> np.ndarray:
+    """
+    ACAT over every algorithm's raw scores AND every algorithm's model
+    reconstruction, as separate members (2 x n_algorithms members).
+
+    The default combination: in a 12-way comparison (raw / reconstruction /
+    both / merged x vote / rank-average / ACAT) it was never the best on any
+    benchmark but never below 92% of the best (DREAM4 0.161, E. coli 0.108,
+    DREAM5 network 1 0.293 AUPR); every other version fell below 90%
+    somewhere, the previous default to 75% on E. coli.
+    """
+    names = list(raw)
+    n = raw[names[0]].shape[0]
+    i, j = candidate_pairs(n, symmetric, rows)
+    get = (lambda M: np.maximum(M[i, j], M[j, i])) if symmetric else (lambda M: M[i, j])
+    members = [get(raw[a]) for a in names] + [get(reconstructed[a]) for a in reconstructed]
+    v = acat(members).astype(np.float32)
+    out = np.zeros((n, n), dtype=np.float32)
+    out[i, j] = v
+    if symmetric:
+        out[j, i] = v
+    return out

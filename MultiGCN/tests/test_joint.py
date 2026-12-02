@@ -59,7 +59,12 @@ def test_pipeline_runs_joint_end_to_end(lists_dir, expression):
     out = m.fit_predict()
     assert out.shape == (20, 20) and np.allclose(out, out.T)
     assert set(m.reconstructions) == {"CLR", "ARACNE"}
-    assert abs(sum(m.weights.values()) - 1) < 1e-9
+    assert m.weights is None and np.all(out >= 0)          # default: ACAT
+    b = MultiGCN(methods=["CLR", "ARACNE"], epochs=10, iterations=1, verbose=False,
+                 combine="blend")
+    b.load(lists_dir, expression_file=expression)
+    b.fit_predict()
+    assert abs(sum(b.weights.values()) - 1) < 1e-9          # previous default
 
 
 def test_directed_scores_only_regulator_rows():
@@ -83,7 +88,7 @@ def test_pipeline_drops_near_empty_algorithms(lists_dir, expression, tmp_path):
     m = MultiGCN(methods=["CLR", "ARACNE", "PEARSON"], epochs=5, iterations=1, verbose=False)
     m.load(d, expression_file=expression)
     m.fit_predict()
-    assert "PEARSON" in m.dropped and "PEARSON" not in m.weights
+    assert "PEARSON" in m.dropped and "PEARSON" not in m.reconstructions
 
 
 def test_joint_with_node_features():

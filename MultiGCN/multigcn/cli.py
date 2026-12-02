@@ -182,7 +182,7 @@ def cmd_run(args, extras):
     cfg.iterations = args.iterations
     if args.device:
         cfg.device = args.device
-    for key in ("model", "fusion_weights", "input_blend", "vote_depth"):
+    for key in ("model", "combine", "fusion_weights", "input_blend", "vote_depth"):
         if getattr(args, key) is not None:
             setattr(cfg, key, getattr(args, key))
 
@@ -308,9 +308,13 @@ def main():
                         "each algorithm votes for its top pairs")
     p.add_argument("--vote-depth", type=float,
                    help="model=vote: votes per algorithm = depth x n_genes (default 1)")
+    p.add_argument("--combine", choices=["acat", "blend"],
+                   help="acat (default): ACAT of raw scores and reconstructions; "
+                        "blend: previous default (weighted reconstructions + "
+                        "50/50 raw rank-average)")
     p.add_argument("--fusion-weights", choices=["agreement", "flat"])
     p.add_argument("--input-blend", type=float,
-                   help="share of the raw-score rank-average in the output "
+                   help="combine=blend: share of the raw-score rank-average "
                         "(default 0.5; 0 = model only)")
     p.set_defaults(func=cmd_run)
 

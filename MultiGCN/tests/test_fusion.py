@@ -103,3 +103,28 @@ def test_vote_pipeline_runs_without_torch_training(tmp_path):
     out = m.fit_predict()
     assert out.shape == (n, n) and np.allclose(out, out.T)
     assert m.model_output is None and out.max() <= 1 + 1e-6
+
+
+# ACAT
+def test_acat_one_confident_member_lifts_a_pair():
+    from multigcn.fusion.combine import acat
+    rng = np.random.default_rng(0)
+    a = rng.random(1000); b = rng.random(1000)
+    a[7] = 10.0                                    # top of one member only
+    out = acat([a, b])
+    assert out.shape == (1000,) and np.all(np.isfinite(out))
+    assert out.argmax() == 7
+    same = acat([a, a])                            # identical members = that member's order
+    assert np.array_equal(np.argsort(-same, kind="stable"), np.argsort(-a, kind="stable"))
+
+
+def test_acat_combine_symmetric_and_directed():
+    from multigcn.fusion.combine import acat_combine
+    rng = np.random.default_rng(1)
+    raw = {k: rng.random((12, 12)) for k in "AB"}
+    rec = {k: rng.random((12, 12)) for k in "AB"}
+    out = acat_combine(raw, rec, symmetric=True)
+    assert np.allclose(out, out.T) and np.allclose(np.diag(out), 0)
+    rows = np.zeros(12, bool); rows[[0, 3]] = True
+    d = acat_combine(raw, rec, symmetric=False, rows=rows)
+    assert set(np.flatnonzero(d.sum(1) > 0)) == {0, 3} and np.allclose(np.diag(d), 0)

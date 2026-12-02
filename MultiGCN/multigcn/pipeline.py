@@ -11,7 +11,8 @@ from .config import Config
 from .data.loaders import (DataError, load_algorithm_matrices, load_edge_list,
                            load_prior_network, read_expression)
 from .evaluation.metrics import binary_metrics, ranking_metrics
-from .fusion.combine import agreement_weights, blend_with_inputs, fuse, rank_vote
+from .fusion.combine import (acat_combine, agreement_weights, blend_with_inputs,
+                             continuous_average, fuse, rank_vote)
 from .inference.runners import get_runner
 from .postprocessing.tukey import tukey_cutoff
 from .params import ParamError, describe, resolved_for, route
@@ -264,8 +265,11 @@ class MultiGCN:
 
         model="joint" (default): one multi-relational GAE over every
         algorithm's top-x graph. model="separate": one GAE per algorithm.
-        Reconstructions are combined with agreement weights (or flat), then
-        blended with the rank-average of the raw scores (input_blend).
+        combine="acat" (default): every algorithm's raw scores and its
+        reconstruction enter an ACAT (Cauchy) combination as separate members.
+        combine="blend" (previous default): reconstructions combined with
+        agreement weights (or flat), blended with the rank-average of the raw
+        scores (input_blend).
         """
         from .training.train import train_gae, train_joint  # lazy: torch only
 
@@ -274,6 +278,8 @@ class MultiGCN:
         cfg = self.config
         if cfg.model not in ("joint", "separate", "vote"):
             raise ValueError(f"model must be 'joint', 'separate' or 'vote', got {cfg.model!r}")
+        if cfg.combine not in ("acat", "blend"):
+            raise ValueError(f"combine must be 'acat' or 'blend', got {cfg.combine!r}")
         if cfg.fusion_weights not in ("agreement", "flat"):
             raise ValueError("fusion_weights must be 'agreement' or 'flat'")
         n = len(self.genes)
@@ -401,6 +407,20 @@ class MultiGCN:
                             dropout=cfg.dropout, seed=seed, device=cfg.device))
                     self.reconstructions[name][dec] = runs
 
+        if cfg.combine == "acat":
+            self.weights = None
+            rec = {a: continuous_average(m for runs in d.values() for m in runs)
+                   for a, d in self.reconstructions.items()}
+            self._log(f"  ACAT over {len(cand)} raw + {len(rec)} reconstructed members")
+            rows_mask = None
+            if directed:
+                rows_mask = np.ones(n, dtype=bool)
+                if reg_idx is not None:
+                    rows_mask[:] = False; rows_mask[reg_idx] = True
+            self.model_output = fuse(self.reconstructions)
+            self.fused = acat_combine(cand, rec, symmetric=sym, rows=rows_mask)
+            return self.fused
+
         self.weights = (agreement_weights(cand, cfg.agreement_power, symmetric=sym)
                         if cfg.fusion_weights == "agreement" else None)
         total = sum(len(r) for d in self.reconstructions.values() for r in d.values())
@@ -518,7 +538,7 @@ class MultiGCN:
                 r = ranking_metrics(avg, truth, undirected=und)
                 rows.append({"method": f"{name}__{decoder}",
                              "stage": "reconstructed", **r})
-        if self.model_output is not None and self.config.input_blend:
+        if self.model_output is not None and (self.config.input_blend or self.config.combine == "acat"):
             rows.append({"method": "MultiGCN_model_only", "stage": "fused",
                          **ranking_metrics(self.model_output, truth, undirected=und)})
         if self.fused is not None:

@@ -66,12 +66,27 @@ cross-entropy, averaged over algorithms. Adam, learning rate 0.01, 300 epochs,
 the training loss and lower accuracy, because a model that can rebuild every
 graph exactly has memorised them instead of keeping what they share.
 
-**Output.** Each algorithm's reconstruction is scaled to [0, 1] and combined,
-weighting each algorithm by how well it agrees with the others (no gold
-standard used). That is blended 50/50, by rank, with the rank-average of the
-algorithms' raw scores: the model is strongest at the top of the ranking, the
-raw-score average across the whole ranking. The result is a continuous score
-for every gene pair; a cutoff is applied only if a binary network is needed.
+**Output (default, `combine="acat"`).** Every algorithm contributes two
+members: its raw scores and the model's reconstruction of it. Each member's
+scores are turned into rank p-values and combined with ACAT (the Cauchy
+combination test, Liu & Xie 2020), equal weights, no gold standard. The output
+is -log10 of the combined p-value for every gene pair (rank-based, not a
+calibrated test); a cutoff is applied only if a binary network is needed.
+
+Why this default: of 12 combinations tested (raw / reconstruction / both /
+merged x vote / rank-average / ACAT) none was best on every benchmark. This
+one was never below 92% of the best:
+
+| AUPR | DREAM4 (mean of 5) | DREAM5 *E. coli* | DREAM5 network 1 |
+|---|---|---|---|
+| **raw + reconstruction, ACAT (default)** | 0.161 | 0.108 | 0.290 |
+| previous default (`combine="blend"`) | 0.172 | 0.088 | 0.269 |
+| best of the 12 on that benchmark | 0.172 | 0.117 | 0.309 |
+| PORTIA alone | 0.102 | 0.122 | 0.372 |
+
+`combine="blend"` (the previous default: agreement-weighted reconstructions
+blended 50/50 by rank with the raw rank-average) is still best on small
+networks such as DREAM4.
 
 **On DREAM4** (5 networks of 100 genes, 23 algorithms):
 
@@ -87,8 +102,9 @@ two held out from tuning. The previous model is still available as
 are documented in `multigcn/models/`.
 
 ```python
-MultiGCN(model="joint")              # default
-MultiGCN(model="separate", fusion_weights="flat", input_blend=0)   # previous
+MultiGCN()                                   # joint model, ACAT combination
+MultiGCN(combine="blend")                    # previous default, best on DREAM4
+MultiGCN(model="separate", combine="blend", fusion_weights="flat", input_blend=0)   # original
 ```
 
 See [`docs/REJECTED.md`](docs/REJECTED.md) for every alternative that was
@@ -186,7 +202,7 @@ Two ways to combine the algorithms:
 
 | `--model` | What it does | Where it has been best |
 |---|---|---|
-| `joint` (default) | one relational GCN over every algorithm's top edges, blended 50/50 with the agreement-weighted rank-average | DREAM4: 0.174 AUPR; beats every single algorithm from 20 to 210 samples |
+| `joint` (default) | one relational GCN over every algorithm's top edges; raw scores and reconstructions combined by ACAT (`--combine acat`, default) or the previous 50/50 blend (`--combine blend`) | ACAT: never below 92% of the best combination on DREAM4, *E. coli*, DREAM5 network 1. Blend: DREAM4 0.172 AUPR |
 | `vote` | each algorithm votes for its top `--vote-depth` x #genes pairs; no training | DREAM5 E. coli: 0.105 AUPR (joint model 0.087) |
 
 Both are label-free: no known regulatory edges are used.
