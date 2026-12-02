@@ -338,7 +338,7 @@ register(AlgorithmSpec(
 
 register(AlgorithmSpec(
     name="DYNUGENE", runtime=_R, script="r/DYNUGENE.R",
-    library="dynUGENE (vendored)", install="devtools::install_local('path/to/dynUGENE')",
+    library="dynUGENE (vendored)", install="remotes::install_github('tianyu-lu/dynUGENE')",
     orientation=_SR, family="tree_ensemble",
     requires=DataRequirement.EITHER,
     param_prefix="dynugene", vendored=False,

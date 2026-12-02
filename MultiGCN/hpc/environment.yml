@@ -1,6 +1,6 @@
 # MultiGCN on an HPC: Python + R in one conda environment.
 # Every R package that exists on conda-forge/bioconda is installed here;
-# the rest (LEAP, G1DBN, tigress, networkBMA) are installed by hpc/install_r_extras.R.
+# the rest (LEAP, G1DBN, tigress, networkBMA, ramify, dynUGENE) are installed by hpc/install_r_extras.R.
 # Tested: this file solves and every R wrapper runs (DREAM4 network 1).
 name: multigcn
 channels:
@@ -36,6 +36,12 @@ dependencies:
   - r-bnlearn                 # BNLEARN
   - r-ppcor                   # PPCOR
   - r-genenet                 # GENENET
+  - r-gplots                  # dynUGENE dependencies (dynUGENE itself: install_r_extras.R)
+  - r-ggiraph
+  - r-rintrojs
+  - r-shiny
+  - r-rcolorbrewer
+  - bioconductor-grndata
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cpu
       - torch

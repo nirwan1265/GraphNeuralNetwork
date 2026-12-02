@@ -15,7 +15,7 @@ local({
 args <- ParseArgs()
 p <- args$params
 RequirePackage("dynUGENE",
-  "devtools::install_local('~/Documents/Github/dynUGENE')")
+  "remotes::install_github('tianyu-lu/dynUGENE')")
 suppressMessages(library(dynUGENE))
 
 ntree <- if (!is.null(p$ntree)) as.integer(p$ntree) else 10L

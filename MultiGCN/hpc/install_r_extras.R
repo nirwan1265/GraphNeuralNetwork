@@ -15,8 +15,10 @@ try_install("G1DBN", function() install.packages("G1DBN"),
 try_install("networkBMA", function() BiocManager::install("networkBMA", update = FALSE, ask = FALSE),
                           function() remotes::install_github("bioc/networkBMA", upgrade = "never"))
 try_install("tigress", function() remotes::install_github("jpvert/tigress", upgrade = "never"))
-src <- Sys.getenv("DYNUGENE_SRC")          # dynUGENE is not on CRAN: path to a local copy
-if (nzchar(src)) try_install("dynUGENE", function() remotes::install_local(src, upgrade = "never"))
+try_install("ramify", function() install.packages("ramify"),
+                      function() remotes::install_github("cran/ramify", upgrade = "never"))
+try_install("dynUGENE", function() remotes::install_github("tianyu-lu/dynUGENE", upgrade = "never",
+                                                           dependencies = FALSE))
 
 pkgs <- c(minet = "ARACNE CLR MRNET MRNETB", c3net = "C3NET", bc3net = "BC3NET",
           CeTF = "PCIT", KBoost = "KBOOST", LEAP = "LEAP", tigress = "TIGRESS",

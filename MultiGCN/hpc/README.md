@@ -33,12 +33,9 @@ bash hpc/setup.sh
 
 `setup.sh` creates the conda environment from `environment.yml` (Python 3.11,
 PyTorch CPU, R 4.2, and every R package available on conda). It then installs
-the R packages that aren't on conda (LEAP, G1DBN, networkBMA, tigress), clones
+the R packages that aren't on conda (LEAP, G1DBN, networkBMA, tigress, dynUGENE), clones
 dynGENIE3 and SWING, and prints which R algorithms are ready. It needs
 internet, so run it on a login node.
-
-DYNUGENE needs your local copy of dynUGENE:
-`DYNUGENE_SRC=/path/to/dynUGENE Rscript hpc/install_r_extras.R`.
 
 ## 2. Benchmarks
 
