@@ -10,8 +10,10 @@ TF -> gene, directed reading):
                local-fdr style likelihood ratio with a N(0, 1) null (assumes most pairs are non-edges)
 IDEA 1   P1 Fisher: sum_a -2 log p_a     P2 Stouffer: sum_a Phi^-1(1 - p_a)
          P3 naive-Bayes evidence: sum_a evidence_a (treats algorithms as independent)
+         P4 ACAT: mean_a tan((0.5 - p_a) pi)  (Liu & Xie 2020; ranking by the statistic)
 IDEA 2   per algorithm: raw percentile R_a, R-GCN reconstruction percentile G_a
          C1 vote over mean(R_a, G_a)   C2 rank-average of mean(R_a, G_a)
+         C5 ACAT over mean(R_a, G_a) as p-values
          C3 vote over max(R_a, G_a)    C4 rank-average of max(R_a, G_a)
 Baselines: vote, flat rank-average, R-GCN pipeline. Vote = each algorithm's top k pairs
 (k = 4,511 on E. coli, 100 on DREAM4), ties by mean rank.
@@ -54,6 +56,12 @@ def evidence(v):
     return out
 
 
+def cauchy_stat(p):
+    """ACAT term tan((0.5 - p) pi); 1 / (p pi) for p < 1e-16, as in the ACAT R package"""
+    p = np.asarray(p, np.float64)
+    return np.where(p < 1e-16, 1 / (np.maximum(p, 1e-300) * np.pi), np.tan((0.5 - p) * np.pi))
+
+
 def vote(rows, k):
     v = np.zeros(len(rows[0])); idx = np.arange(len(v))
     for r in rows:
@@ -67,10 +75,12 @@ def all_scores(raw, recon, k, pipeline):
     P["vote"] = vote(raw, k); P["flat rank-average"] = np.mean(R, 0); P["R-GCN pipeline"] = pipeline
     P["P1 Fisher"] = np.sum([-2 * np.log(pval(r)) for r in raw], 0)
     P["P2 Stouffer"] = np.sum([norm.isf(pval(r)) for r in raw], 0)
+    P["P4 ACAT (Cauchy combination)"] = np.mean([cauchy_stat(pval(r)) for r in raw], 0)
     P["P3 naive-Bayes evidence"] = np.sum([evidence(r) for r in raw], 0)
     G = [pct(g) for g in recon]
     mean_ = [(a + b) / 2 for a, b in zip(R, G)]; max_ = [np.maximum(a, b) for a, b in zip(R, G)]
     P["C1 vote over mean(raw, R-GCN)"] = vote(mean_, k); P["C2 rank-average of mean(raw, R-GCN)"] = np.mean(mean_, 0)
+    P["C5 ACAT of mean(raw, R-GCN)"] = np.mean([cauchy_stat(pval(r)) for r in mean_], 0)
     P["C3 vote over max(raw, R-GCN)"] = vote(max_, k); P["C4 rank-average of max(raw, R-GCN)"] = np.mean(max_, 0)
     return {k_: np.asarray(v, np.float32) for k_, v in P.items()}
 
