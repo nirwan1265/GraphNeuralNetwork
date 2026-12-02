@@ -1,0 +1,18 @@
+{
+ "sha256": {
+  "vote (18 algorithms)": "758379e416162619ccf406efd986f37c4e5349ec151bbaddecf757fd587ba8ec",
+  "F1 family vote (one vote per family)": "9a0de25e190feb8c10666f6426ee98a690c3557e94b4ed7b8dd577640d469a01",
+  "F2 fractional vote (1/family size)": "f512d3bba9323b39c09d8e3b927788ec4faa94a868da2dce18135ffbc98e02a6",
+  "F3 family rank-average": "4f90024136d625bee991eb742ac673b5f28d2e7d0c75f0b54cd28182c3861459",
+  "T1 |corr(TF activity, target)|": "31a4600013d465468084d8c6bc622eb96a7cbd639bde30993a7b4cfd5a6287d9",
+  "C1 |corr(TF expression, target)|": "9c49409947c2a481211720a41d612440931db2163cea18fa28b1cc486e603fd0",
+  "T2 ElasticNet on TF activities": "eba4f7778d6fdc80cbdc5de6921f608e8b4761fb278458f55b7076789f578709",
+  "C2 ElasticNet on TF expression": "5e8543d33e50640b3c7f1ab80600c1c85ec2a2987264039841b850c948e44c29",
+  "vote 18 + T1": "55a3cac0a3235e430e1b7233f1ae11286ed8db4fbb890572ecd3a43cc358732f",
+  "vote 18 + C1": "881debe7fedc07f08149dca09034321033ffb7baa3ddaa6ab00df4a3f7d8dead",
+  "vote 18 + T2": "1592e0b2a53293961c9a85fc95571deda714532d80da40082401e32329243928",
+  "vote 18 + C2": "879764df4245cc92193457f08a81902a0ce6018dd4e2aed28fcbd85b10513f50"
+ },
+ "prior_pairs": 11850,
+ "tfs_with_activity": 332
+}
