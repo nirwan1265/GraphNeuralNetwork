@@ -41,11 +41,13 @@ license:
 
 Cite the original algorithm papers for whichever methods you use.
 
-## PCA-CMI and CMI2NI (native ports)
+## PCA-CMI, CMI2NI and NARROMI (native ports)
 
 `multigcn/inference/native/conditional.py` is a Python port of the authors'
 MATLAB code for PCA-CMI (Zhang X. et al. 2012, Bioinformatics 28:98-104) and
-CMI2NI (Zhang X. et al. 2015, Nucleic Acids Research 43:e31), as distributed
+CMI2NI (Zhang X. et al. 2015, Nucleic Acids Research 43:e31), and of NARROMI
+(Zhang X. et al. 2013, Bioinformatics 29:106-113; multigcn/inference/native/narromi.py),
+as distributed
 with GENECI (MIT License, Copyright (c) Adrián Segura Ortiz;
-components/infer_network/PCACMI and CMI2NI). The port reproduces the MATLAB
-scores exactly (tests/test_conditional.py).
+components/infer_network/PCACMI, CMI2NI, NARROMI). PCA-CMI and CMI2NI reproduce
+the MATLAB scores exactly (tests/test_conditional.py).

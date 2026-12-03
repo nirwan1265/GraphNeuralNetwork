@@ -133,6 +133,19 @@ _native("CMI2NI", "conditional_mutual_information", _SS, "cmi2ni", dict(_CMI), "
         "information. Port of the authors' MATLAB; identical scores. "
         "Previously container-only (MATLAB). Takes infer(regulators=...).")
 
+_native("NARROMI", "mutual_information", _SS, "narromi", {
+    "lamda": ParamSpec("lamda", 1.0, float, minimum=0.0, help="L1 penalty of the recursive optimisation."),
+    "alpha": ParamSpec("alpha", 0.05, float, minimum=0.0, help="MI filter before optimisation."),
+    "beta": ParamSpec("beta", 0.05, float, minimum=0.0, help="Coefficient cut in the recursive optimisation."),
+    "t": ParamSpec("t", 0.6, float, minimum=0.0, maximum=1.0, help="Weight of the optimisation score vs MI."),
+    "significance": ParamSpec("significance", 0.0, float, minimum=0.0, maximum=1.0,
+                              help="0 = full ranking; 0.05 = GENECI's significance cut."),
+    "n_jobs": _JOBS,
+}, "numpy + scipy (HiGHS LP)",
+   "NARROMI (Zhang et al. 2013): MI filter, then recursive L1 optimisation (LP); "
+   "strength = 0.6 |coefficient| + 0.4 MI. Port of the authors' MATLAB. "
+   "Previously container-only (MATLAB). Takes infer(regulators=...).")
+
 # --- time series ---------------------------------------------------------------
 _native("SINCERITIES", "dynamic_regression", _TS, "sincerities", {
     "normalize_dt": ParamSpec("normalize_dt", True, bool),
@@ -190,4 +203,4 @@ _native("ANOVA", "anova", _SS, "anova", {
 
 NATIVE_NAMES = ["PEARSON", "WGCNA", "GLASSO", "ELASTICNET", "PLSNET",
                 "NONLINEARODES", "PIDC", "PUC", "SINCERITIES", "SCODE",
-                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI"]
+                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI", "NARROMI"]

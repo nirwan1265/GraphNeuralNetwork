@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pull every container algorithm's image to a .sif once, on a login node
 # (compute nodes often have no internet). Needed only for --containers.
-#     bash hpc/pull_containers.sh            # all 6 images (several GB each)
+#     bash hpc/pull_containers.sh            # all 5 images (several GB each)
 #     bash hpc/pull_containers.sh MEOMI      # just one
 set -eo pipefail
 cd "$(dirname "$0")/.."

@@ -66,8 +66,8 @@ def test_genie3_variants_share_one_script():
     assert ALGORITHMS["GENIE3_ET"].extra_args == ["ET"]
 
 
-DOCKER_ONLY = {          # PCACMI and CMI2NI are native ports now (native/conditional.py)
-    "JUMP3", "NARROMI", "GRNVBEM", "LOCPCACMI", "RSNET",
+DOCKER_ONLY = {          # PCACMI, CMI2NI, NARROMI are native ports now (native/conditional.py)
+    "JUMP3", "GRNVBEM", "LOCPCACMI", "RSNET",
 }
 
 

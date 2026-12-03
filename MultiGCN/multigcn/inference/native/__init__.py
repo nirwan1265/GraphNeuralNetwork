@@ -8,7 +8,7 @@ interpreter as the rest of MultiGCN - no R, Julia, MATLAB or Docker.
     scores = infer("PIDC", expression="expr.csv")          # genes x genes DataFrame
     scores = infer("SCODE", time_series="timeseries.csv")
 
-PIDC, PUC, PLSNET, NONLINEARODES, PCACMI and CMI2NI are reimplementations of algorithms that
+PIDC, PUC, PLSNET, NONLINEARODES, PCACMI, CMI2NI and NARROMI are reimplementations of algorithms that
 previously ran only as GENECI containers (Julia / MATLAB / pinned Python 3.6);
 each module documents the reference it follows.
 """
@@ -25,6 +25,7 @@ from .dynamics import scode, sincerities
 from .graphical import glasso
 from .information import pidc, puc
 from .conditional import cmi2ni, pcacmi
+from .narromi import narromi
 from .perturbation import ko_zscore, portia
 from .stability import anova_eta, tigress_lite
 from .regression import elasticnet, plsnet
@@ -48,6 +49,7 @@ NATIVE: Dict[str, NativeAlgorithm] = {
     "PUC": NativeAlgorithm(puc, False),
     "PCACMI": NativeAlgorithm(pcacmi, False),
     "CMI2NI": NativeAlgorithm(cmi2ni, False),
+    "NARROMI": NativeAlgorithm(narromi, False),
     "SINCERITIES": NativeAlgorithm(sincerities, True),
     "SCODE": NativeAlgorithm(scode, True),
     "PORTIA": NativeAlgorithm(portia, False, "optional"),
@@ -59,7 +61,7 @@ NATIVE: Dict[str, NativeAlgorithm] = {
 
 # Algorithms that can restrict their predictors to a regulator list.
 REGULATOR_AWARE = {"ELASTICNET", "PORTIA", "PLSNET", "NONLINEARODES",
-                   "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI"}
+                   "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI", "NARROMI"}
 
 
 def infer(name: str, expression=None, time_series=None, knockouts=None,

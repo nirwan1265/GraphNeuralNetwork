@@ -127,13 +127,13 @@ by hand, for example after a slow algorithm finally finishes:
 
 | Runtime | Algorithms | Needs |
 |---|---|---|
-| Python | ANOVA, ELASTICNET, GENIE3_ET/RF, GRNBOOST2, PORTIA, PEARSON, WGCNA, TIGRESS_LITE, INFERELATOR, PLSNET, NONLINEARODES, GLASSO, PIDC, PUC, PCACMI, CMI2NI; time series: DYNGENIE3, SWING, SCODE, SINCERITIES | conda env |
+| Python | ANOVA, ELASTICNET, GENIE3_ET/RF, GRNBOOST2, PORTIA, PEARSON, WGCNA, TIGRESS_LITE, INFERELATOR, PLSNET, NONLINEARODES, GLASSO, PIDC, PUC, PCACMI, CMI2NI, NARROMI; time series: DYNGENIE3, SWING, SCODE, SINCERITIES | conda env |
 | R | ARACNE, CLR, MRNET, MRNETB, C3NET, BC3NET, PCIT, KBOOST, LEAP, TIGRESS, BNLEARN, PPCOR, GENENET; time series: NETWORKBMA, SCANBMA, TDARACNE, G1DBN, GRENITS, DYNUGENE | conda env + `install_r_extras.R` |
-| Container | MEOMI, NARROMI, LOCPCACMI, RSNET; time series: JUMP3, GRNVBEM | `--containers`, Apptainer |
+| Container | MEOMI, LOCPCACMI, RSNET; time series: JUMP3, GRNVBEM | `--containers`, Apptainer |
 
 Knockout methods are left out: the benchmark is expression only.
 
-**Containers (optional, experimental).** These 6 are slow MATLAB tools and
+**Containers (optional, experimental).** These 5 are slow MATLAB tools and
 have added nothing so far (MEOMI, the only one in our DREAM4 runs, was dropped
 by the coverage filter on all 5 networks), so the default skips them. To use
 them anyway: with no Docker, MultiGCN runs the images with Apptainer, loading
