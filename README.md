@@ -1,4 +1,8 @@
 # GRN_GNN
+
+> **The package is now [CORGI](CORGI/)** (Cauchy-cOmbined Relational Graph Inference,
+> formerly MultiGCN). Installation, usage and the HPC scripts:
+> [CORGI/README.md](CORGI/README.md#installation).
 This github page outlines the pipeline, codes and results for the Graph Neural Network.
 
 ## Overview

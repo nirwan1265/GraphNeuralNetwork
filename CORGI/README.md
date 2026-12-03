@@ -32,6 +32,100 @@ print(model.evaluate("goldstandard.csv"))
 
 ---
 
+## Installation
+
+CORGI runs 48 algorithms: 24 in Python, 19 in R, 5 MATLAB tools in containers
+(optional). One conda environment holds Python and R together. Install on a
+machine with internet; on a cluster, use a login node.
+
+Replace the two placeholder paths with your own:
+
+| Placeholder | What it is | Example |
+|---|---|---|
+| `/path/to/apps` | where the environment goes (~5 GB; not a small home directory) | `/usr/local/usrapps/<group>/<user>` |
+| `/path/to/work` | where you clone the code and run jobs | `/share/<group>/<user>` |
+
+```bash
+# 1. Get the code
+cd /path/to/work
+git clone https://github.com/nirwan1265/GraphNeuralNetwork.git
+cd GraphNeuralNetwork/CORGI
+
+# 2. Conda, with downloads kept out of your home directory (home quotas are small)
+module load conda                       # on a cluster; skip if conda is already on PATH
+mkdir -p /path/to/apps/conda_pkgs /path/to/apps/pip_cache /path/to/work/tmp
+conda config --add pkgs_dirs /path/to/apps/conda_pkgs
+export PIP_CACHE_DIR=/path/to/apps/pip_cache
+export TMPDIR=/path/to/work/tmp
+
+# 3. The environment: Python 3.11, PyTorch (CPU), R 4.2 and the R packages on conda (~15-30 min)
+conda env create -p /path/to/apps/corgi_env -f hpc/environment.yml
+conda activate /path/to/apps/corgi_env
+
+# 4. CORGI itself, the R packages that are not on conda, and two tools from GitHub
+pip install -e ".[inference]"
+Rscript hpc/install_r_extras.R          # ends with a table: every R package "ok" or "MISSING"
+mkdir -p /path/to/apps/corgi_ext
+git clone --depth 1 https://github.com/vahuynh/dynGENIE3 /path/to/apps/corgi_ext/dynGENIE3
+git clone --depth 1 https://github.com/bagherilab/SWING   /path/to/apps/corgi_ext/SWING
+
+# 5. Check
+python -c "import corgi, torch, torch_geometric; print('ok', torch.__version__)"
+corgi list | tail -3
+```
+
+**Every new session**, before using CORGI:
+
+```bash
+module load conda
+conda activate /path/to/apps/corgi_env
+export DYNGENIE3_PATH=/path/to/apps/corgi_ext/dynGENIE3/dynGENIE3_python   # time-series tools
+export SWING_PATH=/path/to/apps/corgi_ext/SWING
+```
+
+**For the Slurm scripts** (`hpc/`), put the same paths in `hpc/config.sh` once:
+`CORGI_ENV=/path/to/apps/corgi_env`, `CORGI_EXT=/path/to/apps/corgi_ext`, and
+`CORGI_SIF_DIR` (only for the container tools). The jobs activate the
+environment and set the two paths themselves. Then see [`hpc/README.md`](hpc/README.md).
+
+Steps 3-4 are also what `bash hpc/setup.sh` does in one go, using the paths in
+`hpc/config.sh`.
+
+### Quick install (Python algorithms only)
+
+No conda or R. The 24 Python algorithms and the R-GCN + ACAT combination work;
+R algorithms are skipped with a note.
+
+```bash
+pip install -e ".[inference]"
+```
+
+`torch-geometric` must match your torch/CUDA build; see the
+[official install guide](https://pytorch-geometric.readthedocs.io/en/latest/install/).
+
+### What runs where
+
+| Runtime | Count | Needs |
+|---|---|---|
+| Python | 24 | the conda env (or `pip install`) |
+| R | 19 | the conda env + `hpc/install_r_extras.R` |
+| Container (MATLAB) | 5 | Docker, or Apptainer on a cluster; optional (`--containers`) |
+
+`corgi plan --all` reports which algorithms are runnable on the current machine.
+
+### Troubleshooting
+
+- **`post-link script failed for package bioconda::bioconductor-...`**: a
+  bioconda data package could not download its data file (it is fetched from
+  Bioconductor at install time). Remove the half-made environment
+  (`rm -rf /path/to/apps/corgi_env`), take that package out of
+  `hpc/environment.yml`, add it to `hpc/install_r_extras.R`, and create the
+  environment again. (`grndata` is handled this way already.)
+- **`MISSING` in the R table**: rerun `Rscript hpc/install_r_extras.R`. That
+  algorithm is skipped until its package installs; everything else works.
+- **Container tools without internet on the cluster**: see
+  [`hpc/README.md`](hpc/README.md) (`save_docker_images.sh`).
+
 ## The model: a joint multi-relational graph autoencoder
 
 The core of CORGI is a **graph autoencoder (GAE)**: it compresses every gene
@@ -183,52 +277,6 @@ bash hpc/submit_all.sh                  # one job per dataset: algorithms + R-GC
 bash hpc/combine_all.sh                 # afterwards: ACAT + AUPR table
 cat results/summary.csv
 ```
-
-## Install
-
-```bash
-pip install -e .            # core pipeline
-pip install -e ".[dev]"     # + test suite
-```
-
-`torch-geometric` must match your torch/CUDA build — see the
-[official install guide](https://pytorch-geometric.readthedocs.io/en/latest/install/).
-
-Six algorithms run immediately with no further setup. The rest need their own
-runtime:
-
-| Runtime | Count | Requirement |
-|---|---|---|
-| Python | 6 | nothing beyond core dependencies |
-| R | 19 | `Rscript` on PATH + the relevant CRAN/Bioconductor packages |
-| Docker | 10 | `docker pull` only |
-| Isolated | 1 | Docker (dependencies cannot share the interpreter) |
-
-`corgi plan --all` reports exactly which are runnable on your machine before
-you start a long job.
-
-### R packages
-
-```r
-BiocManager::install(c("minet", "CeTF", "KBoost", "networkBMA"))
-install.packages(c("bc3net", "c3net", "LEAP", "ppcor", "GeneNet",
-                   "G1DBN", "bnlearn"))
-```
-
-### Docker algorithms
-
-JUMP3, NARROMI, GRNVBEM, PLSNET, CMI2NI, PCACMI, LOCPCACMI and RSNET are MATLAB
-tools; PIDC and PUC are Julia. **You do not need MATLAB or Julia** — they ship
-as prebuilt images compiled against the free MATLAB Compiler Runtime:
-
-```bash
-docker pull adriansegura99/geneci_infer-network_pidc:4.0.0
-```
-
-CORGI pulls on demand. On Apple Silicon these are `linux/amd64` images and
-run under emulation — slower, but they work.
-
----
 
 ## Usage
 

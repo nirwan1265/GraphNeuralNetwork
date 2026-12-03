@@ -1,4 +1,5 @@
-# Corgi on Slurm - edit this file for your cluster. Every hpc/ script sources it.
+# CORGI on Slurm - edit the paths below for your cluster. Every hpc/ script sources it.
+# (The defaults are the author's paths on NC State's Hazel cluster.)
 
 # Where the conda environment lives. Environments are several GB: put it in
 # project/app space, not a small home directory.
