@@ -1,1 +1,0 @@
-"""MultiGCN subpackage."""

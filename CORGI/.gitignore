@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+.DS_Store
+corgi_output/
+dream4_net3_out/
+
+# Generated outputs - regenerable, and large.
+**/GRN_*.csv
+**/matrices/
+**/fused_network.csv
+**/*_timeseries.csv
+
+# Third-party wrappers that CORGI does NOT own.
+#
+# Only MEOMI and NONLINEARODES still come from GENECI via
+# `python -m corgi.inference.vendor`. Everything else in scripts/ is
+# CORGI's own code and MUST be committed.
+#
+# Listed by exact filename on purpose: a blanket `scripts/r/*.R` also swallows
+# our own wrappers, which then vanish on a fresh clone and get silently
+# replaced by GENECI's incompatible versions during vendoring.
+corgi/inference/scripts/r/MEOMI.R
+corgi/inference/scripts/r/MEOMI_src/
+corgi/inference/scripts/r/functions.R
+corgi/inference/scripts/python/NONLINEARODES.py
+
+# HPC run outputs
+logs/
+jobs/
+results/
+benchmarks/
+check_jobs/
+check_results/
