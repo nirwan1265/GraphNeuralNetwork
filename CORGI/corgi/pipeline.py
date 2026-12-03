@@ -272,6 +272,10 @@ class Corgi:
         scores (input_blend).
         """
         from .training.train import train_gae, train_joint  # lazy: torch only
+        # Canonical algorithm order: the order decides which random initial
+        # weights each relation gets, so without this the result would depend
+        # on how the algorithms were listed.
+        self.matrices = {k: self.matrices[k] for k in sorted(self.matrices)}
 
         if not self.matrices:
             self.load()

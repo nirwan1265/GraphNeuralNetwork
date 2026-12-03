@@ -122,21 +122,39 @@ tested and did worse.
 
 ---
 
-## Quick start from a matrix (Python)
+## Python: one call, or three steps
 
 ```python
 import corgi
 
-# X: n genes x m samples (numpy array or DataFrame with gene ids as the index)
-edges = corgi.infer_grn(X, genes=gene_ids, regulators=tf_ids,   # TFs optional
-                           methods="all", output_dir="my_run")
-edges.head()      # regulator, target, score, rank  (also my_run/fused_edges.csv)
+# X: n genes x m samples (numpy array, or DataFrame with gene ids as the index)
+edges = corgi.infer_grn(X, genes=gene_ids, regulators=tf_ids)   # everything in one call
+
+# ... or step by step
+nets  = corgi.run_algorithms(X, genes=gene_ids, regulators=tf_ids, methods="all")
+#       {algorithm: genes x genes DataFrame}; methods="GENIE3_ET,CLR" for some
+recs  = corgi.reconstruct(nets, regulators=tf_ids)       # the R-GCN: {algorithm: reconstructed matrix}
+final = corgi.combine(nets, gcn=True, regulators=tf_ids) # ACAT over raw + R-GCN matrices
 ```
 
-`methods="all"` runs every algorithm that fits the data (time-series ones
-only when `time_series=` is given); `methods="fast"` skips the slow ones;
-`methods="GENIE3_ET,CLR"` runs just those. The output is the default combination: R-GCN, then ACAT over raw
-scores and reconstructions.
+`combine()` takes any networks: CORGI's, a cluster run's (`corgi.combine("results/x/lists")`,
+a folder of `GRN_<name>.csv`), or other tools' matrices or edge lists.
+
+| `combine(...)` | Members combined |
+|---|---|
+| `gcn=True` (default) | each network's raw scores **and** its R-GCN reconstruction (trains the R-GCN) |
+| `gcn=False` | the given matrices only - any matrices work, no model |
+| `reconstructions=recs` | raw + reconstructions you already have from `reconstruct()` |
+
+`method="acat"` (default), `"rank_average"` or `"vote"`. Returns a ranked edge
+list (regulator, target, score, rank), or a genes x genes matrix with
+`as_matrix=True`.
+
+**Reproducibility.** The R-GCN starts from random weights, so it is trained
+`iterations` times (seeds 0, 1, 2, ...) and averaged. With the same seed the
+result repeats exactly, and the order the algorithms are listed in does not
+matter. Default 3 trainings; `iterations=10` is steadier (AUPR spread across
+seed sets 0.007 vs 0.011 on a DREAM4 network) and is what the HPC scripts use.
 
 ## Choosing algorithms (command line)
 

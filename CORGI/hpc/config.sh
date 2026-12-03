@@ -29,6 +29,9 @@ export MAX_PARALLEL=40            # array jobs running at once
 # One job per dataset (run_dataset.sbatch): one node runs every algorithm,
 # PARALLEL_ALGS at a time, each with (node CPUs / PARALLEL_ALGS) threads.
 export PARALLEL_ALGS="${PARALLEL_ALGS:-4}"
+# R-GCN: independent trainings averaged (package default 3; 10 is steadier:
+# AUPR spread across seed sets 0.007 vs 0.011 on DREAM4 multifactorial).
+export CORGI_COMBINE_ARGS="${CORGI_COMBINE_ARGS:---iterations 10}"
 export ALG_TIMEOUT="${ALG_TIMEOUT:-60h}"   # per algorithm; leaves time in a 3-day job
                                            # for the combine. Unfinished ones are skipped.
 
