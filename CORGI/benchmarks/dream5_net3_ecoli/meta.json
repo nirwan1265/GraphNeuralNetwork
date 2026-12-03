@@ -1,0 +1,6 @@
+{
+ "name": "DREAM5 network 3 (E. coli)",
+ "eval": "directed",
+ "regulators": true,
+ "time_series": false
+}

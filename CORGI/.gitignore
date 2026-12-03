@@ -33,6 +33,5 @@ corgi/inference/scripts/python/NONLINEARODES.py
 logs/
 jobs/
 results/
-benchmarks/
 check_jobs/
 check_results/

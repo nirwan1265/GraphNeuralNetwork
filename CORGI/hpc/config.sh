@@ -31,16 +31,17 @@ export MAX_PARALLEL=40            # array jobs running at once
 export PARALLEL_ALGS="${PARALLEL_ALGS:-4}"
 # R-GCN: independent trainings averaged (package default 3; 10 is steadier:
 # AUPR spread across seed sets 0.007 vs 0.011 on DREAM4 multifactorial).
-export CORGI_COMBINE_ARGS="${CORGI_COMBINE_ARGS:---iterations 10}"
-export ALG_TIMEOUT="${ALG_TIMEOUT:-60h}"   # per algorithm; leaves time in a 3-day job
+export GCN_ITERATIONS="${GCN_ITERATIONS:-10}"
+export CORGI_COMBINE_ARGS="${CORGI_COMBINE_ARGS:---iterations $GCN_ITERATIONS}"   # submit.sh path
+export ALG_TIMEOUT="${ALG_TIMEOUT:-54h}"   # per algorithm; leaves ~18 h of a 3-day job
                                            # for the combine. Unfinished ones are skipped.
 
 # Container algorithms (--containers) run with Apptainer.
 export APPTAINER_MODULE="${APPTAINER_MODULE:-apptainer/1.4.2-1}"
 export APPTAINER_TMPDIR="${APPTAINER_TMPDIR:-$CORGI_SIF_DIR/tmp}"
 
-export DYNGENIE3_PATH="$CORGI_EXT/dynGENIE3/dynGENIE3_python"
-export SWING_PATH="$CORGI_EXT/SWING"
+export DYNGENIE3_PATH="${DYNGENIE3_PATH:-$CORGI_EXT/dynGENIE3/dynGENIE3_python}"
+export SWING_PATH="${SWING_PATH:-$CORGI_EXT/SWING}"
 
 load_conda() {
   if command -v conda >/dev/null 2>&1; then CONDA_CMD=conda; return; fi

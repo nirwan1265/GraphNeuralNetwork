@@ -303,10 +303,46 @@ def cmd_run(args, extras):
     print(f"\nelapsed {time.time() - start:.0f}s")
 
 
+def _gene_order(expression):
+    import pandas as pd
+    return [str(g) for g in pd.read_csv(expression, index_col=0, usecols=[0]).index]
+
+
+def _regs(path):
+    return [l.strip() for l in open(path) if l.strip()] if path else None
+
+
+def cmd_reconstruct(args, extras):
+    """R-GCN on a folder of edge lists -> one .npz of reconstructions."""
+    from .steps import reconstruct
+    opts = {"epochs": args.epochs, "iterations": args.iterations, "seed": args.seed}
+    if args.degree is not None:
+        opts["degree"] = args.degree
+    if args.device:
+        opts["device"] = args.device
+    genes = _gene_order(args.expression)
+    regs = _regs(args.regulators)
+    recs = reconstruct(args.lists, genes=genes, regulators=regs, save=args.output,
+                       verbose=True, output_dir=Path(args.output).parent / "rgcn_work", **opts)
+    print(f"\n{len(recs)} R-GCN matrices -> {args.output}")
+
+
+def cmd_combine(args, extras):
+    """ACAT (or rank_average / vote) over edge lists and, optionally, saved R-GCN matrices."""
+    from .steps import combine
+    genes = _gene_order(args.expression)
+    regs = _regs(args.regulators)
+    e = combine(args.lists, gcn=False, method=args.method, genes=genes, regulators=regs,
+                reconstructions=args.reconstructions)
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    e.to_csv(args.output, index=False)
+    print(f"{len(e)} ranked edges -> {args.output}")
+
+
 def main():
     ap = argparse.ArgumentParser(
         prog="corgi",
-        description="GRN inference by combining many algorithms through a GCN.",
+        description="CORGI: GRN inference by combining many algorithms (R-GCN + ACAT).",
         epilog="Algorithm parameters use --<package>-<param>, "
                "e.g. --genie3-ntrees 500 --bnlearn-R 20. "
                "Run `corgi list` to see them all.")
@@ -389,6 +425,28 @@ def main():
                    help="combine=blend: share of the raw-score rank-average "
                         "(default 0.5; 0 = model only)")
     p.set_defaults(func=cmd_run)
+
+    r = sub.add_parser("reconstruct",
+                       help="R-GCN on saved edge lists -> GCN matrices (.npz); no combining")
+    r.add_argument("lists", help="folder of GRN_<name>.csv edge lists")
+    r.add_argument("--expression", required=True, help="expression CSV (for the gene order)")
+    r.add_argument("--regulators", help="regulators file -> directed regulator -> target")
+    r.add_argument("-o", "--output", default="rgcn.npz")
+    r.add_argument("--epochs", type=int, default=300)
+    r.add_argument("--iterations", type=int, default=3, help="independent trainings averaged")
+    r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--degree", type=float, help="input graph density (auto: 2 above 1,000 genes)")
+    r.add_argument("--device")
+    r.set_defaults(func=cmd_reconstruct)
+
+    c = sub.add_parser("combine", help="combine edge lists (+ saved GCN matrices) into one network")
+    c.add_argument("lists", help="folder of GRN_<name>.csv edge lists")
+    c.add_argument("--expression", required=True, help="expression CSV (for the gene order)")
+    c.add_argument("--reconstructions", help="GCN matrices from `corgi reconstruct` (.npz)")
+    c.add_argument("--regulators")
+    c.add_argument("--method", choices=["acat", "rank_average", "vote"], default="acat")
+    c.add_argument("-o", "--output", default="fused_edges.csv")
+    c.set_defaults(func=cmd_combine)
 
     args, extras = ap.parse_known_args()
     if args.command == "list" and extras:

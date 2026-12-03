@@ -1,0 +1,6 @@
+{
+ "name": "DREAM4 time series, 100 genes, network 3",
+ "eval": "undirected",
+ "regulators": false,
+ "time_series": true
+}

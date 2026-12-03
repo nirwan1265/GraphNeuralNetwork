@@ -7,7 +7,9 @@
 #SBATCH --time=3-00:00:00
 #SBATCH --output=logs/%x_%j.out
 # One dataset = one node = one job: every algorithm (PARALLEL_ALGS at a time),
-# then R-GCN + ACAT, then scoring (if the dataset has a gold.* file).
+# then the R-GCN on all their edge lists (GCN_ITERATIONS trainings averaged).
+# Output: results/<dataset>/lists/GRN_<alg>.csv and results/<dataset>/rgcn.npz.
+# The ACAT combination and scoring come later: bash hpc/combine_all.sh
 #
 #   sbatch hpc/run_dataset.sbatch dream4_ts100_1
 #   sbatch hpc/run_dataset.sbatch dream5_net3_ecoli --containers
@@ -51,12 +53,10 @@ export -f run_one
 xargs -P "$P" -L 1 bash -c 'run_one "$@"' _ < "$R/jobs/all.tsv"
 
 n=$(ls "$R"/lists/GRN_*.csv 2>/dev/null | wc -l)
-echo "$(date)  $n edge lists; combining (R-GCN + ACAT)"
-[ "$n" -ge 2 ] || { echo "fewer than 2 edge lists - nothing to combine"; exit 1; }
+echo "$(date)  $n edge lists; training the R-GCN ($GCN_ITERATIONS trainings averaged)"
+[ "$n" -ge 2 ] || { echo "fewer than 2 edge lists - no R-GCN"; exit 1; }
 args=(); [ -f "$B/regulators.txt" ] && args+=(--regulators "$B/regulators.txt")
-OMP_NUM_THREADS=$NCPU corgi run "$B/expression.csv" -a cached --use-cached --allow-slow \
-  -o "$R" "${args[@]}" ${CORGI_COMBINE_ARGS:-}
-if ls "$B"/gold.* >/dev/null 2>&1; then
-  python hpc/score_benchmarks.py --bench "$BENCH" --results "$RESULTS" --dataset "$D"
-fi
-echo "$(date)  done: $R/fused_edges.csv"
+OMP_NUM_THREADS=$NCPU corgi reconstruct "$R/lists" --expression "$B/expression.csv" \
+  --iterations "$GCN_ITERATIONS" -o "$R/rgcn.npz" "${args[@]}" ${CORGI_GCN_ARGS:-} \
+  || { echo "R-GCN failed"; exit 1; }
+echo "$(date)  done: $R/lists/ ($n algorithms) and $R/rgcn.npz"

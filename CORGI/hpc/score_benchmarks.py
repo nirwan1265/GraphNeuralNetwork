@@ -53,6 +53,14 @@ def score_dataset(bench: Path, results: Path, name: str) -> pd.DataFrame:
             rows.append(dict(dataset=name, method=alg, kind="algorithm", error=str(e)[:200])); continue
         rows.append(dict(dataset=name, method=alg, kind="algorithm", coverage=float((s > 0).mean()),
                          aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
+    rg = r / "rgcn.npz"
+    if rg.exists():                                   # each algorithm after the R-GCN
+        from corgi.steps import load_reconstructions
+        for alg, M in load_reconstructions(rg).items():
+            Mv = M.reindex(index=genes, columns=genes).fillna(0).to_numpy()
+            s = pick(Mv, alg)
+            rows.append(dict(dataset=name, method=f"{alg} (R-GCN)", kind="rgcn",
+                             aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
     fe = r / "fused_edges.csv"
     if fe.exists():
         e = pd.read_csv(fe)
@@ -60,8 +68,8 @@ def score_dataset(bench: Path, results: Path, name: str) -> pd.DataFrame:
         M[e.regulator.map(gp).to_numpy(), e.target.map(gp).to_numpy()] = e.score.to_numpy()
         if meta["eval"] == "undirected":
             M = np.maximum(M, M.T)
-        s = pick(M, "Corgi") if meta["eval"] == "undirected" else M[I, J]
-        rows.append(dict(dataset=name, method="Corgi", kind="combined",
+        s = pick(M, "CORGI") if meta["eval"] == "undirected" else M[I, J]
+        rows.append(dict(dataset=name, method="CORGI", kind="combined",
                          aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
     df = pd.DataFrame(rows)
     if "aupr" in df:

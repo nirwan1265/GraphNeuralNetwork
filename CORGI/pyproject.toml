@@ -14,6 +14,7 @@ keywords = ["gene regulatory network", "graph neural network", "bioinformatics"]
 
 dependencies = [
     "numpy>=1.23",
+    "scipy>=1.9",
     "pandas>=1.5",
     "scikit-learn>=1.2",
     "joblib>=1.2",
@@ -31,7 +32,7 @@ dependencies = [
 # back to dask 2023 pulls numpy<2 (numpy.compat), which conflicts with the
 # numpy 2.x torch needs. GENIE3/GRNBOOST2 are implemented natively on
 # scikit-learn instead - same algorithm, no dependency conflict.
-inference = ["inferelator>=0.6"]
+inference = ["inferelator>=0.6", "xgboost>=1.6"]   # INFERELATOR; GRNBOOST2 as in GENECI
 dev = ["pytest>=7.0", "pytest-cov"]
 
 [project.scripts]

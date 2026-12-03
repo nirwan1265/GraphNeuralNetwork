@@ -177,9 +177,10 @@ environment (Python + R) and DREAM4 / DREAM5 benchmark preparation.
 
 ```bash
 bash hpc/setup.sh                       # once, login node
-tar xzf corgi_benchmarks.tar.gz      # 18 DREAM4/DREAM5 datasets (or hpc/prepare_benchmarks.py)
+                                        # 18 DREAM4/DREAM5 datasets are in benchmarks/
 sbatch hpc/check.sh                     # smoke test on DREAM4 network 1
-sbatch hpc/run_dataset.sbatch dream4_ts100_1   # one dataset = one node = one job
+bash hpc/submit_all.sh                  # one job per dataset: algorithms + R-GCN
+bash hpc/combine_all.sh                 # afterwards: ACAT + AUPR table
 cat results/summary.csv
 ```
 

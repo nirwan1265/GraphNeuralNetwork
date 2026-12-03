@@ -39,6 +39,8 @@ def _edge_frame(x) -> Optional[pd.DataFrame]:
 
 
 def _collect(networks) -> Dict[str, object]:
+    if isinstance(networks, (str, Path)) and str(networks).endswith(".npz"):
+        return load_reconstructions(networks)
     if isinstance(networks, (str, Path)) and Path(networks).is_dir():
         files = sorted(Path(networks).glob("GRN_*.csv"))
         if not files:
@@ -205,9 +207,38 @@ def run_algorithms(expression, genes: Optional[Sequence[str]] = None,
     return {k: pd.DataFrame(v, index=g, columns=g) for k, v in m.matrices.items()}
 
 
+def save_reconstructions(recs: Dict[str, pd.DataFrame], path, regulators=None, meta=None) -> Path:
+    """Write R-GCN matrices to one compressed .npz (only regulator rows when
+    regulators are given, which keeps DREAM5-size files small)."""
+    import json
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    names = sorted(recs)
+    genes = list(recs[names[0]].index)
+    rows = np.arange(len(genes))
+    if regulators is not None:
+        rows = np.flatnonzero(np.isin(genes, list(regulators)))
+    stack = np.stack([recs[k].to_numpy(np.float32)[rows] for k in names])
+    np.savez_compressed(path, genes=np.array(genes), names=np.array(names), rows=rows,
+                        values=stack, meta=np.array(json.dumps(meta or {})))
+    return path
+
+
+def load_reconstructions(path) -> Dict[str, pd.DataFrame]:
+    """Read save_reconstructions() output back as {name: genes x genes DataFrame}."""
+    z = np.load(path, allow_pickle=False)
+    genes = [str(g) for g in z["genes"]]
+    n = len(genes)
+    out = {}
+    for k, name in enumerate(z["names"]):
+        M = np.zeros((n, n), np.float32)
+        M[z["rows"]] = z["values"][k]
+        out[str(name)] = pd.DataFrame(M, index=genes, columns=genes)
+    return out
+
+
 def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None,
                 directed: Optional[bool] = None, output_dir=None, verbose: bool = False,
-                **options) -> Dict[str, pd.DataFrame]:
+                save=None, **options) -> Dict[str, pd.DataFrame]:
     """
     Step 2: the R-GCN. One relational graph autoencoder is trained on all the
     networks together (each network = one edge type); it returns each
@@ -216,6 +247,8 @@ def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None
 
     networks: as for combine(). options: epochs=, iterations= (independent
     trainings averaged, default 3), seed=, degree=, ...
+    save: path of a .npz to write them to (read back with load_reconstructions;
+    combine(reconstructions=path) reads it directly).
 
     Returns {name: genes x genes DataFrame}. Networks that score too few pairs
     (coverage filter) get no reconstruction and are reported.
@@ -226,9 +259,15 @@ def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None
     from .fusion.combine import continuous_average
     if m.dropped:
         print(f"no reconstruction (too few scored pairs): {', '.join(m.dropped)}")
-    return {a: pd.DataFrame(continuous_average(r for runs in d.values() for r in runs),
+    recs = {a: pd.DataFrame(continuous_average(r for runs in d.values() for r in runs),
                             index=genes, columns=genes)
             for a, d in m.reconstructions.items()}
+    if save is not None:
+        save_reconstructions(recs, save, regulators=reg_ids if directed else None,
+                             meta={"dropped": list(m.dropped), "directed": bool(directed),
+                                   "iterations": m.config.iterations, "epochs": m.config.epochs,
+                                   "seed": m.config.seed})
+    return recs
 
 
 def combine(networks, gcn: bool = True, method: str = "acat",

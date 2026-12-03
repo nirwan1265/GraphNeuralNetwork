@@ -11,12 +11,14 @@ from .config import Config
 from .registry import ALGORITHMS, AlgorithmSpec, Runtime, by_family, by_runtime
 
 __version__ = "0.1.0"
-__all__ = ["Corgi", "infer_grn", "run_algorithms", "reconstruct", "combine", "Config", "ALGORITHMS", "AlgorithmSpec",
+__all__ = ["Corgi", "infer_grn", "run_algorithms", "reconstruct", "combine",
+           "save_reconstructions", "load_reconstructions", "Config", "ALGORITHMS", "AlgorithmSpec",
            "Runtime", "by_family", "by_runtime"]
 
 
 def __getattr__(name):
-    if name in ("run_algorithms", "reconstruct", "combine"):
+    if name in ("run_algorithms", "reconstruct", "combine", "save_reconstructions",
+                "load_reconstructions"):
         from . import steps
         return getattr(steps, name)
     if name == "infer_grn":

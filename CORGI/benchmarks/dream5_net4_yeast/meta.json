@@ -1,0 +1,6 @@
+{
+ "name": "DREAM5 network 4 (S. cerevisiae)",
+ "eval": "directed",
+ "regulators": true,
+ "time_series": false
+}

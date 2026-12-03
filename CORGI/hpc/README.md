@@ -11,7 +11,8 @@ combined.
 The alternative (`submit.sh`) gives every algorithm its own Slurm job.
 
 ```
-run_dataset.sbatch        one dataset, one node, one job (algorithms -> combine -> score)
+submit_all.sh             one job per dataset: algorithms + R-GCN (run_dataset.sbatch)
+combine_all.sh            afterwards: ACAT + scoring for every dataset
 pull_containers.sh        one time, only for --containers: images -> .sif (login node)
 setup.sh                  one time: conda env (Python + R), R extras, source clones
 prepare_benchmarks.py     DREAM4 1-5 and DREAM5 networks 1, 3, 4 -> benchmarks/
@@ -39,8 +40,8 @@ internet, so run it on a login node.
 
 ## 2. Benchmarks
 
-Either untar the prepared bundle (`tar xzf corgi_benchmarks.tar.gz` in this
-folder), or build it from the DREAM files:
+The 18 datasets are already in the repository (`benchmarks/`, 69 MB). To
+rebuild them from the DREAM files:
 
 ```bash
 python hpc/prepare_benchmarks.py \
@@ -79,21 +80,40 @@ Runs each algorithm on DREAM4 time series network 1 (100 genes) and prints `ok` 
 algorithm, then the combined score. Fix anything that failed before the big run
 (the per-algorithm log is in `logs/check_<ALG>.log`).
 
-## 4. Run: one job per dataset
+## 4. Run: one job per dataset (algorithms + R-GCN)
 
 ```bash
-sbatch hpc/run_dataset.sbatch dream4_ts100_1                 # one dataset
-for d in $(ls benchmarks); do sbatch -J "$d" hpc/run_dataset.sbatch "$d"; done   # all 18
-sbatch hpc/run_dataset.sbatch dream5_net3_ecoli --containers
+bash hpc/submit_all.sh                         # all 18 datasets, one node each
+bash hpc/submit_all.sh dream4_ts10_1           # or some of them
 ```
 
-The job asks for a whole node (`--exclusive --mem=0`, 3 days). Settings in
-`config.sh`: `PARALLEL_ALGS` (algorithms at once, default 4) and `ALG_TIMEOUT`.
-Output goes to `results/<dataset>/`: `fused_edges.csv`, `lists/` (one edge
-list per algorithm), `status.tsv` (ok / FAILED / TIMEOUT and seconds per
-algorithm), `scores.csv`, plus `results/summary.csv` across datasets. If the
-node is hard to get, swap `--exclusive --mem=0` for, say, `--cpus-per-task=32
---mem=128G`.
+Each job (`run_dataset.sbatch`, whole node, 3 days) runs every algorithm that
+fits the dataset, 4 at a time (`PARALLEL_ALGS`), each limited to 54 h
+(`ALG_TIMEOUT`). It then trains the R-GCN on all their edge lists, averaging 10
+trainings (`GCN_ITERATIONS`). Output in `results/<dataset>/`:
+
+```
+lists/GRN_<alg>.csv     one edge list per algorithm
+rgcn.npz                every algorithm's R-GCN matrix (read with corgi.load_reconstructions)
+status.tsv              ok / FAILED / TIMEOUT and seconds, per algorithm
+logs/<alg>.log          each algorithm's output
+```
+
+Rerunning a dataset skips algorithms that already have an edge list, then
+retrains the R-GCN.
+
+## 5. Combine with ACAT and score (after the jobs)
+
+```bash
+bash hpc/combine_all.sh                        # ACAT over raw + R-GCN for every dataset
+METHOD=rank_average bash hpc/combine_all.sh    # or rank_average / vote
+cat results/summary.csv
+```
+
+`summary.csv` has AUPR for every algorithm, every algorithm after the R-GCN
+(`<alg> (R-GCN)`), and the combination (`CORGI`), on every dataset, plus each
+DREAM4 set's mean. It is light enough for a login node; otherwise
+`sbatch --mem=64G --time=4:00:00 hpc/combine_all.sh`.
 
 ## 4b. Alternative: one job per algorithm
 
