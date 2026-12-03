@@ -67,9 +67,14 @@ WriteList <- function(df, output_folder, algorithm) {
 }
 
 RequirePackage <- function(pkg, how) {
-  if (!requireNamespace(pkg, quietly = TRUE))
-    stop(sprintf("Package '%s' is not installed. Install it with:\n  %s", pkg, how),
-         call. = FALSE)
+  err <- tryCatch({ loadNamespace(pkg); NULL }, error = function(e) conditionMessage(e))
+  if (is.null(err)) return(invisible(TRUE))
+  installed <- nzchar(system.file(package = pkg))
+  stop(if (installed)
+         sprintf("Package '%s' is installed but fails to load:\n  %s\nRepair: Rscript hpc/install_r_extras.R", pkg, err)
+       else
+         sprintf("Package '%s' is not installed. Install it with:\n  %s\n(or: Rscript hpc/install_r_extras.R)", pkg, how),
+       call. = FALSE)
 }
 
 # Only forward a parameter to the underlying package when the user actually set
