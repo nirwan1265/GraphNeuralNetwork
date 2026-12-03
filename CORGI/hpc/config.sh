@@ -4,7 +4,7 @@
 # project/app space, not a small home directory.
 export CORGI_ENV="${CORGI_ENV:-/usr/local/usrapps/$(id -gn)/${USER:-$(id -un)}/corgi_env}"
 # Source clones for dynGENIE3 and SWING (time-series methods), and Apptainer images.
-export CORGI_EXT="${CORGI_EXT:-$CORGI_ENV/../corgi_ext}"
+export CORGI_EXT="${CORGI_EXT:-/usr/local/usrapps/maize/ntanduk/corgi_ext}"
 export CORGI_SIF_DIR="${CORGI_SIF_DIR:-/share/$(id -gn)/${USER:-$(id -un)}/corgi_sif}"
 export APPTAINER_CACHEDIR="${APPTAINER_CACHEDIR:-$CORGI_SIF_DIR/cache}"
 
