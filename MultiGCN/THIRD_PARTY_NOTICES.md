@@ -51,3 +51,9 @@ as distributed
 with GENECI (MIT License, Copyright (c) Adrián Segura Ortiz;
 components/infer_network/PCACMI, CMI2NI, NARROMI). PCA-CMI and CMI2NI reproduce
 the MATLAB scores exactly (tests/test_conditional.py).
+
+## RTP-STAR (native port)
+
+`multigcn/inference/native/rtpstar.py` is a Python port of RTP-STAR from TuxNet
+(TuxNet-MATLAB/RTP-STAR; Spurney R.J. et al. 2020, Plant J 101:716-730).
+MIT License, Copyright (c) 2019 Natalie Clark.

@@ -146,6 +146,18 @@ _native("NARROMI", "mutual_information", _SS, "narromi", {
    "strength = 0.6 |coefficient| + 0.4 MI. Port of the authors' MATLAB. "
    "Previously container-only (MATLAB). Takes infer(regulators=...).")
 
+_native("RTPSTAR", "tree_ensemble", _SS, "rtpstar", {
+    "iterations": ParamSpec("iterations", 10, int, minimum=1, help="Rounds of random clustering; weight = share of rounds."),
+    "n_trees": ParamSpec("n_trees", 1000, int, minimum=10, help="Trees per random forest (TuxNet: 10000)."),
+    "connect_hubs": ParamSpec("connect_hubs", True, bool, help="Link the cluster hubs with one more GENIE3 run."),
+    "seed": ParamSpec("seed", 1, int, help="Random seed."),
+    "n_jobs": _JOBS,
+}, "scikit-learn",
+   "RTP-STAR from TuxNet (Clark et al.; Spurney et al. 2020): k-means clusters (silhouette), "
+   "GENIE3 random forest inside each cluster with its regulators, strongest edges kept, "
+   "cluster hubs linked; repeated, weight = share of rounds. Port of the MATLAB. "
+   "Scores only same-cluster and hub pairs. Takes infer(regulators=...).")
+
 # --- time series ---------------------------------------------------------------
 _native("SINCERITIES", "dynamic_regression", _TS, "sincerities", {
     "normalize_dt": ParamSpec("normalize_dt", True, bool),
@@ -203,4 +215,4 @@ _native("ANOVA", "anova", _SS, "anova", {
 
 NATIVE_NAMES = ["PEARSON", "WGCNA", "GLASSO", "ELASTICNET", "PLSNET",
                 "NONLINEARODES", "PIDC", "PUC", "SINCERITIES", "SCODE",
-                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI", "NARROMI"]
+                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI", "NARROMI", "RTPSTAR"]
