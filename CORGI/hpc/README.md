@@ -27,7 +27,6 @@ config.sh                 paths, partition, time and memory limits: edit this
 ```bash
 git clone https://github.com/nirwan1265/GraphNeuralNetwork.git
 cd GraphNeuralNetwork/CORGI
-git checkout joint-rgcn
 nano hpc/config.sh          # set CORGI_ENV (env is ~5 GB), partition/account if needed
 bash hpc/setup.sh
 ```
