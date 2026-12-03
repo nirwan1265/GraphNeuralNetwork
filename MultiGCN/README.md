@@ -119,14 +119,27 @@ import multigcn
 
 # X: n genes x m samples (numpy array or DataFrame with gene ids as the index)
 edges = multigcn.infer_grn(X, genes=gene_ids, regulators=tf_ids,   # TFs optional
-                           methods="local", output_dir="my_run")
+                           methods="all", output_dir="my_run")
 edges.head()      # regulator, target, score, rank  (also my_run/fused_edges.csv)
 ```
 
-`methods="local"` runs every fast Python and R algorithm installed on the
-machine. Algorithms that need time series or knockouts are skipped when none
-are given. The output is the default combination: R-GCN, then ACAT over raw
+`methods="all"` runs every algorithm that fits the data (time-series ones
+only when `time_series=` is given); `methods="fast"` skips the slow ones;
+`methods="GENIE3_ET,CLR"` runs just those. The output is the default combination: R-GCN, then ACAT over raw
 scores and reconstructions.
+
+## Choosing algorithms (command line)
+
+```bash
+multigcn run expr.csv --all                  # every algorithm that fits the data (default)
+multigcn run expr.csv --steady-state         # the 33 expression-only algorithms
+multigcn run expr.csv --timeseries-only --time-series ts.csv    # the 9 time-series ones
+multigcn run expr.csv -a GENIE3_ET,CLR,PCACMI                   # individual algorithms
+multigcn run expr.csv --steady-state -a SWING --time-series ts.csv   # mix groups and names
+multigcn run expr.csv --all --skip-slow      # leave out slow ones (TIGRESS, BNLEARN, ...)
+multigcn run expr.csv --all --containers     # add the 5 MATLAB container tools
+multigcn list                                # every algorithm, its group and parameters
+```
 
 ## Run every algorithm on a Slurm cluster
 

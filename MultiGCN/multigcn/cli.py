@@ -5,12 +5,18 @@ One entry point. Algorithm selection is a single `--algorithms` flag, and every
 algorithm parameter follows the same `--<package>-<param>` pattern.
 
     multigcn list
-    multigcn run expression.csv --algorithms all      # everything, containers included
-    multigcn run expression.csv --algorithms local    # host runtimes only, no Docker
-    multigcn run expression.csv --algorithms r
-    multigcn run expression.csv --algorithms GENIE3_RF,SWING,CLR
-    multigcn run expression.csv --algorithms all --no-fuse
-    multigcn run expression.csv --algorithms all --genie3-ntrees 500
+    multigcn run expression.csv --all                 # every algorithm that fits the data (default)
+    multigcn run expression.csv --steady-state        # expression-only algorithms
+    multigcn run expression.csv --timeseries-only --time-series ts.csv
+    multigcn run expression.csv -a GENIE3_RF,CLR,PCACMI          # individual algorithms
+    multigcn run expression.csv --steady-state -a SWING --time-series ts.csv   # mix
+    multigcn run expression.csv --all --skip-slow     # leave out the slow ones
+    multigcn run expression.csv --all --containers    # add the MATLAB container tools
+    multigcn run expression.csv --all --genie3-ntrees 500        # algorithm parameter
+
+Groups include slow algorithms and leave out container-only ones unless
+--containers is given. Time-series and knockout algorithms are dropped (with a
+note) when the run has no time series / knockouts.
 
 Selection keywords are derived from the registry, never hardcoded, so a newly
 registered algorithm joins the right groups automatically.
@@ -39,27 +45,28 @@ CONTAINER_RUNTIMES = (Runtime.DOCKER, Runtime.PYTHON_ISOLATED)
 
 def _keyword_groups(lists_dir: Path | None = None) -> dict:
     """Selection keywords, computed from the registry."""
-    fast = {n: s for n, s in ALGORITHMS.items() if not s.slow}
+    host = {n: s for n, s in ALGORITHMS.items() if s.runtime not in CONTAINER_RUNTIMES}
+    steady = [n for n, s in host.items()
+              if s.requires in (DataRequirement.STEADY_STATE, DataRequirement.EITHER)]
+    ts = [n for n, s in host.items() if s.requires is DataRequirement.TIME_SERIES]
+    ko = [n for n, s in host.items() if s.requires is DataRequirement.KNOCKOUT]
     groups = {
-        # 'all' means every registered algorithm that is not slow, containers
-        # included. Use
-        # 'local' for the host-only subset - 'all' previously excluded the
-        # container runtimes, which silently dropped a third of the catalogue.
-        "all": list(fast),
-        "everything": list(fast),   # retained as an alias for 'all'
-        "local": [n for n, s in fast.items()
-                  if s.runtime not in CONTAINER_RUNTIMES],
-        "python": [n for n, s in fast.items() if s.runtime is Runtime.PYTHON],
-        "r": [n for n, s in fast.items() if s.runtime is Runtime.R],
-        "docker": [n for n, s in fast.items()
-                   if s.runtime in CONTAINER_RUNTIMES],
-        "timeseries": [n for n, s in fast.items()
-                       if s.requires is DataRequirement.TIME_SERIES],
-        "steadystate": [n for n, s in fast.items()
-                        if s.requires is DataRequirement.STEADY_STATE],
+        # Every host algorithm, slow ones included; algorithms whose data the
+        # run lacks (time series, knockouts) are dropped later in cmd_run.
+        "all": steady + ts + ko,
+        "steadystate": steady,
+        "timeseries": ts,
+        "knockout": ko,
+        "fast": [n for n in steady + ts + ko if not ALGORITHMS[n].slow],
+        "local": [n for n in steady + ts + ko if not ALGORITHMS[n].slow],   # old name of 'fast'
+        "python": [n for n, s in host.items() if s.runtime is Runtime.PYTHON],
+        "r": [n for n, s in host.items() if s.runtime is Runtime.R],
+        "containers": [n for n, s in ALGORITHMS.items() if s.runtime in CONTAINER_RUNTIMES],
+        "everything": list(ALGORITHMS),
     }
+    groups["docker"] = groups["containers"]
     for family, names in by_family().items():
-        groups[family] = [n for n in names if not ALGORITHMS[n].slow]
+        groups.setdefault(family, [n for n in names if n in host])
     groups["slow"] = sorted(n for n, s in ALGORITHMS.items() if s.slow)
     if lists_dir and lists_dir.is_dir():
         groups["cached"] = sorted(p.stem[len("GRN_"):]
@@ -166,14 +173,41 @@ def cmd_run(args, extras):
     algo_params = parse_algorithm_params(extras)
     output = Path(args.output)
     lists_dir = output / "lists"
-    methods = resolve_selection(args.algorithms, lists_dir)
+    tokens = [t for t in (args.algorithms or "").split(",") if t.strip()]
+    group_flags = [g for g, on in (("all", args.all), ("steadystate", args.steady_state),
+                                   ("timeseries", args.timeseries_only)) if on]
+    if args.containers:
+        group_flags.append("containers")
+    if not tokens and not group_flags:
+        group_flags = ["all"]
+    named = {t for t in tokens if t in ALGORITHMS}          # asked for by name
+    methods = resolve_selection(",".join(group_flags + tokens), lists_dir)
+    if args.skip_slow:
+        methods = [m for m in methods if not ALGORITHMS[m].slow or m in named]
+
+    # Drop group members whose data this run lacks; a name asked for explicitly
+    # is kept, so it fails loudly instead.
+    from .data.dream4 import is_time_series
+    have_ts = bool(args.time_series) or (not args.use_cached and is_time_series(args.expression))
+    dropped = [m for m in methods if m not in named and (
+        (ALGORITHMS[m].requires is DataRequirement.TIME_SERIES and not have_ts) or
+        (ALGORITHMS[m].requires is DataRequirement.KNOCKOUT and not args.knockouts))]
+    if dropped and not args.use_cached:
+        methods = [m for m in methods if m not in dropped]
+        print(f"Not run - need time series (--time-series) or knockouts (--knockouts): "
+              f"{', '.join(dropped)}\n")
+    if not methods:
+        raise SystemExit("No algorithms selected.")
+    slow = [m for m in methods if ALGORITHMS[m].slow]
+    if slow:
+        print(f"Slow ({len(slow)}): {', '.join(slow)} - --skip-slow leaves them out\n")
 
     n_container = sum(1 for m in methods
                       if ALGORITHMS[m].runtime in CONTAINER_RUNTIMES)
     if n_container:
-        print(f"{n_container} of {len(methods)} selected algorithm(s) run in "
-              f"Docker; images are pulled on first use and need a running "
-              f"daemon. Pass --algorithms local to skip them.\n")
+        print(f"{n_container} of {len(methods)} selected algorithm(s) run in a "
+              f"container (Docker, or Apptainer on HPC); images are pulled on "
+              f"first use.\n")
 
     cfg = Config.from_file(args.config) if args.config else Config()
     cfg.output_dir = str(output)
@@ -198,7 +232,7 @@ def cmd_run(args, extras):
             setattr(cfg, key, getattr(args, key))
 
     try:
-        model = MultiGCN(methods=methods, config=cfg, allow_slow=args.allow_slow,
+        model = MultiGCN(methods=methods, config=cfg, allow_slow=True,
                          **algo_params)
     except ValueError as e:
         raise SystemExit(f"error: {e}")
@@ -283,12 +317,22 @@ def main():
 
     p = sub.add_parser("run", help="Run the pipeline")
     p.add_argument("expression", help="Expression CSV (genes x samples)")
-    p.add_argument("-a", "--algorithms", default="all",
-                   help="Keyword (all, local, r, python, docker, timeseries, "
-                        "steadystate, cached, or a family) and/or explicit "
-                        "names, comma separated. 'all' includes the Docker "
-                        "algorithms and needs a running daemon; 'local' is "
-                        "the host-only subset. Default: all")
+    sel = p.add_argument_group("algorithm selection (combine freely; default --all)")
+    sel.add_argument("--all", action="store_true",
+                     help="every algorithm that fits the data: expression-only ones always, "
+                          "time-series ones with --time-series, knockout ones with --knockouts")
+    sel.add_argument("--steady-state", action="store_true",
+                     help="the expression-only algorithms")
+    sel.add_argument("--timeseries-only", action="store_true",
+                     help="the algorithms that need a time series (give --time-series)")
+    sel.add_argument("-a", "--algorithms", default="",
+                     help="individual algorithms and/or keywords, comma separated "
+                          "(e.g. GENIE3_ET,CLR,PCACMI or python, r, fast, mutual_information; "
+                          "see `multigcn list`)")
+    sel.add_argument("--skip-slow", action="store_true",
+                     help="leave out slow algorithms that were not named individually")
+    sel.add_argument("--containers", action="store_true",
+                     help="add the container-only MATLAB tools (Docker or Apptainer)")
     p.add_argument("-o", "--output", default="multigcn_output")
     p.add_argument("-g", "--gold-standard",
                    help="genes x genes matrix or 3-column edge list")
@@ -297,8 +341,7 @@ def main():
                    help="Explicit time-series CSV (first column 'time'). "
                         "Auto-generated for DREAM4 input when needed.")
     p.add_argument("--allow-slow", action="store_true",
-                   help="Allow algorithms marked slow (TIGRESS, BC3NET, BNLEARN, "
-                        "...; see 'multigcn list'). Refused otherwise.")
+                   help=argparse.SUPPRESS)   # slow algorithms are always allowed now; kept for old scripts
     p.add_argument("--regulators", type=Path,
                    help="Candidate regulators (e.g. TFs), one gene id per line. "
                         "GENIE3_RF/ET, GRNBOOST2, ELASTICNET and PORTIA use only "

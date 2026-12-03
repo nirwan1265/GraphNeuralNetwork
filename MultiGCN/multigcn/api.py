@@ -37,12 +37,12 @@ def _as_frame(expression, genes, samples_as_rows):
 def infer_grn(expression: Union[np.ndarray, pd.DataFrame, str, Path],
               genes: Optional[Sequence[str]] = None,
               regulators: Optional[Union[Sequence[str], str, Path]] = None,
-              methods: Union[str, Sequence[str]] = "local",
+              methods: Union[str, Sequence[str]] = "all",
               output_dir: Union[str, Path] = "multigcn_out",
               samples_as_rows: bool = False,
               time_series: Optional[Union[str, Path]] = None,
               knockouts: Optional[Union[str, Path]] = None,
-              allow_slow: bool = False,
+              allow_slow: bool = True,
               use_cached: bool = False,
               top: Optional[int] = None,
               verbose: bool = True,
@@ -55,8 +55,9 @@ def infer_grn(expression: Union[np.ndarray, pd.DataFrame, str, Path],
     genes: gene ids for a numpy array (default G1..Gn).
     regulators: candidate regulators (e.g. TFs), a list of ids or a file with
         one per line. When given, edges are scored regulator -> target.
-    methods: algorithm names or keywords ("local" = every fast Python and R
-        algorithm installed here; see `multigcn list`).
+    methods: algorithm names and/or keywords: "all" (default; every algorithm
+        that fits the data), "steadystate", "timeseries", "fast" (no slow
+        ones), or names like "GENIE3_ET,CLR"; see `multigcn list`.
     use_cached: reuse edge lists already in output_dir/lists (e.g. written by
         HPC jobs) instead of running the algorithms.
     options: any Config field or algorithm parameter, e.g. combine="blend",

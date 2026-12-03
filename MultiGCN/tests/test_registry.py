@@ -93,15 +93,23 @@ def test_swing_is_the_only_granger_method():
     assert by_family()["granger_causality"] == ["SWING"]
 
 
-def test_slow_algorithms_are_never_selected_by_default():
+def test_selection_groups():
+    """CLI groups: 'all' includes slow algorithms (the user asks for
+    everything), 'fast' leaves them out, and only 'containers'/'everything'
+    pull in container-only tools. The Python API still guards slow ones
+    behind allow_slow."""
     from multigcn.registry import SLOW, DEFAULT_METHODS, resolve
-    from multigcn.cli import _keyword_groups
+    from multigcn.cli import _keyword_groups, CONTAINER_RUNTIMES
     assert {"TIGRESS", "BC3NET", "BNLEARN"} <= SLOW
     assert not SLOW & set(DEFAULT_METHODS)
     groups = _keyword_groups()
+    container = {n for n, s in ALGORITHMS.items() if s.runtime in CONTAINER_RUNTIMES}
+    assert SLOW - container <= set(groups["all"])
+    assert not SLOW & set(groups["fast"])
     for key, names in groups.items():
-        if key != "slow":
-            assert not SLOW & set(names), key
+        if key not in ("containers", "docker", "everything", "slow"):
+            assert not container & set(names), key
+    assert set(groups["steadystate"]) | set(groups["timeseries"]) | set(groups["knockout"]) == set(groups["all"])
     with pytest.raises(ValueError, match="allow_slow"):
         resolve(["CLR", "TIGRESS"])
     assert [s.name for s in resolve(["TIGRESS"], allow_slow=True)] == ["TIGRESS"]

@@ -154,7 +154,7 @@ import multigcn
 
 # n genes x m samples: numpy array (+ gene ids) or DataFrame (index = gene ids)
 edges = multigcn.infer_grn(X, genes=gene_ids, regulators=tf_ids,
-                           methods="local", output_dir="my_run")
+                           methods="all", output_dir="my_run")
 edges.head()     # regulator, target, score, rank
 ```
 
