@@ -33,6 +33,7 @@ dependencies:
   - bioconductor-kboost       # KBOOST
   - r-biocmanager            # networkBMA comes from Bioconductor (install_r_extras.R)
   - bioconductor-tdaracne     # TDARACNE (time series)
+  - bioconductor-grenits      # GRENITS (time series)
   - r-bnlearn                 # BNLEARN
   - r-ppcor                   # PPCOR
   - r-genenet                 # GENENET

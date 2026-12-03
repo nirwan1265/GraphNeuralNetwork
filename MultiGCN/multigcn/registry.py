@@ -474,6 +474,24 @@ register(AlgorithmSpec(
 ))
 
 register(AlgorithmSpec(
+    name="GRENITS", runtime=_R, script="r/GRENITS.R",
+    library="GRENITS", install="BiocManager::install('GRENITS')",
+    orientation=_SR, family="dynamic_bayesian",
+    requires=DataRequirement.TIME_SERIES,
+    param_prefix="grenits", vendored=False, slow=True,
+    params={
+        "samples": ParamSpec("samples", 20000, int, minimum=100, help="MCMC samples per chain."),
+        "burn_in": ParamSpec("burn_in", 2000, int, minimum=0, help="Burn-in samples."),
+        "thin": ParamSpec("thin", 10, int, minimum=1, help="Thinning."),
+        "chains": ParamSpec("chains", 2, int, minimum=1, help="MCMC chains."),
+        "seed": ParamSpec("seed", 1, int, help="Random seed."),
+    },
+    notes="TIME SERIES REQUIRED. Bayesian linear time-series model with variable "
+          "selection (MCMC); score = posterior probability of the link. Each time "
+          "course is fitted separately and the probabilities averaged.",
+))
+
+register(AlgorithmSpec(
     name="SCANBMA", runtime=_R, script="r/SCANBMA.R",
     library="networkBMA", install="BiocManager::install('networkBMA')",
     orientation=_SR, family="dynamic_bayesian",

@@ -107,7 +107,7 @@ bash hpc/submit.sh --containers             # also the MATLAB/container algorith
 `submit.sh` submits:
 1. **Fast algorithms**: a job array, one task per (dataset, algorithm). About 420 tasks.
 2. **First combine**: runs after (1) and gives a first result using the fast algorithms.
-3. **Slow algorithms**: TIGRESS, BNLEARN, GLASSO, PIDC, PUC, PLSNET, NONLINEARODES, BC3NET; time series G1DBN, SWING, SCANBMA (needs >6 GB even at 100 genes), TDARACNE. About 185 tasks with a long time limit.
+3. **Slow algorithms**: TIGRESS, BNLEARN, GLASSO, PIDC, PUC, PLSNET, NONLINEARODES, BC3NET; time series G1DBN, GRENITS, SWING, SCANBMA (needs >6 GB even at 100 genes), TDARACNE. About 185 tasks with a long time limit.
 4. **Final combine**: runs after (1) and (3), whether they succeeded, failed or ran out of time.
 
 Every combine uses whatever edge lists exist, so an algorithm that fails or
@@ -128,7 +128,7 @@ by hand, for example after a slow algorithm finally finishes:
 | Runtime | Algorithms | Needs |
 |---|---|---|
 | Python | ANOVA, ELASTICNET, GENIE3_ET/RF, GRNBOOST2, PORTIA, PEARSON, WGCNA, TIGRESS_LITE, INFERELATOR, PLSNET, NONLINEARODES, GLASSO, PIDC, PUC; time series: DYNGENIE3, SWING, SCODE, SINCERITIES | conda env |
-| R | ARACNE, CLR, MRNET, MRNETB, C3NET, BC3NET, PCIT, KBOOST, LEAP, TIGRESS, BNLEARN, PPCOR, GENENET; time series: NETWORKBMA, SCANBMA, TDARACNE, G1DBN, DYNUGENE | conda env + `install_r_extras.R` |
+| R | ARACNE, CLR, MRNET, MRNETB, C3NET, BC3NET, PCIT, KBOOST, LEAP, TIGRESS, BNLEARN, PPCOR, GENENET; time series: NETWORKBMA, SCANBMA, TDARACNE, G1DBN, GRENITS, DYNUGENE | conda env + `install_r_extras.R` |
 | Container | MEOMI, NARROMI, CMI2NI, PCACMI, LOCPCACMI, RSNET; time series: JUMP3, GRNVBEM | `--containers`, Apptainer |
 
 Knockout methods are left out: the benchmark is expression only.

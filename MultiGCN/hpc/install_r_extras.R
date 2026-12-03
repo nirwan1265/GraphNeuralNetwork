@@ -23,6 +23,6 @@ try_install("dynUGENE", function() remotes::install_github("tianyu-lu/dynUGENE",
 pkgs <- c(minet = "ARACNE CLR MRNET MRNETB", c3net = "C3NET", bc3net = "BC3NET",
           CeTF = "PCIT", KBoost = "KBOOST", LEAP = "LEAP", tigress = "TIGRESS",
           bnlearn = "BNLEARN", ppcor = "PPCOR", GeneNet = "GENENET", G1DBN = "G1DBN",
-          networkBMA = "NETWORKBMA SCANBMA", TDARACNE = "TDARACNE", dynUGENE = "DYNUGENE")
+          networkBMA = "NETWORKBMA SCANBMA", TDARACNE = "TDARACNE", GRENITS = "GRENITS", dynUGENE = "DYNUGENE")
 cat("\nR algorithms:\n")
 for (p in names(pkgs)) cat(sprintf("  %-11s %-22s %s\n", p, pkgs[[p]], if (ok(p)) "ok" else "MISSING"))
