@@ -3,15 +3,13 @@
 # with Docker (your laptop), copy the .tar files into $MULTIGCN_SIF_DIR on the
 # cluster, then run `bash hpc/pull_containers.sh` there - it builds each .sif
 # from its .tar offline.
-#     bash hpc/save_docker_images.sh            # all 8 (large: MATLAB runtime)
+#     bash hpc/save_docker_images.sh            # all 6 (large: MATLAB runtime)
 #     bash hpc/save_docker_images.sh MEOMI JUMP3
 #     scp docker_images/*.tar you@cluster:/share/<group>/<you>/multigcn_sif/
 set -eo pipefail
 declare -A IMG=(
   [MEOMI]=adriansegura99/geneci_infer-network_meomi:4.0.0
   [NARROMI]=adriansegura99/geneci_infer-network_narromi:4.0.0
-  [CMI2NI]=adriansegura99/geneci_infer-network_cmi2ni:4.0.0
-  [PCACMI]=adriansegura99/geneci_infer-network_pcacmi:4.0.0
   [LOCPCACMI]=adriansegura99/geneci_infer-network_locpcacmi:4.0.0
   [RSNET]=adriansegura99/geneci_infer-network_rsnet:4.0.0
   [JUMP3]=adriansegura99/geneci_infer-network_jump3:4.0.0

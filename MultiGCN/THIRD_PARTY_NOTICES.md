@@ -40,3 +40,12 @@ license:
 | MEOMI | vendored source tree | GENECI |
 
 Cite the original algorithm papers for whichever methods you use.
+
+## PCA-CMI and CMI2NI (native ports)
+
+`multigcn/inference/native/conditional.py` is a Python port of the authors'
+MATLAB code for PCA-CMI (Zhang X. et al. 2012, Bioinformatics 28:98-104) and
+CMI2NI (Zhang X. et al. 2015, Nucleic Acids Research 43:e31), as distributed
+with GENECI (MIT License, Copyright (c) Adrián Segura Ortiz;
+components/infer_network/PCACMI and CMI2NI). The port reproduces the MATLAB
+scores exactly (tests/test_conditional.py).

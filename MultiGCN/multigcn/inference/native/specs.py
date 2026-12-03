@@ -112,6 +112,27 @@ _native("PUC", "information_decomposition", _SS, "pidc", dict(_PID),
         "Proportional unique contribution. Shares the pidc_ parameters. "
         "Previously container-only (Julia).")
 
+# --- conditional mutual information (path consistency) ------------------------
+_CMI = {
+    "lamda": ParamSpec("lamda", 0.03, float, minimum=0.0,
+                       help="Dependence threshold (authors' default 0.03)."),
+    "order0": ParamSpec("order0", 0, int, minimum=0,
+                        help="Highest conditioning order; 0 = round(100 / genes + 1) as in the authors' code."),
+    "max_subsets": ParamSpec("max_subsets", 5000, int, minimum=1,
+                             help="Conditioning subsets per edge at order >= 2."),
+    "exact_below": ParamSpec("exact_below", 2000, int, minimum=0,
+                             help="Up to this many genes: the authors' exact sequential loop; "
+                                  "above: vectorised PC-stable blocks."),
+}
+_native("PCACMI", "conditional_mutual_information", _SS, "pcacmi", dict(_CMI), "numpy",
+        "PCA-CMI (Zhang et al. 2012): path-consistency algorithm on Gaussian conditional "
+        "mutual information. Port of the authors' MATLAB; identical scores. "
+        "Previously container-only (MATLAB). Takes infer(regulators=...).")
+_native("CMI2NI", "conditional_mutual_information", _SS, "cmi2ni", dict(_CMI), "numpy",
+        "CMI2NI (Zhang et al. 2015): PCA-CMI with conditional mutual inclusive "
+        "information. Port of the authors' MATLAB; identical scores. "
+        "Previously container-only (MATLAB). Takes infer(regulators=...).")
+
 # --- time series ---------------------------------------------------------------
 _native("SINCERITIES", "dynamic_regression", _TS, "sincerities", {
     "normalize_dt": ParamSpec("normalize_dt", True, bool),
@@ -169,4 +190,4 @@ _native("ANOVA", "anova", _SS, "anova", {
 
 NATIVE_NAMES = ["PEARSON", "WGCNA", "GLASSO", "ELASTICNET", "PLSNET",
                 "NONLINEARODES", "PIDC", "PUC", "SINCERITIES", "SCODE",
-                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA"]
+                "PORTIA", "KO_ZSCORE", "TIGRESS_LITE", "ANOVA", "PCACMI", "CMI2NI"]
