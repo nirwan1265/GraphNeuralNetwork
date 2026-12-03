@@ -1,6 +1,8 @@
 # CORGI on an HPC: Python + R in one conda environment.
 # Every R package that exists on conda-forge/bioconda is installed here;
-# the rest (LEAP, G1DBN, tigress, networkBMA, ramify, dynUGENE) are installed by hpc/install_r_extras.R.
+# the rest (LEAP, G1DBN, tigress, networkBMA, ramify, grndata, dynUGENE) are installed by
+# hpc/install_r_extras.R. (bioconda's grndata 1.29.0 cannot be installed: its data
+# file is no longer on Bioconductor.)
 # Tested: this file solves and every R wrapper runs (DREAM4 network 1).
 name: corgi
 channels:
@@ -42,7 +44,6 @@ dependencies:
   - r-rintrojs
   - r-shiny
   - r-rcolorbrewer
-  - bioconductor-grndata
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cpu
       - torch

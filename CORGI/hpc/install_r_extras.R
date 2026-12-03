@@ -17,6 +17,8 @@ try_install("networkBMA", function() BiocManager::install("networkBMA", update =
 try_install("tigress", function() remotes::install_github("jpvert/tigress", upgrade = "never"))
 try_install("ramify", function() install.packages("ramify"),
                       function() remotes::install_github("cran/ramify", upgrade = "never"))
+try_install("grndata", function() BiocManager::install("grndata", update = FALSE, ask = FALSE),
+                       function() remotes::install_github("bioc/grndata", upgrade = "never"))
 try_install("dynUGENE", function() remotes::install_github("tianyu-lu/dynUGENE", upgrade = "never",
                                                            dependencies = FALSE))
 
