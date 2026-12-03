@@ -13,7 +13,10 @@ for R in "$RESULTS"/*/; do
   d=$(basename "$R"); B="$BENCH/$d"
   [ -d "$R/lists" ] || continue
   args=(); [ -f "$B/regulators.txt" ] && args+=(--regulators "$B/regulators.txt")
-  rec=(); [ -f "$R/rgcn.npz" ] && rec=(--reconstructions "$R/rgcn.npz") || echo "$d: no rgcn.npz - raw lists only"
+  rec=()
+  if [ -d "$R/gcn" ] && ls "$R"/gcn/*.npz >/dev/null 2>&1; then rec=(--reconstructions "$R/gcn")
+  elif [ -f "$R/rgcn.npz" ]; then rec=(--reconstructions "$R/rgcn.npz")
+  else echo "$d: no GCN matrices - raw lists only"; fi
   echo "== $d"
   corgi combine "$R/lists" --expression "$B/expression.csv" --method "$METHOD" "${rec[@]}" \
     -o "$R/fused_edges.csv" "${args[@]}" || { echo "$d: combine failed"; continue; }

@@ -22,10 +22,11 @@ export FAST_TIME=1-00:00:00       # most algorithms: minutes on DREAM4, hours on
 export FAST_MEM=32G
 export SLOW_TIME=4-00:00:00       # TIGRESS, BNLEARN, GLASSO, PIDC...: some may not
 export SLOW_MEM=64G               # finish on 6,000 genes; whatever finishes is used
-export COMBINE_TIME=12:00:00      # R-GCN + ACAT per dataset
-export COMBINE_MEM=96G
-export COMBINE_CPUS=16
-export MAX_PARALLEL=40            # array jobs running at once
+export GCN_TIME=1-00:00:00        # R-GCN per dataset (reconstruct.sbatch)
+export GCN_MEM=96G
+export GCN_CPUS=16
+export COMBINE_TIME=$GCN_TIME COMBINE_MEM=$GCN_MEM COMBINE_CPUS=$GCN_CPUS   # older scripts
+export MAX_PARALLEL=40            # tasks of one array running at once
 
 # One job per dataset (run_dataset.sbatch): one node runs every algorithm,
 # PARALLEL_ALGS at a time, each with (node CPUs / PARALLEL_ALGS) threads.
@@ -54,7 +55,7 @@ load_conda() {
 }
 
 activate_env() {
-  [ -n "$APPTAINER_MODULE" ] && module load "$APPTAINER_MODULE" >/dev/null 2>&1
+  [ -n "$APPTAINER_MODULE" ] && { module load "$APPTAINER_MODULE" >/dev/null 2>&1 || true; }
   [ -n "${CORGI_NO_ACTIVATE:-}" ] && return 0     # environment already active
   load_conda || return 1
   if [ "$CONDA_CMD" = conda ]; then eval "$(conda shell.bash hook)"; conda activate "$CORGI_ENV"

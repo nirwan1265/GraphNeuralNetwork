@@ -323,8 +323,9 @@ def cmd_reconstruct(args, extras):
     genes = _gene_order(args.expression)
     regs = _regs(args.regulators)
     recs = reconstruct(args.lists, genes=genes, regulators=regs, save=args.output,
-                       verbose=True, output_dir=Path(args.output).parent / "rgcn_work", **opts)
-    print(f"\n{len(recs)} R-GCN matrices -> {args.output}")
+                       verbose=True, output_dir=None, **opts)   # private temp dir: parallel jobs never collide
+    print(f"\n{len(recs)} R-GCN matrices -> {args.output}" if recs else
+          "\nNo R-GCN matrix: the network scores too few pairs (coverage filter).")
 
 
 def cmd_combine(args, extras):
@@ -442,7 +443,8 @@ def main():
     c = sub.add_parser("combine", help="combine edge lists (+ saved GCN matrices) into one network")
     c.add_argument("lists", help="folder of GRN_<name>.csv edge lists")
     c.add_argument("--expression", required=True, help="expression CSV (for the gene order)")
-    c.add_argument("--reconstructions", help="GCN matrices from `corgi reconstruct` (.npz)")
+    c.add_argument("--reconstructions", help="GCN matrices from `corgi reconstruct`: one .npz, "
+                                            "or a folder of them (one per algorithm)")
     c.add_argument("--regulators")
     c.add_argument("--method", choices=["acat", "rank_average", "vote"], default="acat")
     c.add_argument("-o", "--output", default="fused_edges.csv")

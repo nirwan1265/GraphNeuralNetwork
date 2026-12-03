@@ -53,13 +53,17 @@ def score_dataset(bench: Path, results: Path, name: str) -> pd.DataFrame:
             rows.append(dict(dataset=name, method=alg, kind="algorithm", error=str(e)[:200])); continue
         rows.append(dict(dataset=name, method=alg, kind="algorithm", coverage=float((s > 0).mean()),
                          aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
-    rg = r / "rgcn.npz"
-    if rg.exists():                                   # each algorithm after the R-GCN
-        from corgi.steps import load_reconstructions
-        for alg, M in load_reconstructions(rg).items():
+    from corgi.steps import load_reconstructions
+    gcn = {}
+    for f in sorted((r / "gcn").glob("*.npz")) if (r / "gcn").is_dir() else []:
+        gcn.update(load_reconstructions(f))          # one GCN per algorithm (default)
+    if (r / "rgcn.npz").exists():
+        gcn.update({f"{k} [joint]": v for k, v in load_reconstructions(r / "rgcn.npz").items()})
+    if gcn:                                          # each algorithm after its GCN
+        for alg, M in gcn.items():
             Mv = M.reindex(index=genes, columns=genes).fillna(0).to_numpy()
             s = pick(Mv, alg)
-            rows.append(dict(dataset=name, method=f"{alg} (R-GCN)", kind="rgcn",
+            rows.append(dict(dataset=name, method=f"{alg} (GCN)", kind="gcn",
                              aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
     fe = r / "fused_edges.csv"
     if fe.exists():

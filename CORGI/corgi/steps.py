@@ -41,6 +41,12 @@ def _edge_frame(x) -> Optional[pd.DataFrame]:
 def _collect(networks) -> Dict[str, object]:
     if isinstance(networks, (str, Path)) and str(networks).endswith(".npz"):
         return load_reconstructions(networks)
+    if isinstance(networks, (str, Path)) and Path(networks).is_dir() \
+            and not any(Path(networks).glob("GRN_*.csv")) and any(Path(networks).glob("*.npz")):
+        out = {}
+        for f in sorted(Path(networks).glob("*.npz")):      # one GCN file per algorithm
+            out.update(load_reconstructions(f))
+        return out
     if isinstance(networks, (str, Path)) and Path(networks).is_dir():
         files = sorted(Path(networks).glob("GRN_*.csv"))
         if not files:
@@ -262,7 +268,7 @@ def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None
     recs = {a: pd.DataFrame(continuous_average(r for runs in d.values() for r in runs),
                             index=genes, columns=genes)
             for a, d in m.reconstructions.items()}
-    if save is not None:
+    if save is not None and recs:
         save_reconstructions(recs, save, regulators=reg_ids if directed else None,
                              meta={"dropped": list(m.dropped), "directed": bool(directed),
                                    "iterations": m.config.iterations, "epochs": m.config.epochs,

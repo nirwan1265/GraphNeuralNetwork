@@ -11,7 +11,7 @@ combined.
 The alternative (`submit.sh`) gives every algorithm its own Slurm job.
 
 ```
-submit_all.sh             one job per dataset: algorithms + R-GCN (run_dataset.sbatch)
+submit_all.sh             one job per algorithm per dataset: algorithm + its GCN (run_algorithm.sbatch)
 combine_all.sh            afterwards: ACAT + scoring for every dataset
 pull_containers.sh        one time, only for --containers: images -> .sif (login node)
 setup.sh                  one time: conda env (Python + R), R extras, source clones
@@ -79,27 +79,34 @@ Runs each algorithm on DREAM4 time series network 1 (100 genes) and prints `ok` 
 algorithm, then the combined score. Fix anything that failed before the big run
 (the per-algorithm log is in `logs/check_<ALG>.log`).
 
-## 4. Run: one job per dataset (algorithms + R-GCN)
+## 4. Run: one job per algorithm per dataset
 
 ```bash
-bash hpc/submit_all.sh                         # all 18 datasets, one node each
-bash hpc/submit_all.sh dream4_ts10_1           # or some of them
+bash hpc/submit_all.sh                                  # all 18 datasets
+bash hpc/submit_all.sh dream4_ts10_1 dream5_net3_ecoli  # some datasets
+ALGORITHMS=PORTIA,CLR bash hpc/submit_all.sh dream4_ts10_1   # some algorithms
 ```
 
-Each job (`run_dataset.sbatch`, whole node, 3 days) runs every algorithm that
-fits the dataset, 4 at a time (`PARALLEL_ALGS`), each limited to 54 h
-(`ALG_TIMEOUT`). It then trains the R-GCN on all their edge lists, averaging 10
-trainings (`GCN_ITERATIONS`). Output in `results/<dataset>/`:
+**One job = one algorithm on one dataset**: the algorithm runs, then a GCN is
+trained on its network (`GCN_ITERATIONS` trainings averaged, default 10), in
+the same job. Nothing waits for anything else. Per dataset there are two job
+arrays: fast algorithms (`FAST_TIME`, 1 day, `FAST_MEM`) and slow ones
+(`SLOW_TIME`, 4 days, `SLOW_MEM`), each task with `ALG_CPUS` CPUs. Output in
+`results/<dataset>/`:
 
 ```
-lists/GRN_<alg>.csv     one edge list per algorithm
-rgcn.npz                every algorithm's R-GCN matrix (read with corgi.load_reconstructions)
-status.tsv              ok / FAILED / TIMEOUT and seconds, per algorithm
-logs/<alg>.log          each algorithm's output
+lists/GRN_<alg>.csv     the algorithm's network
+gcn/<alg>.npz           its GCN reconstruction (read with corgi.load_reconstructions)
+status.tsv              per algorithm: ok / FAILED / KILLED, GCN ok / skipped, seconds
 ```
 
-Rerunning a dataset skips algorithms that already have an edge list, then
-retrains the R-GCN.
+Logs: `logs/corgi_<dataset>_fast_<n>.out` (n = line n of `jobs/<dataset>/fast.tsv`).
+Resubmitting skips finished algorithms.
+
+**Optional, a joint GCN** (one model over all of a dataset's algorithms, which
+then learn from each other) once a dataset's jobs are done:
+`sbatch --cpus-per-task=16 --mem=96G --time=1-00:00:00 hpc/reconstruct.sbatch <dataset>`
+-> `results/<dataset>/rgcn.npz` (scored as `<alg> (GCN) [joint]`).
 
 ## 5. Combine with ACAT and score (after the jobs)
 
@@ -109,8 +116,8 @@ METHOD=rank_average bash hpc/combine_all.sh    # or rank_average / vote
 cat results/summary.csv
 ```
 
-`summary.csv` has AUPR for every algorithm, every algorithm after the R-GCN
-(`<alg> (R-GCN)`), and the combination (`CORGI`), on every dataset, plus each
+`summary.csv` has AUPR for every algorithm, every algorithm after its GCN
+(`<alg> (GCN)`), and the combination (`CORGI`), on every dataset, plus each
 DREAM4 set's mean. It is light enough for a login node; otherwise
 `sbatch --mem=64G --time=4:00:00 hpc/combine_all.sh`.
 

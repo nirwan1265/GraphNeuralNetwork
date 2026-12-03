@@ -273,7 +273,7 @@ environment (Python + R) and DREAM4 / DREAM5 benchmark preparation.
 bash hpc/setup.sh                       # once, login node
                                         # 18 DREAM4/DREAM5 datasets are in benchmarks/
 sbatch hpc/check.sh                     # smoke test on DREAM4 network 1
-bash hpc/submit_all.sh                  # one job per dataset: algorithms + R-GCN
+bash hpc/submit_all.sh                  # one job per algorithm per dataset (+ its GCN)
 bash hpc/combine_all.sh                 # afterwards: ACAT + AUPR table
 cat results/summary.csv
 ```
