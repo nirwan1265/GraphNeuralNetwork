@@ -170,6 +170,8 @@ def cmd_list(args, extras):
 
 
 def cmd_run(args, extras):
+    if args.gold_standard:
+        raise SystemExit("Use hpc/score_benchmarks.py after freezing predictions; run never reads labels.")
     algo_params = parse_algorithm_params(extras)
     output = Path(args.output)
     lists_dir = output / "lists"
@@ -280,26 +282,6 @@ def cmd_run(args, extras):
         print("(dense genes x genes matrices not written at this size; "
               "--save-matrices yes to force)")
 
-    if args.gold_standard:
-        table = model.per_algorithm_scores(args.gold_standard)
-        scores_path = output / "scores.csv"
-        table.to_csv(scores_path, index=False)
-
-        inputs = table[table["stage"] == "input"]
-        fused = table[table["stage"] == "fused"].iloc[0]
-        best = inputs.iloc[0]
-        print(f"\n{'algorithm':<24}{'AUROC':>10}{'AUPR':>12}")
-        print("-" * 46)
-        for _, r in inputs.iterrows():
-            print(f"{r['method']:<24}{r['auroc']:>10.4f}{r['aupr']:>12.4f}")
-        print("-" * 46)
-        print(f"{'CORGI (fused)':<24}{fused['auroc']:>10.4f}"
-              f"{fused['aupr']:>12.4f}")
-        print(f"\nvs best input ({best['method']}): "
-              f"{fused['aupr'] - best['aupr']:+.4f} AUPR")
-        print(f"vs mean input: {fused['aupr'] - inputs['aupr'].mean():+.4f} AUPR")
-        print(f"scores -> {scores_path}")
-
     print(f"\nelapsed {time.time() - start:.0f}s")
 
 
@@ -340,6 +322,22 @@ def cmd_combine(args, extras):
     print(f"{len(e)} ranked edges -> {args.output}")
 
 
+def cmd_tune(args, extras):
+    if extras:
+        raise SystemExit(f"Unexpected tuning arguments: {extras}")
+    import pandas as pd
+    import torch
+    import yaml
+    from .tuning.heldout import tune
+    torch.set_num_threads(args.threads)
+    expr = pd.read_csv(args.expression, index_col=0)
+    grid = yaml.safe_load(Path(args.grid).read_text())
+    tune(args.lists, list(expr.index.astype(str)), grid, regulators=_regs(args.regulators),
+         expression=expr.to_numpy(), masks=args.masks, seed=args.seed,
+         target_top_x=args.target_top_x, target_degree=args.target_degree,
+         config_index=args.config_index, output=args.output, save=args.save)
+
+
 def main():
     ap = argparse.ArgumentParser(
         prog="corgi",
@@ -351,6 +349,21 @@ def main():
 
     sub.add_parser("list", help="Show algorithms and selection keywords") \
         .set_defaults(func=cmd_list)
+
+    t = sub.add_parser("tune", help="Select GCN settings by held-out algorithm edges only")
+    t.add_argument("lists")
+    t.add_argument("--expression", required=True)
+    t.add_argument("--grid", required=True, help="YAML/JSON grid or explicit configuration list")
+    t.add_argument("--regulators")
+    t.add_argument("--masks", type=int, default=3)
+    t.add_argument("--seed", type=int, default=0)
+    t.add_argument("--threads", type=int, default=1)
+    t.add_argument("--target-top-x", type=float, default=.1)
+    t.add_argument("--target-degree", type=float)
+    t.add_argument("--config-index", type=int, help="one grid entry per Slurm array task")
+    t.add_argument("--save", help="save selected per-algorithm reconstructions with tuning metadata")
+    t.add_argument("-o", "--output", default="tuning.json")
+    t.set_defaults(func=cmd_tune)
 
     p = sub.add_parser("run", help="Run the pipeline")
     p.add_argument("expression", help="Expression CSV (genes x samples)")

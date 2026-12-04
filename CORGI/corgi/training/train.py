@@ -31,6 +31,8 @@ def train_gae(
     device: Optional[str] = None,
     x: Optional[torch.Tensor] = None,
     verbose: bool = False,
+    positive_edge_index: Optional[torch.Tensor] = None,
+    negative_pool: Optional[torch.Tensor] = None,
 ) -> np.ndarray:
     """
     Train one GAE and return its dense reconstruction, min-max scaled to [0,1].
@@ -52,6 +54,10 @@ def train_gae(
         set_seed(seed)
 
     edge_index = edge_index.to(device)
+    positives = edge_index if positive_edge_index is None else positive_edge_index.to(device)
+    pool = None if negative_pool is None else negative_pool.to(device)
+    if pool is not None and pool.shape[1] == 0:
+        raise ValueError("Empty training negative pool")
     if x is None:
         x = identity_features(num_nodes, device=device)
     else:
@@ -65,7 +71,8 @@ def train_gae(
     for epoch in range(epochs):
         opt.zero_grad()
         z = model.encode(x, edge_index)
-        loss = model.recon_loss(z, edge_index)
+        neg = None if pool is None else pool[:, torch.randint(pool.shape[1], (positives.shape[1],), device=device)]
+        loss = model.recon_loss(z, positives, neg)
         loss.backward()
         opt.step()
         if verbose and (epoch + 1) % 50 == 0:

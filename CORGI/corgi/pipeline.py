@@ -29,7 +29,7 @@ class Corgi:
         model = Corgi(methods=["GENIE3_ET", "CLR", "ARACNE"], top_x=0.10)
         model.infer("expression.csv")          # run the algorithms
         scores = model.fit_predict()           # train + fuse
-        model.evaluate("gold_standard.tsv")
+        # Score the frozen output separately with hpc/score_benchmarks.py.
 
     Or, for everything:
 
@@ -446,18 +446,8 @@ class Corgi:
         return tukey_cutoff(self.fused, k=k)
 
     # -- evaluation --------------------------------------------------------
-    def evaluate(self, gold_standard, k: Optional[float] = None) -> Dict[str, float]:
-        from .evaluation.metrics import load_gold_standard
-        if self.fused is None:
-            raise RuntimeError("Call fit_predict() first.")
-        truth = load_gold_standard(gold_standard, self.genes)
-        results = ranking_metrics(self.fused, truth,
-                                  undirected=self.config.undirected_eval)
-        if k is not None:
-            results.update(binary_metrics(
-                self.extract_network(k), truth,
-                undirected=self.config.undirected_eval))
-        return results
+    def evaluate(self, *args, **kwargs):
+        raise RuntimeError("Score frozen predictions with hpc/score_benchmarks.py.")
 
     def save(self, path=None) -> Path:
         if self.fused is None:
@@ -548,33 +538,5 @@ class Corgi:
         self._log(f"  wrote {len(written)} matrices to {root}")
         return written
 
-    def per_algorithm_scores(self, gold_standard):
-        """
-        AUROC/AUPR for each algorithm's raw output and for the fused network,
-        as a tidy DataFrame. This is the table that shows whether the ensemble
-        actually beat its inputs.
-        """
-        import pandas as pd
-
-        from .evaluation.metrics import load_gold_standard, ranking_metrics
-
-        truth = load_gold_standard(gold_standard, self.genes)
-        und = self.config.undirected_eval
-        rows = []
-        for name, mat in self.matrices.items():
-            r = ranking_metrics(mat, truth, undirected=und)
-            rows.append({"method": name, "stage": "input", **r})
-        for name, per_decoder in self.reconstructions.items():
-            import numpy as np
-            for decoder, runs in per_decoder.items():
-                avg = np.mean(np.stack(runs, axis=0), axis=0)
-                r = ranking_metrics(avg, truth, undirected=und)
-                rows.append({"method": f"{name}__{decoder}",
-                             "stage": "reconstructed", **r})
-        if self.model_output is not None and (self.config.input_blend or self.config.combine == "acat"):
-            rows.append({"method": "Corgi_model_only", "stage": "fused",
-                         **ranking_metrics(self.model_output, truth, undirected=und)})
-        if self.fused is not None:
-            rows.append({"method": "Corgi_fused", "stage": "fused",
-                         **ranking_metrics(self.fused, truth, undirected=und)})
-        return pd.DataFrame(rows).sort_values("aupr", ascending=False)
+    def per_algorithm_scores(self, *args, **kwargs):
+        raise RuntimeError("Score frozen predictions with hpc/score_benchmarks.py.")
