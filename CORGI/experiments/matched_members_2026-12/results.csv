@@ -1,0 +1,10 @@
+dataset,method,mode,members,removed,identical_members
+dream4_ts10_1,acat,none,38,ANOVA.npz,True
+dream4_ts10_1,vote,none,38,ANOVA.npz,True
+dream4_ts10_1,rank_average,none,38,ANOVA.npz,True
+dream4_ts10_1,acat,separate,38,ANOVA.npz,True
+dream4_ts10_1,vote,separate,38,ANOVA.npz,True
+dream4_ts10_1,rank_average,separate,38,ANOVA.npz,True
+dream4_ts10_1,acat,joint,38,ANOVA.npz,True
+dream4_ts10_1,vote,joint,38,ANOVA.npz,True
+dream4_ts10_1,rank_average,joint,38,ANOVA.npz,True

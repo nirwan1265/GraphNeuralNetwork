@@ -12,7 +12,7 @@ whose GCN files do not exist yet are skipped. The gold standard is not read.
     python hpc/combine_variants.py --bench benchmarks --results results [--dataset d ...]
         [--methods acat,vote,rank_average] [--gcn none,separate,joint]
 """
-import argparse, time
+import argparse, json, time
 from pathlib import Path
 
 import pandas as pd
@@ -24,7 +24,9 @@ def gene_order(expr):
     return [str(g) for g in pd.read_csv(expr, index_col=0, usecols=[0]).index]
 
 
-def run(bench: Path, results: Path, d: str, methods, modes):
+def run(bench: Path, results: Path, d: str, methods, modes, matched=True):
+    if set(modes) - {"none", "separate", "joint"}:
+        raise ValueError("Unknown GCN mode")
     b, r = bench / d, results / d
     if not (r / "lists").is_dir():
         return
@@ -38,18 +40,52 @@ def run(bench: Path, results: Path, d: str, methods, modes):
            "joint": r / "rgcn.npz" if (r / "rgcn.npz").exists() else None}
     out = r / "fused"; out.mkdir(exist_ok=True)
     print(f"== {d}: {len(raw)} networks ({time.time() - t:.0f}s to load)", flush=True)
+    available = {}
     for mode in modes:
         if mode != "none" and src[mode] is None:
             print(f"   gcn-{mode}: no GCN files yet - skipped"); continue
-        recs = None
+        recs = {}
         if mode != "none":
             _, recs = _to_matrices(_collect(src[mode]), genes)
             recs = {k: v for k, v in recs.items() if k.split(" [")[0] in raw}
+        available[mode] = recs
+    common = set(raw)
+    for mode, recs in available.items():
+        if mode != "none":
+            common &= {k.split(" [")[0] for k in recs}
+    reasons = {}
+    for name in sorted(set(raw) - common):
+        reasons[name] = [f"missing {mode} reconstruction" for mode, recs in available.items()
+                         if mode != "none" and name not in {k.split(" [")[0] for k in recs}]
+        if (r / "gcn" / f"{name}.none").exists():
+            reasons[name].append("separate coverage skip (.none)")
+        print(f"   {'dropped' if matched else 'unmatched'} {name}: {', '.join(reasons[name])}")
+    if matched and not common:
+        raise ValueError(f"{d}: no common algorithms across {list(available)}")
+    selected = {k: raw[k] for k in sorted(common if matched else raw)}
+    print(f"   matched={matched}; available modes={','.join(available)}; algorithms={len(selected)}")
+    records = []
+    for mode, recs in available.items():
+        if matched:
+            recs = {k: v for k, v in recs.items() if k.split(" [")[0] in common}
         for m in methods:
-            e = combine(raw, genes=genes, gcn=False, method=m, regulators=regs,
+            if len(selected) == 1 and not recs:
+                # A one-member matched baseline remains a valid ranking.
+                e = combine(selected, genes=genes, gcn=False, method=m, regulators=regs,
+                            reconstructions={})
+            else:
+                e = combine(selected, genes=genes, gcn=False, method=m, regulators=regs,
                         reconstructions=recs if recs else None)
-            e.to_csv(out / f"{m}_gcn-{mode}.csv", index=False)
-            print(f"   {m:12s} gcn-{mode:8s} ({len(raw)} raw + {len(recs or {})} GCN members)", flush=True)
+            stem = out / f"{m}_gcn-{mode}"
+            e.to_csv(stem.with_suffix(".csv"), index=False)
+            stem.with_suffix(".members.txt").write_text("\n".join(selected) + "\n")
+            record = dict(dataset=d, method=m, mode=mode, matched=matched,
+                          available_modes=list(available), raw_members=list(selected),
+                          reconstruction_members=sorted(recs), dropped=reasons if matched else {})
+            stem.with_suffix(".members.json").write_text(json.dumps(record, indent=2) + "\n")
+            records.append(record)
+            print(f"   {m:12s} gcn-{mode:8s} ({len(selected)} raw + {len(recs)} GCN members)", flush=True)
+    return records
 
 
 if __name__ == "__main__":
@@ -59,7 +95,8 @@ if __name__ == "__main__":
     ap.add_argument("--dataset", action="append")
     ap.add_argument("--methods", default="acat,vote,rank_average")
     ap.add_argument("--gcn", default="none,separate,joint")
+    ap.add_argument("--matched", action=argparse.BooleanOptionalAction, default=True)
     a = ap.parse_args()
     names = a.dataset or sorted(p.name for p in a.results.iterdir() if (p / "lists").is_dir())
     for d in names:
-        run(a.bench, a.results, d, a.methods.split(","), a.gcn.split(","))
+        run(a.bench, a.results, d, a.methods.split(","), a.gcn.split(","), a.matched)

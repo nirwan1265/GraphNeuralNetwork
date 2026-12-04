@@ -30,6 +30,9 @@ FAST = {
     "SINCERITIES": {"n_lambdas": 5, "n_jobs": 1},
     "SCODE": {"n_runs": 3, "n_iter": 30},
     "TIGRESS_LITE": {"n_runs": 20, "n_jobs": 1},
+    # Keep the planted-edge integration test small, like the other FAST
+    # entries. Production-sized forests are not needed to test this contract.
+    "RTPSTAR": {"iterations": 3, "n_trees": 100, "n_jobs": 1},
 }
 
 
