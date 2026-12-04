@@ -12,7 +12,9 @@ The alternative (`submit.sh`) gives every algorithm its own Slurm job.
 
 ```
 submit_all.sh             one job per algorithm per dataset: algorithm + its GCN (run_algorithm.sbatch)
-combine_all.sh            afterwards: ACAT + scoring for every dataset
+submit_joint.sh           afterwards, optional: one joint GCN per dataset (reconstruct.sbatch)
+combine_all.sh            afterwards: {acat, vote, rank_average} x {no / separate / joint GCN} + scoring
+combine_variants.py       the combining step that combine_all.sh runs
 pull_containers.sh        one time, only for --containers: images -> .sif (login node)
 setup.sh                  one time: conda env (Python + R), R extras, source clones
 prepare_benchmarks.py     DREAM4 1-5 and DREAM5 networks 1, 3, 4 -> benchmarks/
@@ -103,23 +105,44 @@ status.tsv              per algorithm: ok / FAILED / KILLED, GCN ok / skipped, s
 Logs: `logs/corgi_<dataset>_fast_<n>.out` (n = line n of `jobs/<dataset>/fast.tsv`).
 Resubmitting skips finished algorithms.
 
-**Optional, a joint GCN** (one model over all of a dataset's algorithms, which
+**Optional, a joint GCN** (one R-GCN over all of a dataset's algorithms, which
 then learn from each other) once a dataset's jobs are done:
-`sbatch --cpus-per-task=16 --mem=96G --time=1-00:00:00 hpc/reconstruct.sbatch <dataset>`
--> `results/<dataset>/rgcn.npz` (scored as `<alg> (GCN) [joint]`).
-
-## 5. Combine with ACAT and score (after the jobs)
 
 ```bash
-bash hpc/combine_all.sh                        # ACAT over raw + R-GCN for every dataset
-METHOD=rank_average bash hpc/combine_all.sh    # or rank_average / vote
+bash hpc/submit_joint.sh                     # every dataset with results
+bash hpc/submit_joint.sh dream5_net3_ecoli   # one dataset
+```
+
+-> `results/<dataset>/rgcn.npz` (scored as `<alg> (GCN) [joint]`). Uses
+`GCN_TIME` / `GCN_MEM` / `GCN_CPUS` from `config.sh`.
+
+## 5. Combine and score (after the jobs)
+
+```bash
+sbatch -J corgi_combine -o logs/combine_all.out --cpus-per-task=4 --mem=96G \
+       --time=12:00:00 hpc/combine_all.sh
+METHODS=acat GCN=none,separate bash hpc/combine_all.sh    # a subset
 cat results/summary.csv
 ```
 
-`summary.csv` has AUPR for every algorithm, every algorithm after its GCN
-(`<alg> (GCN)`), and the combination (`CORGI`), on every dataset, plus each
-DREAM4 set's mean. It is light enough for a login node; otherwise
-`sbatch --mem=64G --time=4:00:00 hpc/combine_all.sh`.
+Every dataset is combined 9 ways, written to `results/<dataset>/fused/`:
+
+| `fused/<method>_gcn-<mode>.csv` | members |
+|---|---|
+| `gcn-none` | the algorithms' raw networks only |
+| `gcn-separate` | raw + each algorithm's own GCN (`gcn/*.npz`) |
+| `gcn-joint` | raw + the joint GCN (`rgcn.npz`; skipped until it exists) |
+
+and method `acat` (Cauchy combination of rank p-values), `vote` (each member
+votes for its top pairs; ties broken by mean rank) or `rank_average`.
+`summary.csv` has AUPR for every algorithm, every GCN matrix (`<alg> (GCN)`,
+`<alg> (GCN) [joint]`) and every variant (`CORGI acat_gcn-none`, ...), on every
+dataset, plus each DREAM4 set's mean. It uses whatever has finished; rerun any
+time.
+
+The GCN's hyperparameters were chosen on DREAM4 time series, so those scores
+are optimistic; DREAM4 multifactorial, DREAM4 10-gene and DREAM5 are the
+held-out tests.
 
 ## 4b. Alternative: one job per algorithm
 

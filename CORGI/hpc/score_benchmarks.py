@@ -65,15 +65,18 @@ def score_dataset(bench: Path, results: Path, name: str) -> pd.DataFrame:
             s = pick(Mv, alg)
             rows.append(dict(dataset=name, method=f"{alg} (GCN)", kind="gcn",
                              aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
-    fe = r / "fused_edges.csv"
-    if fe.exists():
+    fused = sorted((r / "fused").glob("*.csv")) if (r / "fused").is_dir() else []
+    if not fused and (r / "fused_edges.csv").exists():
+        fused = [r / "fused_edges.csv"]
+    for fe in fused:                                  # every CORGI variant
+        label = "CORGI" if fe.name == "fused_edges.csv" else f"CORGI {fe.stem}"
         e = pd.read_csv(fe)
         M = np.zeros((n, n), np.float32)
         M[e.regulator.map(gp).to_numpy(), e.target.map(gp).to_numpy()] = e.score.to_numpy()
         if meta["eval"] == "undirected":
             M = np.maximum(M, M.T)
         s = pick(M, "CORGI") if meta["eval"] == "undirected" else M[I, J]
-        rows.append(dict(dataset=name, method="CORGI", kind="combined",
+        rows.append(dict(dataset=name, method=label, kind="combined",
                          aupr=average_precision_score(y, s), auroc=roc_auc_score(y, s)))
     df = pd.DataFrame(rows)
     if "aupr" in df:
