@@ -187,17 +187,21 @@ def cmd_run(args, extras):
     if args.skip_slow:
         methods = [m for m in methods if not ALGORITHMS[m].slow or m in named]
 
-    # Drop group members whose data this run lacks; a name asked for explicitly
-    # is kept, so it fails loudly instead.
+    # Filter both fresh and cached runs; incompatible explicit names fail loudly.
     from .data.dream4 import is_time_series
-    have_ts = bool(args.time_series) or (not args.use_cached and is_time_series(args.expression))
-    dropped = [m for m in methods if m not in named and (
-        (ALGORITHMS[m].requires is DataRequirement.TIME_SERIES and not have_ts) or
-        (ALGORITHMS[m].requires is DataRequirement.KNOCKOUT and not args.knockouts))]
-    if dropped and not args.use_cached:
-        methods = [m for m in methods if m not in dropped]
-        print(f"Not run - need time series (--time-series) or knockouts (--knockouts): "
-              f"{', '.join(dropped)}\n")
+    from .selection import select_for_data, write_selection, validate_input_paths
+    have_ts = bool(args.time_series) or is_time_series(args.expression)
+    try:
+        validate_input_paths(time_series=args.time_series, knockouts=args.knockouts)
+        methods, dropped = select_for_data(methods, time_series=have_ts,
+                                          knockouts=bool(args.knockouts), explicit=named,
+                                          cache_dir=lists_dir if args.use_cached else None)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
+    if dropped:
+        print("Excluded by input requirements:")
+        for name, reason in dropped.items():
+            print(f"  {name}: {reason}")
     if not methods:
         raise SystemExit("No algorithms selected.")
     slow = [m for m in methods if ALGORITHMS[m].slow]
@@ -243,6 +247,9 @@ def cmd_run(args, extras):
     if args.dry_run:
         return
 
+    selection_file = output / "algorithm_selection.json"
+    write_selection(selection_file, methods, dropped, time_series=have_ts,
+                    knockouts=bool(args.knockouts))
     start = time.time()
 
     # Time series: convert automatically when the input looks like DREAM4 and
@@ -265,6 +272,8 @@ def cmd_run(args, extras):
                     skip_failures=not args.strict)
 
     model.load(lists_dir, expression_file=args.expression, regulators=args.regulators)
+    write_selection(selection_file, methods, dropped, time_series=have_ts,
+                    knockouts=bool(args.knockouts), loaded=model.matrices)
     print(f"\n{len(model.matrices)} algorithm matrices: "
           f"{', '.join(sorted(model.matrices))}")
 

@@ -12,6 +12,10 @@ CORGI uses graph convolutional networks (GCNs) to reconstruct algorithm-derived 
 networks and ACAT to combine the GCN and raw algorithm scores. GCN training uses
 algorithm predictions, not known regulatory edges.
 
+Algorithm selection now follows [data-type requirements](CORGI/docs/DATA_TYPE_SELECTION.md),
+including cached inputs. The saved benchmark tables below predate that update
+and have not been recomputed.
+
 ## Benchmark results
 
 Updated December 5, 2026.

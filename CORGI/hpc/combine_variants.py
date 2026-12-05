@@ -18,13 +18,16 @@ from pathlib import Path
 import pandas as pd
 
 from corgi.steps import _collect, _to_matrices, combine
+from corgi.registry import ALGORITHMS
+from corgi.selection import select_for_data, write_selection
 
 
 def gene_order(expr):
     return [str(g) for g in pd.read_csv(expr, index_col=0, usecols=[0]).index]
 
 
-def run(bench: Path, results: Path, d: str, methods, modes, matched=True):
+def run(bench: Path, results: Path, d: str, methods, modes, matched=True,
+        data_aware=True, output_subdir="fused"):
     if set(modes) - {"none", "separate", "joint"}:
         raise ValueError("Unknown GCN mode")
     b, r = bench / d, results / d
@@ -35,10 +38,26 @@ def run(bench: Path, results: Path, d: str, methods, modes, matched=True):
         if (b / "regulators.txt").exists() else None
     t = time.time()
     _, raw = _to_matrices(_collect(r / "lists"), genes)
+    meta_file = b / "meta.json"
+    meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
+    have_ts = bool(meta.get("time_series", (b / "timeseries.csv").exists()))
+    excluded = {}
+    if data_aware:
+        known = [name for name in raw if name in ALGORITHMS]
+        selected_names, excluded = select_for_data(known, time_series=have_ts,
+                                                   cache_dir=r / "lists")
+        raw = {name: matrix for name, matrix in raw.items()
+               if name not in ALGORITHMS or name in selected_names}
+        for name, why in excluded.items():
+            print(f"   excluded by data requirements {name}: {why}")
+        if not raw:
+            raise ValueError(f"{d}: no compatible raw algorithms for the supplied data")
     src = {"none": None,
            "separate": r / "gcn" if (r / "gcn").is_dir() and any((r / "gcn").glob("*.npz")) else None,
            "joint": r / "rgcn.npz" if (r / "rgcn.npz").exists() else None}
-    out = r / "fused"; out.mkdir(exist_ok=True)
+    if Path(output_subdir).name != output_subdir or output_subdir in ("", ".", ".."):
+        raise ValueError("output_subdir must be a single directory name")
+    out = r / output_subdir; out.mkdir(exist_ok=True)
     print(f"== {d}: {len(raw)} networks ({time.time() - t:.0f}s to load)", flush=True)
     available = {}
     for mode in modes:
@@ -63,6 +82,9 @@ def run(bench: Path, results: Path, d: str, methods, modes, matched=True):
     if matched and not common:
         raise ValueError(f"{d}: no common algorithms across {list(available)}")
     selected = {k: raw[k] for k in sorted(common if matched else raw)}
+    if data_aware:
+        write_selection(out / "algorithm_selection.json", sorted(raw), excluded,
+                        time_series=have_ts, loaded=selected)
     print(f"   matched={matched}; available modes={','.join(available)}; algorithms={len(selected)}")
     records = []
     for mode, recs in available.items():
@@ -80,6 +102,8 @@ def run(bench: Path, results: Path, d: str, methods, modes, matched=True):
             e.to_csv(stem.with_suffix(".csv"), index=False)
             stem.with_suffix(".members.txt").write_text("\n".join(selected) + "\n")
             record = dict(dataset=d, method=m, mode=mode, matched=matched,
+                          data_aware=data_aware, data_excluded=excluded,
+                          unclassified_members=sorted(k for k in selected if k not in ALGORITHMS),
                           available_modes=list(available), raw_members=list(selected),
                           reconstruction_members=sorted(recs), dropped=reasons if matched else {})
             stem.with_suffix(".members.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -96,7 +120,11 @@ if __name__ == "__main__":
     ap.add_argument("--methods", default="acat,vote,rank_average")
     ap.add_argument("--gcn", default="none,separate,joint")
     ap.add_argument("--matched", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--data-aware", action=argparse.BooleanOptionalAction, default=True,
+                    help="filter registered methods by input requirements (default); disable only to reproduce legacy runs")
+    ap.add_argument("--output-subdir", default="fused", help="e.g. fused_data_type_filtered to preserve prior outputs")
     a = ap.parse_args()
     names = a.dataset or sorted(p.name for p in a.results.iterdir() if (p / "lists").is_dir())
     for d in names:
-        run(a.bench, a.results, d, a.methods.split(","), a.gcn.split(","), a.matched)
+        run(a.bench, a.results, d, a.methods.split(","), a.gcn.split(","), a.matched,
+            a.data_aware, a.output_subdir)

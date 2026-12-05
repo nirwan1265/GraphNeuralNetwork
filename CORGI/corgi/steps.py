@@ -180,7 +180,9 @@ def run_algorithms(expression, genes: Optional[Sequence[str]] = None,
     from .api import _as_frame
     from .cli import CONTAINER_RUNTIMES, resolve_selection
     from .pipeline import Corgi
-    from .registry import ALGORITHMS, DataRequirement
+    from .registry import ALGORITHMS
+    from .selection import select_for_data, write_selection, validate_input_paths
+    from .data.dream4 import is_time_series, to_time_series
     out = Path(output_dir); out.mkdir(parents=True, exist_ok=True)
     expr = _as_frame(expression, genes, samples_as_rows)
     expr_path = out / "expression.csv"
@@ -192,23 +194,30 @@ def run_algorithms(expression, genes: Optional[Sequence[str]] = None,
         else:
             reg_path = out / "regulators.txt"
             reg_path.write_text("\n".join(map(str, regulators)) + "\n")
+    validate_input_paths(time_series=time_series, knockouts=knockouts)
     if isinstance(methods, str):
+        named = {t.strip() for t in methods.split(",") if t.strip() in ALGORITHMS}
         methods = resolve_selection(methods + (",containers" if containers else ""), out / "lists")
-    named = set(methods) if not isinstance(methods, str) else set()
-    keep = []
-    for a in methods:
-        s = ALGORITHMS[a]
-        if s.requires is DataRequirement.TIME_SERIES and time_series is None:
-            continue
-        if s.requires is DataRequirement.KNOCKOUT and knockouts is None:
-            continue
-        if skip_slow and s.slow:
-            continue
-        keep.append(a)
+    else:
+        named = set(methods)
+    if time_series is None and is_time_series(expr_path):
+        time_series = to_time_series(expr_path, out / "timeseries.csv")
+    keep, dropped = select_for_data(methods, time_series=time_series is not None,
+                                   knockouts=knockouts is not None, explicit=named)
+    if skip_slow:
+        dropped.update({a: "slow method excluded (skip_slow=True)" for a in keep if ALGORITHMS[a].slow})
+        keep = [a for a in keep if not ALGORITHMS[a].slow]
+    if not keep:
+        raise ValueError("No compatible algorithms selected for the supplied data.")
+    selection_file = out / "algorithm_selection.json"
+    write_selection(selection_file, keep, dropped, time_series=time_series is not None,
+                    knockouts=knockouts is not None)
     m = Corgi(methods=keep, allow_slow=True, verbose=verbose, output_dir=str(out), **params)
     m.infer(expr_path, time_series=time_series, knockouts=knockouts,
             regulators=reg_path, skip_failures=True)
     m.load(out / "lists", expression_file=expr_path, regulators=reg_path)
+    write_selection(selection_file, keep, dropped, time_series=time_series is not None,
+                    knockouts=knockouts is not None, loaded=m.matrices)
     g = list(m.genes)
     return {k: pd.DataFrame(v, index=g, columns=g) for k, v in m.matrices.items()}
 

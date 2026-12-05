@@ -45,6 +45,9 @@ run_one() {
   rc=$?
   if [ $rc -eq 0 ] && [ -s "$R/runs/$A/lists/GRN_$A.csv" ]; then
     cp "$R/runs/$A/lists/GRN_$A.csv" "$R/lists/GRN_$A.csv"; st=ok
+    if [ "$A" = LEAP ] && [ -f "$R/runs/$A/lists/GRN_LEAP.input_contract.txt" ]; then
+      cp "$R/runs/$A/lists/GRN_LEAP.input_contract.txt" "$R/lists/GRN_LEAP.input_contract.txt"
+    fi
   elif [ $rc -eq 124 ]; then st="TIMEOUT"
   else st="FAILED(rc=$rc)"; fi
   printf "%s\t%s\t%s\t%ss\n" "$(basename "$R")" "$A" "$st" "$(( $(date +%s) - s ))" | tee -a "$R/status.tsv"

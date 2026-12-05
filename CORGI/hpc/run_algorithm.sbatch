@@ -31,6 +31,9 @@ if [ ! -s "$L/GRN_$A.csv" ]; then
   rc=$?
   [ $rc -eq 0 ] && [ -s "$W/lists/GRN_$A.csv" ] && \
     cp "$W/lists/GRN_$A.csv" "$L/GRN_$A.csv.tmp" && mv "$L/GRN_$A.csv.tmp" "$L/GRN_$A.csv"
+  if [ $rc -eq 0 ] && [ "$A" = LEAP ] && [ -f "$W/lists/GRN_LEAP.input_contract.txt" ]; then
+    cp "$W/lists/GRN_LEAP.input_contract.txt" "$L/GRN_LEAP.input_contract.txt"
+  fi
 fi
 t_alg=$(( $(date +%s) - start ))
 if [ -s "$L/GRN_$A.csv" ]; then

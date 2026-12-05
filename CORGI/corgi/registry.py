@@ -271,7 +271,7 @@ register(AlgorithmSpec(
 register(AlgorithmSpec(
     name="LEAP", runtime=_R, script="r/LEAP.R",
     library="LEAP", install="install.packages('LEAP')",
-    orientation=_GR, family="other",
+    orientation=_GR, family="other", requires=DataRequirement.TIME_SERIES,
     param_prefix="leap", vendored=False,
     params={
         "max_lag_prop": ParamSpec("max_lag_prop", 0.3333, float,
@@ -280,9 +280,11 @@ register(AlgorithmSpec(
         "MAC_cutoff": ParamSpec("MAC_cutoff", 0.0, float, minimum=0.0,
                                 help="Minimum max-absolute-correlation kept."),
     },
-    notes="Assumes columns are ordered in time. On unordered steady-state data "
-          "the lag is meaningless and it becomes very permissive - historically "
-          "the densest output of the original 16.",
+    notes="Requires a time-series/pseudotime CSV with a 'time' column. "
+          "Scores each trajectory separately and averages edge scores; time "
+          "resets delimit trajectories. Unordered expression is not sufficient. "
+          "Legacy outputs from the expression-only wrapper are not validated "
+          "time-series outputs and must be regenerated.",
 ))
 
 register(AlgorithmSpec(

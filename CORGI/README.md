@@ -3,7 +3,7 @@
 **C**auchy-c**O**mbined **R**elational **G**raph **I**nference of gene regulatory
 networks (formerly MultiGCN).
 
-CORGI runs many GRN inference algorithms (33 on expression data, 42 with a time
+CORGI runs many GRN inference algorithms (32 on expression data, 42 with a time
 series), trains a relational graph autoencoder (R-GCN) on all their networks at
 once, and combines every algorithm's scores and its reconstruction with ACAT,
 the Cauchy combination test. No known regulatory edges are used in model training.
@@ -19,7 +19,7 @@ learns a graph representation from each, and fuses the results into a single
 continuous network. It can propose edges absent from individual input graphs;
 whether those proposals improve accuracy must be evaluated separately.
 
-**36 algorithms across 10 methodological families**, behind one interface. No
+**48 algorithms across 16 methodological families**, behind one interface. No
 dependency on any external orchestration tool.
 
 ```python
@@ -217,6 +217,17 @@ Gold-standard file readers are restricted to external benchmark scoring scripts
 (`hpc/score_benchmarks.py` or experiment scorers), after freezing outputs.
 `model.evaluate`, `per_algorithm_scores` and `--gold-standard` are disabled;
 export predictions and score them separately.
+
+## Algorithm selection by data type
+
+Selection follows input requirements, not benchmark scores. Steady-state runs
+exclude time-series-only methods; ordered time-series inputs enable them.
+LEAP now requires an explicit temporal input, and cached runs apply the same
+filter. Every run records selected, excluded and actual fusion members.
+
+See [data-type selection and raw ACAT usage](docs/DATA_TYPE_SELECTION.md).
+The benchmark tables above are saved results from before this correction;
+they have not been recomputed or relabelled as filtered results.
 
 ## Installation
 

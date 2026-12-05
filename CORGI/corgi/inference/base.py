@@ -71,6 +71,11 @@ class BaseRunner(abc.ABC):
         target = output_dir / self.spec.output_filename
 
         if target.exists() and not overwrite:
+            if self.spec.name == "LEAP":
+                from ..selection import leap_cache_valid
+                if not leap_cache_valid(output_dir):
+                    raise RunnerError("Legacy LEAP cache lacks ordered-trajectory provenance. "
+                                      "Regenerate with overwrite_inference=True.")
             return target  # cached; inference is expensive, never redo it silently
 
         self._execute(expression_file, output_dir)
