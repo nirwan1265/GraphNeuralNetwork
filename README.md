@@ -8,9 +8,27 @@ This github page outlines the pipeline, codes and results for the Graph Neural N
 
 ## Overview
 
-This project uses a **Graph Convolutional Network (GCN)** to reconstruct Gene Regulatory Networks (GRNs) from gene expression data. A GCN is a type of neural network built to operate directly on graph-structured data (genes and their connections) rather than plain rows of numbers. It works by having each gene node repeatedly "look at" its neighbors in the network and update its own representation based on that neighborhood information, layer by layer. This lets the model learn which gene-gene connections are meaningful, not just which ones show up in the raw input data. Here, the GCN is used as the encoder in a graph autoencoder, which compresses each gene into a latent representation and then reconstructs the network from it, keeping the high-confidence edges and filtering out noise.
+CORGI uses graph convolutional networks (GCNs) to reconstruct algorithm-derived gene
+networks and ACAT to combine the GCN and raw algorithm scores. GCN training uses
+algorithm predictions, not known regulatory edges.
 
-The GCN-derived networks show strong performance, consistently outperforming raw/traditional GRN reconstruction on standard evaluation metrics (AUROC, F1-score) in benchmark testing.
+## Benchmark results
+
+The current voting-graph model uses **28 individual algorithms**, a three-layer
+GCN and ACAT. Rank compares our model with those 28 algorithms (29 entries).
+
+| Dataset | Raw ACAT AUPR | GCN + ACAT AUPR | Best individual algorithm | Our rank |
+|---|---:|---:|---|---:|
+| DREAM5 E. coli | 0.1073 | 0.1117 | PORTIA: 0.1219 | 3/29 |
+| DREAM5 simulated | 0.2753 | 0.2733 | PORTIA: 0.3716 | 6/29 |
+| DREAM5 yeast | 0.0253 | Not tested with this configuration | PORTIA: 0.0294 | — |
+
+The E. coli setting came from an exploratory comparison and was transferred
+unchanged to simulated data. Earlier DREAM4 and yeast configurations are
+reported separately. The number of tested individual algorithms varies by
+dataset (26–39).
+
+[**All 18 datasets, model ranks and rank-sum leaderboards →**](CORGI/docs/BENCHMARK_RESULTS_2026-12.md)
 
 ## COVID-19 results
 

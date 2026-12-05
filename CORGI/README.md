@@ -6,7 +6,7 @@ networks (formerly MultiGCN).
 CORGI runs many GRN inference algorithms (33 on expression data, 42 with a time
 series), trains a relational graph autoencoder (R-GCN) on all their networks at
 once, and combines every algorithm's scores and its reconstruction with ACAT,
-the Cauchy combination test. No known regulatory edges are used anywhere.
+the Cauchy combination test. No known regulatory edges are used in model training.
 
 ```bash
 pip install corgi-grn            # (once published; for now: pip install -e .)
@@ -32,6 +32,19 @@ model.save_edges("predictions.csv")
 ```
 
 ---
+
+## Benchmark results
+
+We evaluated GCN reconstructions combined with raw algorithm scores through ACAT.
+The current voting-graph model uses 28 individual algorithms and ranks **3/29 on
+DREAM5 E. coli** (AUPR 0.1117) and **6/29 on DREAM5 simulated** (0.2733).
+The E. coli configuration was exploratory; the simulated run used it unchanged.
+
+[**Results for all 18 datasets and rank-sum leaderboards**](docs/BENCHMARK_RESULTS_2026-12.md)
+include raw ACAT, the best individual algorithm, actual algorithm counts and
+our model's rank. Current and historical GCN configurations are reported
+separately. [Full scores and reproducible summaries](experiments/benchmark_summary_2026-12/README.md)
+are included; no model defaults were changed.
 
 ## December 2026: label-free tuning and optional expression features
 

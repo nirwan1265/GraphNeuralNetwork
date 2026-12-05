@@ -1,0 +1,42 @@
+[
+  {
+    "path": "experiments/gcn_features_2026-12/results.csv",
+    "sha256": "aa3e89bdd470c0393b957d2c8e54de327c5e377a2a4e7da05e02f11c12adbd8e"
+  },
+  {
+    "path": "results/dream4_ts100_1/scores.csv",
+    "sha256": "e9c93a140c4779689fc012456322f3fa26e2af76ed42571e2248e655326e7d99"
+  },
+  {
+    "path": "results/dream4_ts100_2/scores.csv",
+    "sha256": "f9c360c5fba213451ded057e960eb7eec29fe5673c28efae076dc58413da0c59"
+  },
+  {
+    "path": "results/dream4_ts100_3/scores.csv",
+    "sha256": "d437c211df0ba7772910c69d54ed7038c49bf3daae54f3ff82add1259f38992a"
+  },
+  {
+    "path": "results/dream4_ts100_4/scores.csv",
+    "sha256": "404ad5550cc4ce364c0c1d74c906f67a4482784361dbefd894c638c1595b1203"
+  },
+  {
+    "path": "results/dream4_ts100_5/scores.csv",
+    "sha256": "a918d4dd8e07978714a28c7e7780b08862e8a1cf319d225deb0ba278e79eefed"
+  },
+  {
+    "path": "experiments/ecoli_voting_gcn_2026-12/individual_algorithms.csv",
+    "sha256": "4370da063d005dc1d8e42aa2904a7abcb489c3bf10479add13a35bf97911820e"
+  },
+  {
+    "path": "experiments/ecoli_voting_gcn_2026-12/results.csv",
+    "sha256": "9c11c40c8ab826cbf81758d1f631d8e32595b7cfd2ff608359fd3f37334d43cf"
+  },
+  {
+    "path": "experiments/voting_gcn_transfer_2026-12/individual_algorithms.csv",
+    "sha256": "760f32fcd28b693cbb3a057d3eee9fab613f629bda6678f30e6f7d3c3297aab1"
+  },
+  {
+    "path": "experiments/voting_gcn_transfer_2026-12/results.csv",
+    "sha256": "1c6a3d6fd1fb078d8147c78637e856c97d73a14bfec60729d2310dd0cfb122e0"
+  }
+]
