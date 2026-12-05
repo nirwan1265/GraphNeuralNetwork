@@ -1,0 +1,72 @@
+{
+  "datasets": [
+    "dream5_net3_ecoli",
+    "dream5_net1_insilico"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "config": {
+    "epochs": 300,
+    "hidden": 16,
+    "embedding_dim": 16,
+    "dropout": 0.01,
+    "lr": 0.01,
+    "weight_decay": 1e-08,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "decoder": "bilinear"
+  },
+  "depth": 3,
+  "source_sha256": "146886a3561177c8267205a78f4e942707dd01eb72e023722c35f0748920c280",
+  "previous_seal_sha256": "6fe3e3dd8fedec22f5bf9b230b3a9c98b7f46f5b4786e885beb3745fcc8bd18f",
+  "inputs": {
+    "dream5_net3_ecoli": {
+      "seal": "6c07ae01139ad9426987061222e1e62f23ffbe041135db5515c75d5c00c7ee3d",
+      "protocol": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+      "fit": "ee971bf49d1ae7086b4419fe13e32856470a0224d6fcdd9328607a5c523a8d20",
+      "graph": "ee983f0bb1952de318218125694268c75f0367e6746aa3c8fc08a6637fed23ae",
+      "pairs": "b7bb09f8a3e8d07eb8061c9a3c48d9de7cdc63feed709be3d925d8cbb5c423c8",
+      "predictions": {
+        "raw_acat": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+        "gcn": "475c411d941ff5ae3c8cc915bbe9ac5dc244ca33c1b8fffd8eb5ff2abfae057e",
+        "raw_plus_gcn": "52a261eceb5958623e6c4fa4382c960d2a83f75d02f6ec0ab19292f4c3a37175",
+        "vote_count": "dd7a94ececc71c1a536fc3bd1f8b0482ed2c05bb7933f812e3f061478163b67a"
+      }
+    },
+    "dream5_net1_insilico": {
+      "seal": "44f786c05a33c330f735015af041e8ae74d0061096de6e915c3b98312204b46d",
+      "protocol": "5ec972d85e498b6772fbd205eb121bf65f686a5ef273dc584001fc99c582f0de",
+      "graph": "f84cb1d1bdc7f441802ffc2e211ba8fcf029cb00476fb1d923d9fec2290caf44",
+      "pairs": "190032dc80c84e94eb6a82e111c8cce37217989896c066c86f9b463078496219",
+      "predictions": {
+        "raw_acat": "2764f68d6fcdc0eb281cb40217f8c4cd6c0e2ed06f92527bba462acd6f51f529",
+        "gcn": "be52ebc85dc647b42d0894637e0402ac95efb7e935af0494d10f6ef450d05e09",
+        "raw_plus_gcn": "f8ad7812527832a5be626f80a9c60dbd1716f8a7fc3a4cc91add366f9c218ca4",
+        "vote_count": "84739f2f1433d07e62c5f35c68cd1d0fd010f3463341a967ca44ab9a27bb20b7"
+      }
+    }
+  },
+  "weight_rule": {
+    "start_percentile": 0.9,
+    "min_weight": 0.1,
+    "formula": "r=(midrank(raw_acat)-1)/(N-1); w=1-0.9*clip((r-0.9)/0.1,0,1)",
+    "interpretation": "Rank support, not calibrated probability. Only upper-decile support reduces penalty; same rule on both datasets."
+  },
+  "modes": [
+    "native",
+    "confidence",
+    "uniform"
+  ],
+  "uniform_control": "For each identical sampled negative batch, multiply every negative log-loss by mean(w) from that batch. Matches total weight mass but removes edge-specific allocation.",
+  "invariant": "Fixed 0.4/30% voting graph, positives, identity features, encoder, bilinear decoder, optimizer and 300 epochs. Match native initial states and all sampled negative indices for each seed. No hard-negative mining or extra random draws.",
+  "positive_loss": "Native unchanged positive BCE; sampled negatives keep their original pool and count.",
+  "aggregation": "Mean of the same three seeds per mode; equal-weight ACAT over 28 raw algorithms plus ONE model mean.",
+  "evaluation": "Freeze every mode and seed on BOTH datasets before separate gold scorer. No gold in training/tuning, no threshold/weight sweep, no default changes.",
+  "primary": "AUPR and TP/FP/FN at top 1000 labelled directed pairs, GCN-only and raw+GCN; compare confidence with native AND equal-mass uniform reduction.",
+  "secondary": "100/500/2000 labelled budgets, seed results, input/outside-input TP/FP, gained/lost truths and false edges.",
+  "caveat": "Previously examined benchmarks, fixed diagnostic test. Algorithm-derived positive edges are noisy; this is not standard PU learning."
+}

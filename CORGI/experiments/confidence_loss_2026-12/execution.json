@@ -1,0 +1,13 @@
+{
+  "job": 2344644,
+  "cpus": 1,
+  "memory": "4G",
+  "time_limit_minutes": 10,
+  "stages": [
+    "package_tests",
+    "focused_loss_tests",
+    "matched_native_confidence_uniform_fits",
+    "freeze_all_modes_both_datasets",
+    "external_score"
+  ]
+}
