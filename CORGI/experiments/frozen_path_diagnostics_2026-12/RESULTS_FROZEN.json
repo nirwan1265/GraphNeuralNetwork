@@ -1,0 +1,12 @@
+{
+  "features_seal_sha256": "a55522f7ac7af42e97a4747b3b06e3fb6c6da816c0304e106b96294bc377f459",
+  "tables_sha256": {
+    "matched_summary.csv": "5f3e36aa27deead98f86cc2d095e133933b55a9cf968aa936c784fd2cdbe7e68",
+    "matched_support.csv": "6f3d0f85eaa588ddd54f988ca060c27417327c7539919caeb2121832300bfadf",
+    "matched_support_and_path.csv": "1155d445dd261aa5b095916ecf1569c154b2ce165c8d09cd76e3a5c9948f6af5",
+    "overall.csv": "4c9f3cae67ca5ffd37653cdf64ae670304fc598e88375f3114f38b602b98d55a",
+    "path_counts.csv": "7405ea770fe446ab0ed4b98eb35121f9d50f02fd139968e110525ce2f8d4a15a",
+    "promotions_by_path.csv": "35df7a4bea064315bc693fa6c8c9a1d3a6899a0ca6785ddbf17c793e690e8d34",
+    "promotions_by_support.csv": "bb6a7826e89e11cc870867f5826b58efafa39f8c8ac28779a723e3faa4b36b12"
+  }
+}

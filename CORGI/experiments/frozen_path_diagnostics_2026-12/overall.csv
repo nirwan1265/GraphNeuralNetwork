@@ -1,0 +1,7 @@
+dataset,model,aupr,scored_pairs,positives
+dream5_net3_ecoli,raw_acat,0.1073317627287538,152280,2066
+dream5_net3_ecoli,gcn,0.07010620274929555,152280,2066
+dream5_net3_ecoli,raw_plus_gcn,0.11168258732158795,152280,2066
+dream5_net1_insilico,raw_acat,0.27533432508655753,278392,4012
+dream5_net1_insilico,gcn,0.09106148015259588,278392,4012
+dream5_net1_insilico,raw_plus_gcn,0.27329734152328256,278392,4012

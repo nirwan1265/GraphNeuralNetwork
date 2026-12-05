@@ -1,0 +1,161 @@
+{
+  "datasets": {
+    "dream5_net3_ecoli": {
+      "new_proposals_top1000": [
+        {
+          "dataset": "dream5_net3_ecoli",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "2_hops",
+          "same_weak_component": "67",
+          "common_input_parent": "67",
+          "n": "67",
+          "tp": "35",
+          "fp": "32",
+          "precision": "0.5223880597014925"
+        },
+        {
+          "dataset": "dream5_net3_ecoli",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "3_hops",
+          "same_weak_component": "29",
+          "common_input_parent": "15",
+          "n": "29",
+          "tp": "17",
+          "fp": "12",
+          "precision": "0.5862068965517241"
+        },
+        {
+          "dataset": "dream5_net3_ecoli",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "4plus",
+          "same_weak_component": "0",
+          "common_input_parent": "0",
+          "n": "0",
+          "tp": "0",
+          "fp": "0",
+          "precision": ""
+        },
+        {
+          "dataset": "dream5_net3_ecoli",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "no_path",
+          "same_weak_component": "13",
+          "common_input_parent": "2",
+          "n": "755",
+          "tp": "4",
+          "fp": "751",
+          "precision": "0.005298013245033113"
+        }
+      ],
+      "support_matched_top1percent": {
+        "dataset": "dream5_net3_ecoli",
+        "model": "gcn",
+        "input_edge": "False",
+        "raw_region": "raw_top_1percent",
+        "matching": "support",
+        "available_strata": "24",
+        "matched_strata": "20",
+        "high_labelled_covered": "377",
+        "low_labelled_covered": "366",
+        "high_labelled_total": "378",
+        "low_labelled_total": "366",
+        "weight": "317.0",
+        "high_precision_standardized": "0.2233906132633492",
+        "low_precision_standardized": "0.08737438516618327",
+        "difference": "0.1360162280971659",
+        "path": ""
+      }
+    },
+    "dream5_net1_insilico": {
+      "new_proposals_top1000": [
+        {
+          "dataset": "dream5_net1_insilico",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "2_hops",
+          "same_weak_component": "280",
+          "common_input_parent": "258",
+          "n": "280",
+          "tp": "24",
+          "fp": "256",
+          "precision": "0.08571428571428572"
+        },
+        {
+          "dataset": "dream5_net1_insilico",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "3_hops",
+          "same_weak_component": "26",
+          "common_input_parent": "1",
+          "n": "26",
+          "tp": "2",
+          "fp": "24",
+          "precision": "0.07692307692307693"
+        },
+        {
+          "dataset": "dream5_net1_insilico",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "4plus",
+          "same_weak_component": "0",
+          "common_input_parent": "0",
+          "n": "0",
+          "tp": "0",
+          "fp": "0",
+          "precision": ""
+        },
+        {
+          "dataset": "dream5_net1_insilico",
+          "model": "gcn",
+          "selection": "top_1000",
+          "input_edge": "False",
+          "path": "no_path",
+          "same_weak_component": "17",
+          "common_input_parent": "14",
+          "n": "64",
+          "tp": "2",
+          "fp": "62",
+          "precision": "0.03125"
+        }
+      ],
+      "support_matched_top1percent": {
+        "dataset": "dream5_net1_insilico",
+        "model": "gcn",
+        "input_edge": "False",
+        "raw_region": "raw_top_1percent",
+        "matching": "support",
+        "available_strata": "25",
+        "matched_strata": "24",
+        "high_labelled_covered": "610",
+        "low_labelled_covered": "550",
+        "high_labelled_total": "610",
+        "low_labelled_total": "551",
+        "weight": "550.0",
+        "high_precision_standardized": "0.10736311012931232",
+        "low_precision_standardized": "0.3509090909090909",
+        "difference": "-0.24354598077977857",
+        "path": ""
+      }
+    }
+  },
+  "validation": {
+    "prior_aupr_and_topk_exact": true,
+    "package_tests_passed": 137,
+    "package_tests_skipped": 1,
+    "diagnostic_tests_passed": 3,
+    "job": 2338614,
+    "job_exit": 0,
+    "retraining": false
+  }
+}

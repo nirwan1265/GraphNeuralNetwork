@@ -1,0 +1,32 @@
+{
+  "datasets": [
+    "dream5_net3_ecoli",
+    "dream5_net1_insilico"
+  ],
+  "graph": "Frozen 0.4/30%, nine of 28 votes",
+  "budgets": [
+    100,
+    500,
+    1000,
+    2000
+  ],
+  "raw_percentile_bin_boundaries": [
+    0.5,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995,
+    0.999
+  ],
+  "support": "Exact vote count AND raw-ACAT percentile bin over all eligible pairs",
+  "paths": "Shortest directed input-graph path; remove candidate edge for input positives. Paths 2, 3, 4+, absent. No biological edges used for topology.",
+  "comparison": "Top/bottom GCN-score quartiles within support strata, defined using ALL candidate pairs before label access; report input and non-input separately",
+  "standardization": "Within each eligible stratum compare high/low precision; weight both by min(labelled high count,labelled low count). Report coverage; no inferential p-values.",
+  "limitations": "Approximate support matching, not causal isolation. E. coli setting selected post-hoc; both networks previously evaluated. No layer selection/retraining.",
+  "source_sha256": {
+    "diagnostics.py": "2f991b550e4b084636fd944cd1379e2d42b2ce137243b8242cbbcce210c70227",
+    "test_diagnostics.py": "4a5be566b0949638a735c1aa62aaa2f2d86eaf10f6d789a47ba32b02ab58fb42"
+  }
+}
