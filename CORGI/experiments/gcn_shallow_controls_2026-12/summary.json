@@ -1,0 +1,165 @@
+{
+  "matrix": [
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "gcn",
+      "depth": 3,
+      "aupr": 0.07010620274929555,
+      "auroc": 0.5852321984494764,
+      "tp1000": 147,
+      "fp1000": 853,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "gcn",
+      "depth": 2,
+      "aupr": 0.06335863310553617,
+      "auroc": 0.559469633906353,
+      "tp1000": 153,
+      "fp1000": 847,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "gcn",
+      "depth": 1,
+      "aupr": 0.05678366323232096,
+      "auroc": 0.511181920634145,
+      "tp1000": 145,
+      "fp1000": 855,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "gcn",
+      "depth": 0,
+      "aupr": 0.05141522029204774,
+      "auroc": 0.5336868722983928,
+      "tp1000": 138,
+      "fp1000": 862,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "combined",
+      "depth": 3,
+      "aupr": 0.11168258732158795,
+      "auroc": 0.6667491745335867,
+      "tp1000": 271,
+      "fp1000": 729,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "combined",
+      "depth": 2,
+      "aupr": 0.10959559516808033,
+      "auroc": 0.6664247003735787,
+      "tp1000": 272,
+      "fp1000": 728,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "combined",
+      "depth": 1,
+      "aupr": 0.10673038227487437,
+      "auroc": 0.656499763467495,
+      "tp1000": 271,
+      "fp1000": 729,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "combined",
+      "depth": 0,
+      "aupr": 0.10693289290353107,
+      "auroc": 0.6602520771559841,
+      "tp1000": 272,
+      "fp1000": 728,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "gcn",
+      "depth": 3,
+      "aupr": 0.09106148015259588,
+      "auroc": 0.631389460163863,
+      "tp1000": 463,
+      "fp1000": 537,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "gcn",
+      "depth": 2,
+      "aupr": 0.1088419473483985,
+      "auroc": 0.6643852551064643,
+      "tp1000": 545,
+      "fp1000": 455,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "gcn",
+      "depth": 1,
+      "aupr": 0.11065376929690937,
+      "auroc": 0.6331123334021552,
+      "tp1000": 557,
+      "fp1000": 443,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "gcn",
+      "depth": 0,
+      "aupr": 0.12161339645798115,
+      "auroc": 0.6591336153540981,
+      "tp1000": 556,
+      "fp1000": 444,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "combined",
+      "depth": 3,
+      "aupr": 0.27329734152328256,
+      "auroc": 0.8108116290024889,
+      "tp1000": 662,
+      "fp1000": 338,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "combined",
+      "depth": 2,
+      "aupr": 0.2737257292022569,
+      "auroc": 0.812210363043096,
+      "tp1000": 663,
+      "fp1000": 337,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "combined",
+      "depth": 1,
+      "aupr": 0.27468355874585804,
+      "auroc": 0.8114313757466576,
+      "tp1000": 665,
+      "fp1000": 335,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "combined",
+      "depth": 0,
+      "aupr": 0.2755542820713738,
+      "auroc": 0.8118054566891933,
+      "tp1000": 665,
+      "fp1000": 335,
+      "raw_acat_aupr": 0.27533432508655753
+    }
+  ],
+  "interpretation": "Fixed diagnostic ablation. All new predictions frozen before scoring; no gold in training/tuning, no defaults changed."
+}
