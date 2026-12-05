@@ -166,3 +166,12 @@ repeatability check. No package model code, optimizer or experiment settings
 changed. This corrects an overstrong test of optimizer trajectory equivalence;
 it does not establish that sparse/dense training is numerically interchangeable
 across hardware. WP2's frozen outputs and scores remain unchanged.
+
+## Subsequent fixed-rule DREAM5 follow-up
+
+The recommended agreement-weighted rule was subsequently tested unchanged on
+all three DREAM5 networks: AUPR 0.275083 → 0.278317 (simulated),
+0.107332 → 0.099872 (E. coli), 0.025296 → 0.022083 (yeast). It did not improve
+both real datasets, so the multifactorial gain does not support a general-default
+claim. No additional GCN run or parameter sweep was part of that comparison.
+See [the separate experiment](../agreement_acat_dream5_2026-12/README.md).

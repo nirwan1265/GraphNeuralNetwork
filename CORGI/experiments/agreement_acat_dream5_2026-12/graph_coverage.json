@@ -1,0 +1,80 @@
+{
+  "purpose": "Read-only response to user question about more GCN training data; not used to change the weighted-ACAT rule",
+  "labels_read": false,
+  "new_models_trained": false,
+  "source": "WP2 frozen raw ACAT candidate-pair predictions",
+  "procedure": "Select positive raw-ACAT scores descending, candidate-index tie-break; count incident selected edges, excluding self-loops. MF top10%=495 pairs; E. coli degree2=4511, degree4=9022 ordered pairs.",
+  "rows": [
+    {
+      "dataset": "dream4_mf100_1",
+      "setting": "top10pct",
+      "genes": 100,
+      "edges": 495,
+      "isolated_genes": 0,
+      "max_total_degree": 24,
+      "raw_acat_sha256": "1878a6f1e026dfa41221c81423451efa0e1ea78a33ef0fa745370c361aaebf37"
+    },
+    {
+      "dataset": "dream4_mf100_2",
+      "setting": "top10pct",
+      "genes": 100,
+      "edges": 495,
+      "isolated_genes": 0,
+      "max_total_degree": 33,
+      "raw_acat_sha256": "42b81038db95d5e3c2d0c8023d913e746415fa8f886b447216d5bb3e403b8ad5"
+    },
+    {
+      "dataset": "dream4_mf100_3",
+      "setting": "top10pct",
+      "genes": 100,
+      "edges": 495,
+      "isolated_genes": 0,
+      "max_total_degree": 29,
+      "raw_acat_sha256": "6cb6f8d12ceadedbdb918cc6805f1459de52dad73fd7b304c4b448171d78f1f2"
+    },
+    {
+      "dataset": "dream4_mf100_4",
+      "setting": "top10pct",
+      "genes": 100,
+      "edges": 495,
+      "isolated_genes": 0,
+      "max_total_degree": 29,
+      "raw_acat_sha256": "bab4e8ce2dc276cbeb3bfa7647af4e0c5cdf61aeb22ad1cfbdb4793c66d6bacb"
+    },
+    {
+      "dataset": "dream4_mf100_5",
+      "setting": "top10pct",
+      "genes": 100,
+      "edges": 495,
+      "isolated_genes": 0,
+      "max_total_degree": 22,
+      "raw_acat_sha256": "fb418218eb4cc98a0d07bd7410b067d1d1e754c298136ba7238fe7ddc6bab5a6"
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "setting": "degree2",
+      "genes": 4511,
+      "edges": 4511,
+      "isolated_genes": 1891,
+      "max_total_degree": 351,
+      "candidate_TFs": 334,
+      "TFs_with_selected_outgoing": 334,
+      "targets_with_selected_incoming": 2513,
+      "max_TF_outdegree": 344,
+      "raw_acat_sha256": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff"
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "setting": "degree4",
+      "genes": 4511,
+      "edges": 9022,
+      "isolated_genes": 894,
+      "max_total_degree": 504,
+      "candidate_TFs": 334,
+      "TFs_with_selected_outgoing": 334,
+      "targets_with_selected_incoming": 3582,
+      "max_TF_outdegree": 495,
+      "raw_acat_sha256": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff"
+    }
+  ]
+}

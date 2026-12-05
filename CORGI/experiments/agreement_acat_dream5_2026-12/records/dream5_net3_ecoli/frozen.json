@@ -1,0 +1,43 @@
+{
+  "dataset": "dream5_net3_ecoli",
+  "members": [
+    "ANOVA",
+    "ARACNE",
+    "BC3NET",
+    "C3NET",
+    "CLR",
+    "CMI2NI",
+    "ELASTICNET",
+    "GENENET",
+    "GENIE3_ET",
+    "GENIE3_RF",
+    "GRNBOOST2",
+    "INFERELATOR",
+    "KBOOST",
+    "LEAP",
+    "MRNET",
+    "MRNETB",
+    "NARROMI",
+    "NONLINEARODES",
+    "PCACMI",
+    "PEARSON",
+    "PIDC",
+    "PLSNET",
+    "PORTIA",
+    "PPCOR",
+    "PUC",
+    "RTPSTAR",
+    "TIGRESS_LITE",
+    "WGCNA"
+  ],
+  "directed": true,
+  "files": {
+    "raw_acat.npy": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+    "agreement_acat.npy": "c7cacb6ee4962fbce574e46c1f88bb5c83948cf612178867a9e154c074e52b20",
+    "pairs.npz": "68b14198f41c2c90f46460230f6b572012a74b49fcbd3dbcc8414fb46586a893"
+  },
+  "protocol_sha256": "7823df6d61b116b0eaa567fa57368f2a543442f6d2a2957a10ddf140d955ae78",
+  "weights_sha256": "3d95a0dee5513ca867d495fe31474ebefea60919e7cede092db71c97786973d9",
+  "candidate_pairs": 1506340,
+  "seconds": 38.805918376892805
+}

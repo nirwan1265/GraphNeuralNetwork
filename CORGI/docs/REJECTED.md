@@ -3,6 +3,25 @@
 Everything below was implemented and empirically tested, not merely considered.
 Re-testing any of it without new evidence repeats finished work.
 
+## Agreement-weighted ACAT as a general default: DREAM5 follow-up (December 2026)
+
+The unchanged `agreement_weights(power=2)` rule improved the multifactorial
+pilot by 0.005841 mean AUPR (4/5 networks), then was applied once to all three
+DREAM5 networks without tuning or filtering. Direction and labelled-pair scoring
+were preserved; all three prediction sets were frozen before biological scoring.
+
+| Dataset | Raw ACAT AUPR | Agreement-weighted AUPR | Result |
+|---|---:|---:|---|
+| DREAM5 simulated | 0.275083 | 0.278317 | Small gain |
+| E. coli | 0.107332 | 0.099872 | Loss; top-1,000 TP 272 → 245 |
+| Yeast | 0.025296 | 0.022083 | Loss; top-1,000 TP 52 → 38 |
+
+Reject the claim that this agreement weighting is a generally better default.
+It helps some datasets; agreement is not a reliable substitute for biological
+accuracy across these families. No exponent or membership change followed the
+scores. This is development evidence on previously examined benchmarks, not
+independent confirmation. See [the full fixed-rule comparison](../experiments/agreement_acat_dream5_2026-12/README.md).
+
 ## Consensus GCN and redundancy-weighted ACAT pilot (December 2026)
 
 One fixed configuration, five previously examined DREAM4 multifactorial networks,
@@ -18,8 +37,8 @@ This does not reject every consensus GCN or redundancy correction. The seven-way
 pilot also found a modest positive result for agreement-weighted ACAT (0.318287,
 4/5 wins); that is a candidate for unchanged cross-family testing, not a rejected
 method or a new default. A strict nonpositive-agreement filter removed no methods,
-so it did not test the benefit of actual filtering. No DREAM5 follow-up or second
-parameter round was run. See [protocol, all scores and numerical audit](../experiments/consensus_acat_pilot_2026-12/README.md).
+so it did not test the benefit of actual filtering. No second parameter round was run in that pilot. The separate unchanged-rule
+DREAM5 follow-up is recorded above. See [protocol, all scores and numerical audit](../experiments/consensus_acat_pilot_2026-12/README.md).
 
 ## WP2 expression/weighted GAE selection (December 2026)
 

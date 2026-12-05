@@ -48,8 +48,11 @@ A subsequent [fixed multifactorial pilot](experiments/consensus_acat_pilot_2026-
 found no mean benefit from adding one consensus GCN (0.3120 vs raw ACAT 0.3124).
 Agreement-weighted ACAT reached 0.3183, improving 4/5 networks; inverse-correlation
 redundancy weighting fell to 0.2763. These are development results on previously
-examined networks, not independent confirmation. No default change or DREAM5
-follow-up was made.
+examined networks, not independent confirmation. No default change was made.
+The [unchanged-rule DREAM5 follow-up](experiments/agreement_acat_dream5_2026-12/README.md)
+then improved simulated-network AUPR slightly (0.2751 → 0.2783), but lost on
+E. coli (0.1073 → 0.0999) and yeast (0.0253 → 0.0221). Agreement weighting
+therefore is not supported as a general replacement for raw equal-weight ACAT.
 
 Both separate and joint models now support `feature_mode="expression"` and
 `"expression+identity"`. Expression is standardized per gene and reduced to
