@@ -1,0 +1,18 @@
+{
+  "job_id": 2328597,
+  "script_exit": 0,
+  "wall_seconds": 50,
+  "queue_seconds": 15,
+  "construction_seconds": 5.6755768693983555,
+  "cpus": 1,
+  "memory_requested": "4G",
+  "full_tests": {
+    "passed": 137,
+    "skipped": 1
+  },
+  "graphs": 49,
+  "empty_graphs": 5,
+  "labels_read": false,
+  "models_trained": false,
+  "defaults_changed": false
+}

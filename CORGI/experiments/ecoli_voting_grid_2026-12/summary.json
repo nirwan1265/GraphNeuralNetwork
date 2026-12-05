@@ -1,0 +1,31 @@
+{
+  "dataset": "dream5_net3_ecoli",
+  "algorithms": 28,
+  "genes": 4511,
+  "candidate_TFs": 334,
+  "eligible_pairs": 1506340,
+  "graphs": 49,
+  "empty_graphs": 5,
+  "center_05_50": {
+    "score_cutoff": 0.5,
+    "agreement_percent": 50,
+    "required_votes": 14,
+    "actual_minimum_share": 0.5,
+    "retained_fraction": 6.107518886838296e-05,
+    "edges": 92,
+    "tf_with_outgoing": 41,
+    "targets_with_incoming": 88,
+    "genes_with_incident_edge": 113,
+    "isolated_genes": 4398,
+    "max_tf_outdegree": 18
+  },
+  "maximum_edges": 49927,
+  "minimum_edges": 0,
+  "previous05_audit_exactly_reproduced": true,
+  "monotonicity_checks_passed": true,
+  "methods_admitting_raw_zero": [],
+  "methods_admitting_raw_negative": [],
+  "seconds": 5.6755768693983555,
+  "labels_read": false,
+  "models_trained": false
+}

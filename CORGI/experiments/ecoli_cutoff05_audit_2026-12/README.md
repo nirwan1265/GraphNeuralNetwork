@@ -145,3 +145,13 @@ coverage and the vote-count histogram. `protocol.json` records exact scaling,
 candidate universe, input hashes and script hash. `frozen.json` hashes the output
 tables and selected-pair artifacts under ignored `artifacts/`. Those artifacts
 can support a later controlled training run without changing the cutoff.
+
+
+## Follow-up: the intended voting graph
+
+The user clarified that the final graph should require support from a fraction
+of algorithms, not take the union. The [subsequent 7×7 voting grid](../ecoli_voting_grid_2026-12/README.md)
+implements score cutoffs 0.2–0.8 and agreement thresholds 20%–80%. At score
+cutoff 0.5 and at least 50% agreement, it retains 92 edges (14 of 28 votes).
+PIDC cannot admit edges on its own under that rule; the union statistics above
+are not a characterization of the intended voting graph.
