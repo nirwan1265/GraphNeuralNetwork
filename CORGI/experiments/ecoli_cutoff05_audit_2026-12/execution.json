@@ -1,0 +1,17 @@
+{
+  "job_id": 2328417,
+  "script_exit": 0,
+  "dataset": "dream5_net3_ecoli",
+  "full_tests": {
+    "passed": 137,
+    "skipped": 1
+  },
+  "wall_seconds": 64,
+  "queue_seconds": 69,
+  "audit_seconds": 11.97071380726993,
+  "cpus": 1,
+  "memory_requested": "4G",
+  "labels_read": false,
+  "models_trained": false,
+  "default_changed": false
+}
