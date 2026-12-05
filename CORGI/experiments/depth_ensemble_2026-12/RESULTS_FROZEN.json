@@ -1,0 +1,11 @@
+{
+  "predictions_seal_sha256": "b82494d5afd3e9413dac488463d518f715de1a4117ae85f94a0af149f606c88b",
+  "files_sha256": {
+    "changes_vs_references.csv": "a9e6273f653e932a968e6008b86b855ab2eadcb21144696007b73c4ffa68f32c",
+    "matched_budgets.csv": "dfe6cb26592e9e77acae881d870d132936802b04916eb23ebb945e979c9ad08d",
+    "path_counts.csv": "aa2b474cd4942d22c2c53515c46427fc7491a58ecd3089a159c6c11b21deb82f",
+    "results.csv": "17bd20ca768ca47dd352168f98abe73df68d27c52a30192712236b9c9998794d",
+    "strict_majority.csv": "89a4a6e16e70a0e559ab64f627119ca72ad6170348e344421f2dc40805e6319b",
+    "vote_tiers.csv": "fc8aa095b24648160c2d09e55ad5c31ba793c8546e9a083f3d42a086118006b7"
+  }
+}
