@@ -1,0 +1,14 @@
+{
+  "algorithm": "NARROMI",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.368959076702595,
+  "sha256": "1aad552514dcec95d9566a6101e54550ac445c40d8272d2883abcaf1de06d54e"
+}

@@ -1,0 +1,14 @@
+{
+  "algorithm": "TDARACNE",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.686290077865124,
+  "sha256": "86d1cf7e1423b42ae020483c6bfef84d5567c759009c6cdd065fa7d0d1d8bc8d"
+}

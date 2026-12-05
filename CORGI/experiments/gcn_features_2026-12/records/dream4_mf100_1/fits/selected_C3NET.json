@@ -1,0 +1,18 @@
+{
+  "algorithm": "C3NET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.406689450144768,
+  "sha256": "0ff1fba4c0170c53e769d5ef472771902fa136f3b21c6e278301d8ad9bdd2bf9"
+}

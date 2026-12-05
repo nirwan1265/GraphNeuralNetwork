@@ -1,0 +1,18 @@
+{
+  "algorithm": "PEARSON",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "random-walk",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.76235868781805,
+  "sha256": "86716781d39c3d3806c77cbadc7ee7e395350896ba78b285178510fa4bcb9683"
+}

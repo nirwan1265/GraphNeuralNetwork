@@ -1,0 +1,14 @@
+{
+  "algorithm": "WGCNA",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 25.19107916019857,
+  "sha256": "b56daaf774424b05971fa50e80511125da676681ebbf7992c43801dc8f4669ff"
+}

@@ -35,12 +35,56 @@ except ImportError as e:  # pragma: no cover
     ) from e
 
 
+class WeightedRGCNConv(RGCNConv):
+    """RGCN parameters with explicit weighted per-relation aggregation.
+
+    PyG RGCNConv does not accept edge_weight. Keep its basis/root/bias
+    parameters, normalize each relation's incoming messages explicitly, and
+    retain the ordinary RGCN path when no weights are supplied.
+    """
+    def __init__(self, *args, normalization="symmetric", **kwargs):
+        super().__init__(*args, **kwargs)
+        if normalization not in ("symmetric", "random-walk"):
+            raise ValueError("Unknown relational normalization")
+        self.normalization = normalization
+
+    def forward(self, x, edge_index, edge_type, edge_weight=None):
+        if edge_weight is None:
+            return super().forward(x, edge_index, edge_type)
+        weights = self.weight
+        if self.num_bases is not None:
+            weights = (self.comp @ weights.view(self.num_bases, -1)).view(
+                self.num_relations, self.in_channels_l, self.out_channels)
+        n = self.in_channels_l if x is None else x.shape[0]
+        out = weights.new_zeros((n, self.out_channels))
+        for r in range(self.num_relations):
+            mask = edge_type == r
+            src, dst = edge_index[:, mask]
+            ew = edge_weight[mask]
+            if not len(src):
+                continue
+            incoming = ew.new_zeros(n).index_add_(0, dst, ew)
+            if self.normalization == "random-walk":
+                norm = incoming[dst]
+            else:
+                outgoing = ew.new_zeros(n).index_add_(0, src, ew)
+                norm = (outgoing[src] * incoming[dst]).sqrt()
+            msg = weights[r][src] if x is None else x[src] @ weights[r]
+            out.index_add_(0, dst, msg * (ew / norm.clamp_min(1e-12))[:, None])
+        if self.root is not None:
+            out = out + (self.root if x is None else x @ self.root)
+        if self.bias is not None:
+            out = out + self.bias
+        return out
+
+
 class JointEncoder(nn.Module):
     """Two R-GCN layers, n -> 2*dim -> dim, ReLU + dropout in between."""
 
     def __init__(self, num_nodes: int, num_relations: int, dim: int = 16,
                  num_bases: int = 8, dropout: float = 0.01, n_roles: int = 1,
-                 feat_dim: int = 0, use_identity: bool = True):
+                 feat_dim: int = 0, use_identity: bool = True,
+                 weighted: bool = False, normalization: str = "symmetric"):
         """
         n_roles=2: the output is [regulator vector | target vector] per gene.
         feat_dim > 0: genes also have a feature vector (e.g. sequence
@@ -51,24 +95,27 @@ class JointEncoder(nn.Module):
         if not use_identity and feat_dim <= 0:
             raise ValueError("need identity input, features, or both")
         nb = num_bases if num_bases and num_bases < num_relations else None
-        self.conv1 = (RGCNConv(num_nodes, 2 * dim, num_relations, num_bases=nb)
+        conv = lambda *a, **kw: (WeightedRGCNConv(*a, normalization=normalization, **kw)
+                                 if weighted else RGCNConv(*a, **kw))
+        self.conv1 = (conv(num_nodes, 2 * dim, num_relations, num_bases=nb)
                       if use_identity else None)
-        self.conv1_feat = (RGCNConv(feat_dim, 2 * dim, num_relations, num_bases=nb)
+        self.conv1_feat = (conv(feat_dim, 2 * dim, num_relations, num_bases=nb)
                            if feat_dim > 0 else None)
-        self.conv2 = RGCNConv(2 * dim, n_roles * dim, num_relations, num_bases=nb)
+        self.conv2 = conv(2 * dim, n_roles * dim, num_relations, num_bases=nb)
         self.dropout = nn.Dropout(dropout)
 
-    def forward(self, x, edge_index, edge_type):
+    def forward(self, x, edge_index, edge_type, edge_weight=None):
         """x: gene features (n x feat_dim) or None. The identity branch passes
         None to RGCNConv, which then indexes its weights directly instead of
         multiplying by an n x n identity matrix."""
         h = 0
+        extra = {} if edge_weight is None else {"edge_weight": edge_weight}
         if self.conv1 is not None:
-            h = h + self.conv1(None, edge_index, edge_type)
+            h = h + self.conv1(None, edge_index, edge_type, **extra)
         if self.conv1_feat is not None:
-            h = h + self.conv1_feat(x, edge_index, edge_type)
+            h = h + self.conv1_feat(x, edge_index, edge_type, **extra)
         h = self.dropout(F.relu(h))
-        return self.conv2(h, edge_index, edge_type)
+        return self.conv2(h, edge_index, edge_type, **extra)
 
 
 class DirectEmbedding(nn.Module):
@@ -84,7 +131,7 @@ class DirectEmbedding(nn.Module):
         nn.init.xavier_uniform_(self.weight)
         self.dropout = nn.Dropout(dropout)
 
-    def forward(self, x, edge_index, edge_type):
+    def forward(self, x, edge_index, edge_type, edge_weight=None):
         return self.dropout(self.weight)
 
 

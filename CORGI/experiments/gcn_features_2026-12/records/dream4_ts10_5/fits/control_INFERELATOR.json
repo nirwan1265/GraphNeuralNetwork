@@ -1,0 +1,14 @@
+{
+  "algorithm": "INFERELATOR",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.369748830795288,
+  "sha256": "2065455f0916b0cdc707d043971ca51723005d4279b14e8dc048fd2c355fc304"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "PUC",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 22.205250311642885,
+  "sha256": "b8242b6d8437f4128f389b1550890330bfa3a87d4923e6dbd4cf6f866ef22190"
+}

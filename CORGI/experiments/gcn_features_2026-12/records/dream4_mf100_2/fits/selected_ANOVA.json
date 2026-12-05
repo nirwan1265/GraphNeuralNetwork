@@ -1,0 +1,18 @@
+{
+  "algorithm": "ANOVA",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 8.35982670634985,
+  "sha256": "de5c9da7ee0309f46eca0565e020f8230511060229006d00aee1841d5e8c9e13"
+}

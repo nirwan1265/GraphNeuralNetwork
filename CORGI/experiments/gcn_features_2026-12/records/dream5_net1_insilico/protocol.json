@@ -1,0 +1,383 @@
+{
+  "protocol": "WP2 fixed 48-way grid; no biological labels",
+  "implementation_sha256": "eafac8f345e2838ee948a9db38a9431de1247eee081d483bf99e34d3215301f6",
+  "input_sha256": {
+    "ANOVA": "fdb3667d9c83a1e96f748e2d81936a9b51a815d9a528e0f99e2f5071c81b09ce",
+    "ARACNE": "7af8f1fb988d978a0c78e3ed6a3beaa3f7086ee8d9e40e8648e75ddc5db01b49",
+    "BC3NET": "b9d5bdd57a0d95530ab0914abe86dfcb221ad5ace3feadfd7e10d4d21ccd88cb",
+    "C3NET": "70f5519bd862c1047ae810d02f1af92b0a526dc0f318e28d692b7b6f5fdfe8df",
+    "CLR": "7976177114146e4dc3504e2a9c44fdf23d7f3038f16ea4ff764f03a3ff641010",
+    "CMI2NI": "b305d098fb8b47b40f71438609655514954d1758520a0462bad63f32fac1b8a3",
+    "ELASTICNET": "6ad728798b80cc0d8b52ce2fdb4ab273df687a6ffac065d0ae6f0405d1faf0ce",
+    "GENENET": "289281236b17c88b38dcbff5fbe671a0b0137a2de7b963db05890213b0dc631f",
+    "GENIE3_ET": "3e24e2c5994e0611dc5c60656a9423a23d878351a88b051d4e861f887f0a22c9",
+    "GENIE3_RF": "5b206a6a6829b9cfac082c1ccb434312406c6c4f00c23dec2ca4a2f8e58befab",
+    "GLASSO": "1f823e3e71132353cee2a2d096d86d7253c953d489ab106071343a568d00bdb4",
+    "GRNBOOST2": "406d52925230c3a8a5c96eb317e69621fe4ee0347e988356ad9dbf9a64d57b8e",
+    "INFERELATOR": "68835c763fe96fa3cfcb8f3346b8be1c6a91359fe16a5236179170b7493d4727",
+    "KBOOST": "802c7e66fe2f96a36a527597ae45b446ca5a819f8da3f0956b7a7ea712a7247a",
+    "LEAP": "ed0794dad981c2d3419b5a33cd895748983687033c43f0838a9cd406bbcd1326",
+    "MRNET": "cd2c853392e4fa1bb44720a722e5f6d0bbdab482dd8a7b09018f5f94fd55d240",
+    "MRNETB": "da84585189116fe2af99685276b464c8605ed708f9a0ad45249f906e6adbf148",
+    "NARROMI": "74021cdac1a1315f3ac45a13808e6b15b55f5276c7d591a17d0814e743a98ca6",
+    "NONLINEARODES": "87c7d7deb849b07b968fd31bcc8d7830fc78c3996a3bb48ac2d3b17127311a3e",
+    "PCACMI": "e606f6f69cd467ced8c36796b2d865316e9b6e6ba79657582f543fc504cb7be4",
+    "PEARSON": "b252e1fbfcf93d50fe009783b6835095d9b03acd6cd7a66fcc8fbe46abaf4b9f",
+    "PIDC": "e198338c14c85c134764e3243d00eeeeb325037227ec484267d43113f618f1cd",
+    "PLSNET": "9c1f36fc92383c144307a5d38fab618ed8240e7daf9dfa3f2d646aa0e4cf7fad",
+    "PORTIA": "eb00bc4118c47ca767fdf6d0a2ac9e8c017d0c961b37b978d31daf898079f3d0",
+    "PPCOR": "397ac2eead6f551765e004f72e54dc16800a4027c4336078a69eaff44d42391f",
+    "PUC": "418d0f583f5123d1586660f20841e29d39bbe4a4e1ced843fc82de8c4b05220b",
+    "RTPSTAR": "e6ae2f5f72eeb96dbc6f69d4469a50e6654caa30b4e9dc4f0686d60f76c7b7a2",
+    "TIGRESS_LITE": "067e9d11024a7a6d060946f63c672be946ec889f54c5f505a3ea51d6556ae42f",
+    "WGCNA": "ec375f166e06b84d8ea76501a1a260d0c4036fb92f6c68d8be7e1eab5c1b86ea"
+  },
+  "genes_sha256": "8167835a39c9bea8715e02ece8f33bbfe6e94d99bdd8f467a43640a67ec867d1",
+  "expression_sha256": "7655ca88edc4a75205454e60557f191f38da2ca14a9e0726838dafabe80ffe7f",
+  "expression_columns": 805,
+  "configs": [
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 0.4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 1,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 2,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": false,
+      "normalization": "random-walk"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "symmetric"
+    },
+    {
+      "degree": 4,
+      "epochs": 300,
+      "feature_mode": "expression+identity",
+      "keep_weights": true,
+      "normalization": "random-walk"
+    }
+  ],
+  "masks": 3,
+  "seed": 0,
+  "target": {
+    "degree": 2
+  },
+  "n_genes": 1643,
+  "heldout_reference": "ANOVA"
+}

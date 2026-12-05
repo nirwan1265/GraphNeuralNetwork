@@ -1,0 +1,18 @@
+{
+  "algorithm": "GENENET",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 29.36347259953618,
+  "sha256": "cde0001b83f3fc697df15ba54f1388ae942f6d4d134415bf9ba0d71803872584"
+}

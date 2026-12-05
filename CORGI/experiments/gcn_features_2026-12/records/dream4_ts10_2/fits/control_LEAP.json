@@ -1,0 +1,14 @@
+{
+  "algorithm": "LEAP",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.155621845275164,
+  "sha256": "afa012be741f6ebf14874e1a8a2aa449fa1e21e3866cb272a136c36daab8110a"
+}

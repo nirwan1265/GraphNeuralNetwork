@@ -1,0 +1,18 @@
+{
+  "algorithm": "G1DBN",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.6114725209772587,
+  "sha256": "add9d744124e2fbf6b0479b64f1dc0023aaac0d3702fedd93558c4a352cc1980"
+}

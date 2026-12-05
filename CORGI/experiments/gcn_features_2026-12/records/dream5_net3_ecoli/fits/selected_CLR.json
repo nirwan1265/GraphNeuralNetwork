@@ -1,0 +1,18 @@
+{
+  "algorithm": "CLR",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 21.347223304212093,
+  "sha256": "47270a3cf7556162d5d93bbb1e8a88d5b24b99123e5e9dbf2edc064dc2ee0ffa"
+}

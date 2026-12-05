@@ -1,0 +1,18 @@
+{
+  "algorithm": "BC3NET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.5807897485792637,
+  "sha256": "7ea49815f0f4acbae450af76d5f9f67660ccfc8b3a23682305783197542fd468"
+}

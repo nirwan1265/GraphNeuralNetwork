@@ -1,0 +1,18 @@
+{
+  "algorithm": "GRNBOOST2",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": true,
+    "normalization": "random-walk"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 12.352663714438677,
+  "sha256": "726ca6fe61e4e35ab05d9685a1b67f5c4984c5cc8b4c4b35ecc5bb789b6b3cd4"
+}

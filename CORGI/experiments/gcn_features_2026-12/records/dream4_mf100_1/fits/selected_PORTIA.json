@@ -1,0 +1,18 @@
+{
+  "algorithm": "PORTIA",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.6598163694143295,
+  "sha256": "e7b33ac8992c9c0d5d0f2afc505d9b8ee8a58c49ee55ad7f26832875afcbd4de"
+}

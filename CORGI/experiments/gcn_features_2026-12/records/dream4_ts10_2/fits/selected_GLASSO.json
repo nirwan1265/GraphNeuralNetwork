@@ -1,0 +1,18 @@
+{
+  "algorithm": "GLASSO",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.587213359773159,
+  "sha256": "fa99bf91ec2d584c62d50e36e81722a9980e49231b2785ebd6846d1d70c2eed9"
+}

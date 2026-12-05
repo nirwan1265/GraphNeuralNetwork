@@ -1,0 +1,18 @@
+{
+  "algorithm": "BNLEARN",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "random-walk",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.387927081435919,
+  "sha256": "8bc4d1ea0656fc6142dbea235232f8957f986546e34f0646198260c26f28c594"
+}

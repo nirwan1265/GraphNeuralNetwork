@@ -1,0 +1,18 @@
+{
+  "algorithm": "MRNETB",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 31.577439185231924,
+  "sha256": "077be0b6d339f7086b15cc18fd1dd19bcc7f557e7e4d41b78e366f46c1c33cb2"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "KBOOST",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": true,
+    "normalization": "random-walk"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 8.0024975836277,
+  "sha256": "87740d6efa2937a488c25b7e37ef8377f03f40e534d85ed861c7fbf03b7488ef"
+}

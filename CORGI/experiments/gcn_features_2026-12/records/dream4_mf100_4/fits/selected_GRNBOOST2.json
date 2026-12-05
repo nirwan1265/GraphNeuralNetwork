@@ -1,0 +1,18 @@
+{
+  "algorithm": "GRNBOOST2",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.97660231217742,
+  "sha256": "4170f332f16cc6019aa4b392a16929cccf20e511998ae56d38c8ab9d7c9c74de"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "NARROMI",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 8.308482062071562,
+  "sha256": "8bb048bf3d31529a905e106a8e790438441162327d2b5265c3bb87223ee955ef"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "DYNGENIE3",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.6621949411928654,
+  "sha256": "9e3585a1954a00f21e8b9641f13f73c0afdcd64e7e6a234a96279c03eddbb74a"
+}

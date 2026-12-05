@@ -1,0 +1,18 @@
+{
+  "algorithm": "MRNET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "random-walk",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.442491468042135,
+  "sha256": "1358ebb25272ef09a5ae9033eab186473fda5ddf95f1137e5e955c69bd10c6e6"
+}

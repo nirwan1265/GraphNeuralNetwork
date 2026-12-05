@@ -1,0 +1,18 @@
+{
+  "algorithm": "PIDC",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.702540285885334,
+  "sha256": "022cb3f9f0be51860f189cc2563f09ebac470d532162ab6fbcef52d38bbc15bc"
+}

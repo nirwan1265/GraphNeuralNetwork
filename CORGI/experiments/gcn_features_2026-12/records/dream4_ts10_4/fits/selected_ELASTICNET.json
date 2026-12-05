@@ -1,0 +1,18 @@
+{
+  "algorithm": "ELASTICNET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.666365996003151,
+  "sha256": "c9f0c525f877338dc704f40b2265094565705f232a571c6d5d5b9613b78bbba4"
+}

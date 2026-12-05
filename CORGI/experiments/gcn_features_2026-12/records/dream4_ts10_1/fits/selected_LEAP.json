@@ -1,0 +1,18 @@
+{
+  "algorithm": "LEAP",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "random-walk",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.454245815053582,
+  "sha256": "84295263a60948dc9a5cf41b464b02582b5b1debe8ed5b28d546b638b7130e89"
+}

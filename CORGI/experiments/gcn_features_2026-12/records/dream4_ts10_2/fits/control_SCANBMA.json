@@ -1,0 +1,14 @@
+{
+  "algorithm": "SCANBMA",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.725951686501503,
+  "sha256": "c75fb3165b349f1afba4d4f713ca1aa7871477b75ca00195af34faceec30fa43"
+}

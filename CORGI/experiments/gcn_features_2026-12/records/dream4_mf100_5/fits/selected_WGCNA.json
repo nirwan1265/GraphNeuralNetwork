@@ -1,0 +1,18 @@
+{
+  "algorithm": "WGCNA",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.119067579507828,
+  "sha256": "896294b951371933db1e2d496646e20eddef0754d42d95eff7f93f2d01ec6ed6"
+}

@@ -28,19 +28,21 @@ class GCNEncoder(nn.Module):
     """
 
     def __init__(self, in_channels: int, hidden_channels: int = 16,
-                 out_channels: int = 16, dropout_rate: float = 0.01):
+                 out_channels: int = 16, dropout_rate: float = 0.01,
+                 pre_normalized: bool = False):
         super().__init__()
-        self.conv1 = GCNConv(in_channels, 2 * hidden_channels, cached=False)
-        self.conv2 = GCNConv(2 * hidden_channels, 2 * hidden_channels, cached=False)
-        self.conv3 = GCNConv(2 * hidden_channels, out_channels, cached=False)
+        options = {"normalize": False, "add_self_loops": False} if pre_normalized else {}
+        self.conv1 = GCNConv(in_channels, 2 * hidden_channels, cached=False, **options)
+        self.conv2 = GCNConv(2 * hidden_channels, 2 * hidden_channels, cached=False, **options)
+        self.conv3 = GCNConv(2 * hidden_channels, out_channels, cached=False, **options)
         self.bn1 = nn.BatchNorm1d(2 * hidden_channels)
         self.dropout = nn.Dropout(p=dropout_rate)
 
-    def forward(self, x, edge_index):
-        x1 = F.relu(self.conv1(x, edge_index))
-        x2 = F.relu(self.bn1(self.conv2(x1, edge_index)))
+    def forward(self, x, edge_index, edge_weight=None):
+        x1 = F.relu(self.conv1(x, edge_index, edge_weight))
+        x2 = F.relu(self.bn1(self.conv2(x1, edge_index, edge_weight)))
         x2 = self.dropout(x2) + x1
-        return F.relu(self.conv3(x2, edge_index))
+        return F.relu(self.conv3(x2, edge_index, edge_weight))
 
 
 def identity_features(num_nodes: int, device=None) -> torch.Tensor:

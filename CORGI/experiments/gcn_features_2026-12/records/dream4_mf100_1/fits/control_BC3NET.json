@@ -1,0 +1,14 @@
+{
+  "algorithm": "BC3NET",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 6.11090312153101,
+  "sha256": "e8ec41728d51c6ba164764d211457fcc0c9ded973b8c0f952300b0e5fef109f0"
+}

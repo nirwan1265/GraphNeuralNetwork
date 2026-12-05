@@ -16,7 +16,8 @@ corgi run expression.csv --all --regulators tfs.txt
 Every GRN inference algorithm captures a different partial view of the
 regulatory structure, with its own blind spots. CORGI runs many of them,
 learns a graph representation from each, and fuses the results into a single
-continuous network — recovering edges that no individual algorithm proposed.
+continuous network. It can propose edges absent from individual input graphs;
+whether those proposals improve accuracy must be evaluated separately.
 
 **36 algorithms across 10 methodological families**, behind one interface. No
 dependency on any external orchestration tool.
@@ -27,10 +28,49 @@ from corgi import CORGI
 model = CORGI(methods=["GENIE3_ET", "CLR", "ARACNE", "PPCOR"], top_x=0.10)
 model.infer("expression.csv")
 scores = model.fit_predict()
-print(model.evaluate("goldstandard.csv"))
+model.save_edges("predictions.csv")
 ```
 
 ---
+
+## December 2026: label-free tuning and optional expression features
+
+WP0–WP2 are complete. On the 13 development benchmarks specified in the plan,
+raw + WP1-selected GAE + ACAT beat raw ACAT on only 2/13 datasets, and on none
+of the three DREAM5 networks. On E. coli, AUPR was 0.0836 versus raw ACAT's
+0.1073. Both DREAM4 family averages decreased. This WP2 variant fails the
+planned interim improvement criterion; it does not support replacing the
+baseline. Defaults are unchanged pending the requested review before WP3.
+See the [full experiment and comparison table](experiments/gcn_features_2026-12/README.md).
+Older results below use different members/configurations and are historical.
+
+Both separate and joint models now support `feature_mode="expression"` and
+`"expression+identity"`. Expression is standardized per gene and reduced to
+32 PCs by default, capped by samples−1 and genes−1. With `keep_weights=True`,
+retained scores become ranks in (0,1] and reach the graph layers as edge weights.
+Optional propagation normalization is `symmetric` or incoming `random-walk`.
+
+```bash
+corgi reconstruct lists --expression expression.csv --model separate \
+  --feature-mode expression --n-components 32 --keep-weights \
+  --normalization symmetric -o reconstructions.npz
+corgi tune lists --expression expression.csv --grid grid.json \
+  -o selection.json --save selected.npz
+```
+
+`grid.json` is a configuration grid or list (see the experiment's recorded
+`records/<dataset>/grid.json`). Add `--regulators regulators.txt` for directed
+TF→target inference. For the large-network tuning protocol also use
+`--target-degree 2` and the recorded degree grid. Tuning selects the separate
+GAE by hidden algorithm-edge and cross-algorithm recovery, never regulatory
+labels; it does not tune the joint architecture. Chosen settings and proxy
+scores are saved in reconstruction metadata. A high proxy score is not evidence
+of biological accuracy.
+
+Gold-standard file readers are restricted to external benchmark scoring scripts
+(`hpc/score_benchmarks.py` or experiment scorers), after freezing outputs.
+`model.evaluate`, `per_algorithm_scores` and `--gold-standard` are disabled;
+export predictions and score them separately.
 
 ## Installation
 
@@ -181,7 +221,7 @@ Why this default: of 12 combinations tested (raw / reconstruction / both /
 merged x vote / rank-average / ACAT) none was best on every benchmark. This
 one was never below 92% of the best:
 
-| AUPR | DREAM4 (mean of 5) | DREAM5 *E. coli* | DREAM5 network 1 |
+| AUPR | DREAM4 ts100 (tuning set; mean of 5) | DREAM5 *E. coli* | DREAM5 network 1 |
 |---|---|---|---|
 | **raw + reconstruction, ACAT (default)** | 0.161 | 0.108 | 0.290 |
 | previous default (`combine="blend"`) | 0.172 | 0.088 | 0.269 |
@@ -192,7 +232,7 @@ one was never below 92% of the best:
 blended 50/50 by rank with the raw rank-average) is still best on small
 networks such as DREAM4.
 
-**On DREAM4** (5 networks of 100 genes, 23 algorithms):
+**On DREAM4 ts100 (tuning set)** (5 networks of 100 genes, 23 algorithms):
 
 | | AUPR | AUROC |
 |---|---|---|
@@ -200,8 +240,9 @@ networks such as DREAM4.
 | One GCN autoencoder per algorithm (previous model) | 0.158 | 0.701 |
 | **Joint model (default)** | **0.171** | **0.722** |
 
-The joint model beat the per-algorithm model on all five networks, including
-two held out from tuning. The previous model is still available as
+The joint model beat the per-algorithm model on all five networks. The December
+2026 protocol treats this entire family as the tuning set; these results are
+not independent validation. The previous model is still available as
 `model="separate"`; its 3-layer GCN encoder and bilinear + distance decoders
 are documented in `corgi/models/`.
 
@@ -294,7 +335,7 @@ scores = model.fit_predict()
 
 model.save()                 # fused network
 model.save_matrices()        # per-algorithm weight matrices
-print(model.per_algorithm_scores("goldstandard.csv"))
+# Score frozen outputs separately; biological labels never enter corgi/.
 ```
 
 Everything at once:
@@ -315,14 +356,14 @@ CLI:
 ```bash
 corgi list                    # the algorithm catalogue
 corgi plan --all              # what can run here
-corgi run expression.csv --all -c config.yaml --gold-standard gs.csv
+corgi run expression.csv --all -c config.yaml
 ```
 
 Two ways to combine the algorithms:
 
 | `--model` | What it does | Where it has been best |
 |---|---|---|
-| `joint` (default) | one relational GCN over every algorithm's top edges; raw scores and reconstructions combined by ACAT (`--combine acat`, default) or the previous 50/50 blend (`--combine blend`) | ACAT: never below 92% of the best combination on DREAM4, *E. coli*, DREAM5 network 1. Blend: DREAM4 0.172 AUPR |
+| `joint` (default) | one relational GCN over every algorithm's top edges; raw scores and reconstructions combined by ACAT (`--combine acat`, default) or the previous 50/50 blend (`--combine blend`) | ACAT: never below 92% of the best combination on DREAM4, *E. coli*, DREAM5 network 1. Blend: DREAM4 ts100 tuning set 0.172 AUPR |
 | `vote` | each algorithm votes for its top `--vote-depth` x #genes pairs; no training | DREAM5 E. coli: 0.105 AUPR (joint model 0.087) |
 
 Both are label-free: no known regulatory edges are used.

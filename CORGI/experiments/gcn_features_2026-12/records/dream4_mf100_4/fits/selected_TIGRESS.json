@@ -1,0 +1,18 @@
+{
+  "algorithm": "TIGRESS",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.850761618465185,
+  "sha256": "4f13cc5351993adb25df71ad8d1cb07fc8dce4078c9ab67f660e95fe3e027177"
+}

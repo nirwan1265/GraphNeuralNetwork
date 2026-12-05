@@ -1,0 +1,18 @@
+{
+  "algorithm": "PLSNET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.103102009743452,
+  "sha256": "7b37839e64c8b3901801cd41eb95d57c35a6ea4b3035c963dc81cf15fb35cf31"
+}

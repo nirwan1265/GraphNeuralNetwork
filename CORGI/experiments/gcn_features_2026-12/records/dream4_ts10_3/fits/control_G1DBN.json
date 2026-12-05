@@ -1,0 +1,14 @@
+{
+  "algorithm": "G1DBN",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.3522655852139,
+  "sha256": "9d60b97f119b849aac68ea34315221dd09fa0b7423e7d1e2249eb350c1f9347d"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "NONLINEARODES",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": true,
+    "normalization": "random-walk"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 10.442897925153375,
+  "sha256": "7caa357b5a474b6e244748af0ac20a4cd1f875a1972d340153f6a92c21cb13ad"
+}

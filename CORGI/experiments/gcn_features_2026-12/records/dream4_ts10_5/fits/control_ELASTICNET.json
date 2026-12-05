@@ -1,0 +1,14 @@
+{
+  "algorithm": "ELASTICNET",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.271790351718664,
+  "sha256": "86146770e5538c31d820afc9e9381962d11aa2ff0c45bf6ba8487c8502522be6"
+}

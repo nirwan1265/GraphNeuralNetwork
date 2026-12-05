@@ -1,0 +1,18 @@
+{
+  "algorithm": "GENIE3_RF",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.6678877994418144,
+  "sha256": "1eae9698310bdda0c954cf495edb956e18d3beee85871eb4805bc0e179403e3f"
+}

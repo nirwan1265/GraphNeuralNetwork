@@ -229,7 +229,8 @@ def cmd_run(args, extras):
     cfg.iterations = args.iterations
     if args.device:
         cfg.device = args.device
-    for key in ("model", "combine", "fusion_weights", "input_blend", "vote_depth"):
+    for key in ("model", "combine", "fusion_weights", "input_blend", "vote_depth",
+                "feature_mode", "n_components", "keep_weights", "normalization"):
         if getattr(args, key) is not None:
             setattr(cfg, key, getattr(args, key))
 
@@ -302,9 +303,12 @@ def cmd_reconstruct(args, extras):
         opts["degree"] = args.degree
     if args.device:
         opts["device"] = args.device
+    for key in ("feature_mode", "n_components", "keep_weights", "normalization", "model"):
+        if getattr(args, key, None) is not None:
+            opts[key] = getattr(args, key)
     genes = _gene_order(args.expression)
     regs = _regs(args.regulators)
-    recs = reconstruct(args.lists, genes=genes, regulators=regs, save=args.output,
+    recs = reconstruct(args.lists, genes=genes, regulators=regs, save=args.output, expression=args.expression,
                        verbose=True, output_dir=None, **opts)   # private temp dir: parallel jobs never collide
     print(f"\n{len(recs)} R-GCN matrices -> {args.output}" if recs else
           "\nNo R-GCN matrix: the network scores too few pairs (coverage filter).")
@@ -385,7 +389,7 @@ def main():
                      help="add the container-only MATLAB tools (Docker or Apptainer)")
     p.add_argument("-o", "--output", default="corgi_output")
     p.add_argument("-g", "--gold-standard",
-                   help="genes x genes matrix or 3-column edge list")
+                   help="disabled here; score separately with hpc/score_benchmarks.py")
     p.add_argument("-c", "--config", help="JSON/YAML config file")
     p.add_argument("--time-series", type=Path,
                    help="Explicit time-series CSV (first column 'time'). "
@@ -424,6 +428,10 @@ def main():
     p.add_argument("--epochs", type=int, default=300)
     p.add_argument("--iterations", type=int, default=3)
     p.add_argument("--device")
+    p.add_argument("--feature-mode", choices=["identity", "expression", "expression+identity"])
+    p.add_argument("--n-components", type=int)
+    p.add_argument("--keep-weights", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--normalization", choices=["symmetric", "random-walk"])
     p.add_argument("--model", choices=["joint", "separate", "vote"],
                    help="joint (default): one GAE over all algorithms; "
                         "separate: one GAE per algorithm; vote: no model, "
@@ -451,6 +459,11 @@ def main():
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--degree", type=float, help="input graph density (auto: 2 above 1,000 genes)")
     r.add_argument("--device")
+    r.add_argument("--model", choices=["joint", "separate"])
+    r.add_argument("--feature-mode", choices=["identity", "expression", "expression+identity"])
+    r.add_argument("--n-components", type=int)
+    r.add_argument("--keep-weights", action=argparse.BooleanOptionalAction, default=None)
+    r.add_argument("--normalization", choices=["symmetric", "random-walk"])
     r.set_defaults(func=cmd_reconstruct)
 
     c = sub.add_parser("combine", help="combine edge lists (+ saved GCN matrices) into one network")

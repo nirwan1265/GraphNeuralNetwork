@@ -1,0 +1,18 @@
+{
+  "algorithm": "RTPSTAR",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.9896264635026455,
+  "sha256": "d458ea191f56faf8ae7621a517b98dd18dc28c811c3da5cba2b154d07049874e"
+}

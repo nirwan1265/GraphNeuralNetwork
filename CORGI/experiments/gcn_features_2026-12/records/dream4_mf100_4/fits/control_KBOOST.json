@@ -1,0 +1,14 @@
+{
+  "algorithm": "KBOOST",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.825367111712694,
+  "sha256": "021e5316af8620bf95882e9d97769b579565f65ce8a043c7e20c2395cff219b8"
+}

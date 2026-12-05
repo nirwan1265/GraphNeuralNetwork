@@ -1,0 +1,14 @@
+{
+  "algorithm": "PIDC",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.84377871081233,
+  "sha256": "877aa6c7455ff092e993d1a2a15dc4bf0c52b0c325db27b1c9634cf998003790"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "GENIE3_ET",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.956853047013283,
+  "sha256": "561f15c981067457cc52ebfe027fc20aa1e49580e9d4277b1760ae7f39b6c09c"
+}

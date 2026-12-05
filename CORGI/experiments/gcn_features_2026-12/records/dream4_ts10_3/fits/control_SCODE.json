@@ -1,0 +1,14 @@
+{
+  "algorithm": "SCODE",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.770361579954624,
+  "sha256": "41f07ed8de72ca57af393442a6f19cf08a02cf2428b00e766090af6f270e363b"
+}

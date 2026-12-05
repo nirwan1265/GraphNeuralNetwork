@@ -1,0 +1,18 @@
+{
+  "algorithm": "SWING",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.2986146211624146,
+  "sha256": "1f2e27d35ae69a7c7ae14fa5a54e292e6bcf557fa7192644a17bc46b153eb55e"
+}

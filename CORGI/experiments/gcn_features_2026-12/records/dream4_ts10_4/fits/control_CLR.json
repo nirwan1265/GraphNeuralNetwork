@@ -1,0 +1,14 @@
+{
+  "algorithm": "CLR",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.341502480208874,
+  "sha256": "74e17462c0e2f7d62c764bf2093c85320ae52dbd65bcdf1e6c2a7680ecc2f7b2"
+}

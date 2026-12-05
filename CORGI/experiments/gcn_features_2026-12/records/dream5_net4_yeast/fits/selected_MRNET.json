@@ -1,0 +1,18 @@
+{
+  "algorithm": "MRNET",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "symmetric"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 27.76260611973703,
+  "sha256": "5e130cb83bd04738eaf086de6a844fdec543bf83a9caf12c1f835b6f61b8b044"
+}

@@ -1,0 +1,14 @@
+{
+  "algorithm": "NONLINEARODES",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 6.937190754339099,
+  "sha256": "48cc33bc4511d5bda62315c8878723dd81f2a371bb2168a1a8a02e2fb6962ab7"
+}

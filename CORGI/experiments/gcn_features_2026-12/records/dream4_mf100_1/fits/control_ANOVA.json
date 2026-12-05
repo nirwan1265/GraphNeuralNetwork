@@ -1,0 +1,14 @@
+{
+  "algorithm": "ANOVA",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.13248236104846,
+  "sha256": "7198a908c0ec322f54fe26bc697c50b4f0ab15720c4f399a59bc4ab101458c77"
+}

@@ -1,0 +1,14 @@
+{
+  "algorithm": "PPCOR",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.378172568976879,
+  "sha256": "128d8e6e23c947c5baf2c641ae6f8950f13d68142aeb0e1c3b69339a0fc8a443"
+}

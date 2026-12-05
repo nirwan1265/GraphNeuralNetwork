@@ -3,6 +3,20 @@
 Everything below was implemented and empirically tested, not merely considered.
 Re-testing any of it without new evidence repeats finished work.
 
+## WP2 expression/weighted GAE selection (December 2026)
+
+The fixed 48-configuration grid selected settings using algorithm-edge recovery
+only. All 13 prediction sets were frozen before biological scoring. Raw + selected
+GAE + ACAT beat matched raw ACAT on 2/13 datasets, neither DREAM4 family mean,
+and 0/3 DREAM5 networks. E. coli AUPR fell from 0.1073 to 0.0836; top-1,000
+labelled-pair TP fell from 272 to 239. Selected reconstructions beat their raw
+algorithm in 57/431 cases. This tested package of features, edge weights, density,
+normalization and proxy selection does not fix reconstruction loss; the experiment
+does not isolate the effects of individual options or rule out all GCN designs.
+Defaults are unchanged at the user's WP2 review stop; WP3/WP4 remain unrun.
+These are previously examined development benchmarks, not untouched confirmation.
+See [protocol, results and limitations](../experiments/gcn_features_2026-12/README.md).
+
 ## Data / input
 
 | Idea | Result | Why rejected |

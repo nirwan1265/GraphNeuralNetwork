@@ -1,0 +1,18 @@
+{
+  "algorithm": "INFERELATOR",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "random-walk",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.470707518979907,
+  "sha256": "b62754054bf5f03077a2a283960aed5068fedadfcfa18b7dcfdf4db5e19dadf1"
+}

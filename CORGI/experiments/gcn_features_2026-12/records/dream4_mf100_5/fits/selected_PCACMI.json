@@ -1,0 +1,18 @@
+{
+  "algorithm": "PCACMI",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.13138846680522,
+  "sha256": "55b1a4546a06e601861889dbaf0052bbab2daf37641c3dee423c62e1ca01af29"
+}

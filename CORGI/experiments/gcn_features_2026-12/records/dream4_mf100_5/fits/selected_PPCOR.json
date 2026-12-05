@@ -1,0 +1,18 @@
+{
+  "algorithm": "PPCOR",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.085121639072895,
+  "sha256": "6510940a95f2c57a7947fd0647a5d6fbc49b2b1bea7c54559ce28d4c7d3d3ac8"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "SCANBMA",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.783806685358286,
+  "sha256": "0c9f61a9cbb61613454255c23a3173bfba11d7fd4ee29986fce2597937e8293d"
+}

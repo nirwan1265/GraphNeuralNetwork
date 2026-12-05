@@ -1,0 +1,14 @@
+{
+  "algorithm": "GLASSO",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.3687935918569565,
+  "sha256": "46039a2280407ee04e61aee1bd46b33a98c83b749e35585e15eaa30610ba036f"
+}

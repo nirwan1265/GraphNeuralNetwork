@@ -1,0 +1,14 @@
+{
+  "algorithm": "DYNGENIE3",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.343699708580971,
+  "sha256": "6ce9f16c029f1c09ccb7bf52586288043b7526b42bda4878797fe991ae2ec956"
+}

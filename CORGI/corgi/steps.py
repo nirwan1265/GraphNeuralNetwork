@@ -244,7 +244,7 @@ def load_reconstructions(path) -> Dict[str, pd.DataFrame]:
 
 def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None,
                 directed: Optional[bool] = None, output_dir=None, verbose: bool = False,
-                save=None, **options) -> Dict[str, pd.DataFrame]:
+                save=None, expression=None, **options) -> Dict[str, pd.DataFrame]:
     """
     Step 2: the R-GCN. One relational graph autoencoder is trained on all the
     networks together (each network = one edge type); it returns each
@@ -261,6 +261,8 @@ def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None
     """
     genes, mats = _to_matrices(_collect(networks), genes)
     reg_ids, directed, _ = _regulator_rows(genes, regulators, directed)
+    if expression is not None:
+        options["expression_file"] = str(expression)
     m = _fitted_model(mats, genes, reg_ids, directed, output_dir, verbose, options)
     from .fusion.combine import continuous_average
     if m.dropped:
@@ -272,7 +274,7 @@ def reconstruct(networks, genes: Optional[Sequence[str]] = None, regulators=None
         save_reconstructions(recs, save, regulators=reg_ids if directed else None,
                              meta={"dropped": list(m.dropped), "directed": bool(directed),
                                    "iterations": m.config.iterations, "epochs": m.config.epochs,
-                                   "seed": m.config.seed})
+                                   "seed": m.config.seed, "config": m.config.to_dict()})
     return recs
 
 

@@ -1,0 +1,18 @@
+{
+  "algorithm": "SINCERITIES",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.7805809751152992,
+  "sha256": "4088970d0d1837a7f633deeabdcf298b00ed89d785d8d81899a2d8a6701d4315"
+}

@@ -1,0 +1,14 @@
+{
+  "algorithm": "RTPSTAR",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.4638945274055,
+  "sha256": "d62b1776a3b1905a70cc7d4286585edbe98c1eef0a073372681be6de2f87c89e"
+}

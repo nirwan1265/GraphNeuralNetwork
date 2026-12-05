@@ -1,0 +1,14 @@
+{
+  "algorithm": "MRNET",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 6.888570221140981,
+  "sha256": "d278c6e32a93917144d32a67f1cc0a5ee31c35fc844bab9b3d7ce447b1b67ff1"
+}

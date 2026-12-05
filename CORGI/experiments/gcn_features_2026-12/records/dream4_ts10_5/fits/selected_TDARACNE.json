@@ -1,0 +1,18 @@
+{
+  "algorithm": "TDARACNE",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.223364140838385,
+  "sha256": "906bc17d6e5f96ed6f01f86a93211bd1a1436a8d4b58d6452ef83869fb8ab5f8"
+}

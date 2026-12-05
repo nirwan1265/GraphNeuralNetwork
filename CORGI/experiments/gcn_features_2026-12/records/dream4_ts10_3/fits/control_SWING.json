@@ -1,0 +1,14 @@
+{
+  "algorithm": "SWING",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.810651835054159,
+  "sha256": "63d34dfc25b2510e5ac4b15bc952874b487c23cb72a86fe0ebd4ce3037d42370"
+}

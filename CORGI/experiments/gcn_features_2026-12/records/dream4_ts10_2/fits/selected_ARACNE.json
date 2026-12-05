@@ -1,0 +1,18 @@
+{
+  "algorithm": "ARACNE",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.627815444022417,
+  "sha256": "034fceac79dfc6d5ad47464e06375ab101d6f17d3d7167e0461dbe1262d3d2e2"
+}

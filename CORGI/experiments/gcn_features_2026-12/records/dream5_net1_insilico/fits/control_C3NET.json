@@ -1,0 +1,14 @@
+{
+  "algorithm": "C3NET",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.133490469306707,
+  "sha256": "1c64cd5ef3a6318fb4f0593dff25760992c138718901a6a5eb95d63c4ac13cb4"
+}

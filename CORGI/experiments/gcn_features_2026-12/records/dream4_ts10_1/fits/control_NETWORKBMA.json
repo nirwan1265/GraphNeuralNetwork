@@ -1,0 +1,14 @@
+{
+  "algorithm": "NETWORKBMA",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 6.957971220836043,
+  "sha256": "44dbcde5b0b0c54a9806156bc7d822c4c010fd9ab8f7ab5e80f10257adcd733b"
+}

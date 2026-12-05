@@ -1,0 +1,18 @@
+{
+  "algorithm": "PUC",
+  "mode": "selected",
+  "config": {
+    "degree": 4,
+    "epochs": 300,
+    "feature_mode": "identity",
+    "keep_weights": true,
+    "normalization": "random-walk"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 8.49727395363152,
+  "sha256": "5e5d17498eea5dfdfdfb0a72ba0add25f39b201f527bce79929e60bc5027398b"
+}

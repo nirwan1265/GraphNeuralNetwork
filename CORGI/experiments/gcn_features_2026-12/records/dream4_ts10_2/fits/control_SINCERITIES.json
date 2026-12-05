@@ -1,0 +1,14 @@
+{
+  "algorithm": "SINCERITIES",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.681435998529196,
+  "sha256": "846f23c5cb2e57a18843b9d2e5268cef732b75e64091688034ea062bc872614b"
+}

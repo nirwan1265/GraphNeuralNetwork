@@ -1,0 +1,18 @@
+{
+  "algorithm": "CMI2NI",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.878413297235966,
+  "sha256": "769afd39e9046e762a8a24e9ccef561a83f22052d472561f7760f25e04c9336e"
+}

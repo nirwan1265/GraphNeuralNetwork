@@ -1,0 +1,24 @@
+{
+  "feature_mode": [
+    "identity",
+    "expression",
+    "expression+identity"
+  ],
+  "keep_weights": [
+    false,
+    true
+  ],
+  "normalization": [
+    "symmetric",
+    "random-walk"
+  ],
+  "epochs": [
+    300
+  ],
+  "degree": [
+    0.4,
+    1,
+    2,
+    4
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "algorithm": "GENIE3_ET",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 20.241592476144433,
+  "sha256": "ba63a8c8c09d883cb10154738dca36415f1b7b26a6e40f311d713fe6d7fef826"
+}

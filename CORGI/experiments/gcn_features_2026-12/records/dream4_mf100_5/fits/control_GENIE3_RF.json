@@ -1,0 +1,14 @@
+{
+  "algorithm": "GENIE3_RF",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.50924776121974,
+  "sha256": "22f2c3d7f5de41d7880bee747fd26f9fbf4e228023198089d4975efd7647bff2"
+}

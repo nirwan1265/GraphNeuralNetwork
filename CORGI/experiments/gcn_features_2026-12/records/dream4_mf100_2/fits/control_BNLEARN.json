@@ -1,0 +1,14 @@
+{
+  "algorithm": "BNLEARN",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.822238270193338,
+  "sha256": "f148258e3ceda1063391d0ac8665b2da1dd43b8f16e3ee99d24a4b1bc014bc9e"
+}

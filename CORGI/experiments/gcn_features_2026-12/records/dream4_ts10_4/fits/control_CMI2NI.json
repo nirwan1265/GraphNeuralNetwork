@@ -1,0 +1,14 @@
+{
+  "algorithm": "CMI2NI",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.355605535209179,
+  "sha256": "7cb3cce7770f3f710adde44f41482799caa3a4cc05a1075bfd61ec01f1424df5"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "SINCERITIES",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "symmetric",
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.6825572662055492,
+  "sha256": "65c027dd217c51ced48543b5f57e5a596e621327dd99401ef6e63d23be9abd3c"
+}

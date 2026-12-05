@@ -1,0 +1,16 @@
+{
+  "datasets": 13,
+  "paired_algorithm_cases": 431,
+  "selected_combination_beats_raw": 2,
+  "selected_combination_beats_control": 6,
+  "selected_algorithm_beats_raw": 57,
+  "selected_algorithm_beats_control": 190,
+  "selected_features": {
+    "expression": 6,
+    "expression+identity": 5,
+    "identity": 2
+  },
+  "selected_weighted": 8,
+  "grid_task_hours": 14.203408675436055,
+  "final_fit_task_hours": 2.0699606643485216
+}

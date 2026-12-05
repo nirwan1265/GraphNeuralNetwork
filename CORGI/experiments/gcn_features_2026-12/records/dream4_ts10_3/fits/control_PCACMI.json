@@ -1,0 +1,14 @@
+{
+  "algorithm": "PCACMI",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.226424928754568,
+  "sha256": "e7b8ab75025fa71d3c19f0956b003734f187bceaa2673355eb37f21917ffe9f3"
+}

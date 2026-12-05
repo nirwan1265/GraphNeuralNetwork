@@ -1,0 +1,18 @@
+{
+  "algorithm": "CLR",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": true,
+    "normalization": "random-walk",
+    "top_x": 0.2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 8.322900213301182,
+  "sha256": "97d185c89d1e3769793bf33d06cc2728d035261df3b95006a1d0df6367a6122c"
+}

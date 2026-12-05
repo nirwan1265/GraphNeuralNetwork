@@ -1,0 +1,14 @@
+{
+  "algorithm": "PLSNET",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.295447859913111,
+  "sha256": "8de81bee1f0f7adeb2f846306a5fbc33abcdcd10f560f6bca1cd9e0dc2dfa30d"
+}

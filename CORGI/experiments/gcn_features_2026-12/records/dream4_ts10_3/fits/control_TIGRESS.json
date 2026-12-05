@@ -1,0 +1,14 @@
+{
+  "algorithm": "TIGRESS",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 4.8039244674146175,
+  "sha256": "da0c35304bb98a4152154002af38a188b560bb169a56fc373af70bc3ecceb5b5"
+}

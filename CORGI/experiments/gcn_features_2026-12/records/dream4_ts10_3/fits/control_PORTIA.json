@@ -1,0 +1,14 @@
+{
+  "algorithm": "PORTIA",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.319807607680559,
+  "sha256": "e22dd000d92b73307ae0a1733021dc0bda776192cdaea5f7d2cee0db6e83bd84"
+}

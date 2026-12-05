@@ -1,0 +1,14 @@
+{
+  "algorithm": "GENENET",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 7.823089551180601,
+  "sha256": "001c8c4ad3cc051ecc5a286199a4327a167cae347c73d21e3cb7cbf5d50f2540"
+}

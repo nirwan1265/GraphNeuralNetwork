@@ -135,6 +135,7 @@ class Corgi:
         from .inference.native import NATIVE
         from .registry import REGULATOR_AWARE
         expression_file = Path(expression_file)
+        self.config.expression_file = str(expression_file.resolve())
         self.time_series = Path(time_series) if time_series else None
         self.knockouts = Path(knockouts).resolve() if knockouts else None
         self.regulators = Path(regulators).resolve() if regulators else None
@@ -220,6 +221,7 @@ class Corgi:
         if regulators is not None:
             self.regulators = Path(regulators).resolve()
         if expression_file is not None:
+            self.config.expression_file = str(Path(expression_file).resolve())
             self.genes = list(read_expression(expression_file).index)
         if self.genes is None:
             raise RuntimeError("Gene order unknown - pass expression_file=.")
@@ -290,13 +292,10 @@ class Corgi:
 
         top_x = cfg.top_x if cfg.degree is None else min(1.0, cfg.degree / (n - 1))
         directed = cfg.directed
-        if directed and cfg.model == "separate":
-            raise ValueError("directed=True needs model='joint' or 'vote'")
         sym = cfg.symmetric and not directed
 
-        # Candidate pairs. Directed: regulator rows of the max-symmetrised
-        # scores (every row if no regulator list), so undirected and directed
-        # algorithms are read alike and only regulator -> gene pairs compete.
+        # Directed candidates retain the input orientation. Restrict sources
+        # to regulator rows when a TF list is supplied.
         reg_idx = None
         if directed and self.regulators is not None:
             from .inference.native._io import read_regulators
@@ -307,7 +306,7 @@ class Corgi:
                 rows[:] = False; rows[reg_idx] = True
             cand = {}
             for name, mat in self.matrices.items():
-                C = np.maximum(mat, mat.T); C[~rows] = 0; np.fill_diagonal(C, 0)
+                C = mat.copy(); C[~rows] = 0; np.fill_diagonal(C, 0)
                 cand[name] = C
             n_cand = int(rows.sum()) * (n - 1)
         else:
@@ -344,10 +343,17 @@ class Corgi:
         for name, C in cand.items():
             if directed:                   # same edge budget as the undirected graph
                 flat = C.ravel()
-                kk = min(k_dir, int(np.count_nonzero(flat)))
+                kk = min(k_dir, int(np.count_nonzero(flat > 0)))
+                if kk == 0:
+                    raise ValueError(f"{name}: no positive directed scores")
                 idx = np.argpartition(flat, -kk)[-kk:]
                 i, j = np.unravel_index(idx, C.shape)
-                adjs[name] = sparse.csr_matrix((np.ones(len(i), np.float32), (i, j)), shape=C.shape)
+                if cfg.keep_weights:
+                    from scipy.stats import rankdata
+                    vals = (rankdata(flat[idx]) / len(idx)).astype(np.float32)
+                else:
+                    vals = np.ones(len(i), np.float32)
+                adjs[name] = sparse.csr_matrix((vals, (i, j)), shape=C.shape)
                 self._log(f"  {name:<14} input edges {len(i)}")
                 continue
             adj = top_x_percent_edges(C, top_x, cfg.keep_weights, symmetric=cfg.symmetric)
@@ -357,6 +363,23 @@ class Corgi:
             adjs[name] = sparse.csr_matrix(adj) if cfg.model == "joint" else adj
             del adj
 
+        feats, use_id = None, True
+        if cfg.feature_mode in ("expression", "expression+identity"):
+            if not cfg.expression_file:
+                raise ValueError("Expression features require expression_file")
+            from .features.expression import expression_features
+            expr = read_expression(cfg.expression_file)
+            if not set(self.genes) <= set(expr.index):
+                raise ValueError("Expression features are missing gene IDs")
+            feats = expression_features(expr.loc[self.genes].to_numpy(), cfg.n_components)
+            use_id = cfg.feature_mode == "expression+identity"
+        elif cfg.feature_mode != "identity":
+            if cfg.feature_mode not in ("features", "both") or not cfg.node_features:
+                raise ValueError("feature_mode needs identity, expression, expression+identity, features or both")
+            from .features.sequence import load_features
+            feats = load_features(cfg.node_features, self.genes)
+            use_id = cfg.feature_mode == "both"
+
         self.reconstructions = {}
         if cfg.model == "joint":
             if not cfg.symmetric:
@@ -364,16 +387,6 @@ class Corgi:
                                  "use symmetric=True or model='separate'.")
             self._log(f"  training one joint model over {len(adjs)} algorithms "
                       f"x {cfg.iterations} seed(s)")
-            feats, use_id = None, True
-            if cfg.feature_mode != "identity":
-                if cfg.feature_mode not in ("features", "both"):
-                    raise ValueError("feature_mode must be identity, features or both")
-                if not cfg.node_features:
-                    raise ValueError(f"feature_mode={cfg.feature_mode!r} needs node_features")
-                from .features.sequence import load_features
-                feats = load_features(cfg.node_features, self.genes)
-                use_id = cfg.feature_mode == "both"
-                self._log(f"  gene features: {feats.shape[1]} columns from {cfg.node_features}")
             # Seeds are averaged as they finish: keeping every seed's R dense
             # n x n matrices does not fit in memory at thousands of genes.
             mean = None
@@ -385,7 +398,8 @@ class Corgi:
                     num_bases=cfg.joint_bases, dropout=cfg.dropout,
                     seed=seed, device=cfg.device,
                     directed=directed, regulators=reg_idx,
-                    node_features=feats, use_identity=use_id)
+                    node_features=feats, use_identity=use_id,
+                    keep_weights=cfg.keep_weights, normalization=cfg.normalization)
                 if mean is None:
                     mean = run
                 else:
@@ -396,9 +410,20 @@ class Corgi:
                 mean[a] /= cfg.iterations
             self.reconstructions = {a: {"joint": [mean[a]]} for a in adjs}
         else:
+            import torch
+            from .topology.threshold import propagation_edges
+            features = feats
+            if feats is not None and use_id:
+                features = np.concatenate([np.eye(n, dtype=np.float32), feats], axis=1)
+            x = None if features is None else torch.tensor(features, dtype=torch.float32)
             for name, adj in adjs.items():
-                edge_index = (normalized_laplacian_edge_index(adj) if cfg.laplacian
-                              else edge_index_from_adj(adj))
+                pre_norm = cfg.keep_weights or cfg.normalization is not None
+                ew = None
+                if pre_norm:
+                    edge_index, ew = propagation_edges(adj, cfg.normalization or "symmetric")
+                else:
+                    edge_index = (normalized_laplacian_edge_index(adj) if cfg.laplacian
+                                  else edge_index_from_adj(adj))
                 self.reconstructions[name] = {}
                 for dec in cfg.decoders:
                     runs = []
@@ -408,7 +433,8 @@ class Corgi:
                             edge_index, n, decoder=dec, epochs=cfg.epochs,
                             lr=cfg.lr, weight_decay=cfg.weight_decay,
                             hidden=cfg.hidden, out_channels=cfg.embedding_dim,
-                            dropout=cfg.dropout, seed=seed, device=cfg.device))
+                            dropout=cfg.dropout, seed=seed, device=cfg.device,
+                            x=x, edge_weight=ew, pre_normalized=pre_norm))
                     self.reconstructions[name][dec] = runs
 
         if cfg.combine == "acat":

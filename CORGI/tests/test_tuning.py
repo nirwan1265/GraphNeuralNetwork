@@ -84,3 +84,43 @@ def test_selected_scores_saved_as_metadata(tmp_path):
     report = h.tune(mats, genes, [{"top_x": .1, "epochs": 1}], masks=1, save=dest)
     meta = json.loads(str(np.load(dest, allow_pickle=False)["meta"]))
     assert meta["tuning"] == report["selected"]
+
+
+def test_array_collection_rejects_expression_changes(tmp_path):
+    import json
+    mats, genes = setup()
+    grid = [{"epochs": 1, "feature_mode": "expression"},
+            {"epochs": 1, "feature_mode": "identity"}]
+    expression = np.random.default_rng(5).normal(size=(20, 10))
+    paths = []
+    for index in range(2):
+        path = tmp_path / f"task_{index}.json"
+        h.tune(mats, genes, grid, expression=expression, masks=1,
+               config_index=index, output=path)
+        paths.append(path)
+    assert h.collect_results(paths)["selected"]
+    changed = json.loads(paths[1].read_text())
+    changed["expression_sha256"] = "different"
+    paths[1].write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="expression_sha256"):
+        h.collect_results(paths)
+
+
+def test_masked_single_edge_graph_has_constant_diagnostic(monkeypatch):
+    src, dst = np.triu_indices(5, 1)
+    values = np.arange(10, 0, -1, dtype=float)
+    p = dict(n=5, src=src, dst=dst, directed=False, seed=0, panels=[
+        dict(algorithm="a", kind="heldout", mask=0, values=values,
+             positive=np.array([0]), negative=np.arange(1, 6), pool=np.arange(6, 10)),
+        dict(algorithm="b", kind="cross", mask=0, values=values,
+             positive=np.array([1]), negative=np.arange(2, 7), pool=np.arange(7, 10))])
+    calls = []
+    def fit(prepared, values, ids, *args):
+        calls.append(ids.copy())
+        return np.zeros((5, 5))
+    monkeypatch.setattr(h, "fit_graph", fit)
+    result = h.score_config(p, {"top_x": .02})
+    assert len(calls) == 1 and calls[0].tolist() == [0]
+    assert result["heldout_score"] == pytest.approx(1/6)
+    assert result["panels"][0]["constant_fallback"] is True
+    assert result["panels"][0]["training_count"] == 0

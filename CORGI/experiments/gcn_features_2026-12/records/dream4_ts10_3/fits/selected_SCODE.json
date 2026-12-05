@@ -1,0 +1,18 @@
+{
+  "algorithm": "SCODE",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.7029277347028255,
+  "sha256": "59bab7664b87350ad94d7eaad1a4e766e5f0bd97b2b13993ac3b260aabcfa31b"
+}

@@ -31,16 +31,18 @@ class Config:
                                     # graph; overrides top_x when set
                                     # (top_x = degree / (n - 1)). Use for large
                                     # networks: 10% of 4,511 genes is 1M edges.
-    directed: bool = False          # joint model only: regulator and target
-                                    # roles, pairs scored regulator -> target.
+    directed: bool = False          # ordered regulator -> target predictions; joint
+                                    # uses separate regulator/target embedding roles.
                                     # Uses the regulator list (TFs) when given.
     min_coverage: float = 0.10      # drop an algorithm that scores fewer than
                                     # this fraction of candidate pairs above
                                     # zero (ARACNE, C3NET: a few hundred pairs)
     node_features: Optional[str] = None   # .npz from corgi.features.sequence
-    feature_mode: str = "identity"  # joint model input: "identity" (one-hot per
-                                    # gene), "features" (node_features only) or
-                                    # "both"
+    feature_mode: str = "identity"  # identity, expression, expression+identity;
+                                    # features/both use supplied node_features
+    expression_file: Optional[str] = None  # genes x samples, aligned by gene ID
+    n_components: int = 32
+    normalization: Optional[str] = None    # legacy by default; symmetric / random-walk opt in
     model: str = "joint"
     joint_bases: int = 8            # relations share this many weight bases
     hidden: int = 16

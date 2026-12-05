@@ -1,0 +1,14 @@
+{
+  "algorithm": "GRNBOOST2",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 24.712677028030157,
+  "sha256": "14da445f3d0a17691cd44aff06e75ed1be10d77d0a2893f66085808508a44922"
+}

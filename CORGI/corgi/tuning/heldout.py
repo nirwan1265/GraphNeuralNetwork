@@ -35,7 +35,8 @@ def expand_grid(grid):
     if not configs:
         raise ValueError("Empty configuration grid")
     allowed = {"top_x", "degree", "epochs", "hidden", "embedding_dim", "dropout", "lr",
-               "weight_decay", "laplacian", "decoder"}
+               "weight_decay", "laplacian", "decoder", "feature_mode", "n_components",
+               "keep_weights", "normalization"}
     for c in configs:
         if set(c) - allowed:
             raise ValueError(f"Unsupported tuning options: {sorted(set(c) - allowed)}")
@@ -77,15 +78,21 @@ def prepare(networks, genes, configs, regulators=None, masks=3, seed=0, target_t
     top edges and every candidate training edge. Both validation classes are
     excluded from training negatives. Masks split unordered pairs together.
     """
-    genes, raw = _to_matrices(_collect(networks), genes)
-    raw = {k: raw[k] for k in sorted(raw)}
-    if len(raw) < 2 or masks < 1:
+    networks = _collect(networks)
+    genes = [str(g) for g in genes]
+    if len(networks) < 2 or masks < 1:
         raise ValueError("Need at least two algorithms and one mask")
     _, directed, rows = _regulator_rows(genes, regulators, None)
     n = len(genes)
     src, dst = candidate_pairs(n, not directed, rows)
-    vectors = {k: (M[src, dst] if directed else np.maximum(M[src, dst], M[dst, src])) for k, M in raw.items()}
-    del raw
+    # Read one network at a time: DREAM5 lists can each contain millions of
+    # pairs, so retaining every parsed dataframe and dense matrix is costly.
+    vectors = {}
+    for name in sorted(networks):
+        _, one = _to_matrices({name: networks[name]}, genes)
+        M = one[name]
+        vectors[name] = M[src, dst] if directed else np.maximum(M[src, dst], M[dst, src])
+        del one, M
     transformed = {k: _cauchy(_rank_pvalues(v)) for k, v in vectors.items()}
     ref = {"top_x": target_top_x}
     if target_degree is not None:
@@ -139,12 +146,30 @@ def edge_tensor(ids, prepared, mirror=False):
 def fit_graph(prepared, values, ids, config, seed, negative_pool=None, expression=None):
     n = prepared["n"]
     i, j = prepared["src"][ids], prepared["dst"][ids]
-    adj = sparse.csr_matrix((np.ones(len(ids), np.float32), (i, j)), shape=(n, n))
+    from scipy.stats import rankdata
+    weights = (rankdata(values[ids])/len(ids) if config.get("keep_weights", False)
+               else np.ones(len(ids), np.float32))
+    adj = sparse.csr_matrix((weights, (i, j)), shape=(n, n))
     # Propagation may traverse either way, while directed loss targets stay ordered.
     if not prepared["directed"]:
         adj = adj + adj.T
-    ei = (normalized_laplacian_edge_index(adj.toarray()) if config.get("laplacian", True)
-          else edge_index_from_adj(adj.toarray()))
+    from ..topology.threshold import propagation_edges
+    from ..features.expression import node_tensor
+    pre_norm = config.get("keep_weights", False) or config.get("normalization") is not None
+    ew = None
+    if pre_norm:
+        ei, ew = propagation_edges(adj, config.get("normalization") or "symmetric")
+    else:
+        ei = (normalized_laplacian_edge_index(adj) if config.get("laplacian", True)
+              else edge_index_from_adj(adj))
+    mode = config.get("feature_mode", "identity")
+    if mode != "identity" and expression is None:
+        raise ValueError("Expression features require expression data")
+    cache = prepared.setdefault("_feature_cache", {})
+    key = (mode, config.get("n_components", 32))
+    if key not in cache:
+        cache[key] = node_tensor(expression, mode, config.get("n_components", 32), num_nodes=n)
+    features = cache[key]
     positives = edge_tensor(ids, prepared, mirror=not prepared["directed"])
     if negative_pool is None:
         negative_pool = np.setdiff1d(np.arange(len(prepared["src"])), ids)
@@ -152,7 +177,8 @@ def fit_graph(prepared, values, ids, config, seed, negative_pool=None, expressio
     kwargs = dict(epochs=config.get("epochs", 300), hidden=config.get("hidden", 16),
                   out_channels=config.get("embedding_dim", 16), dropout=config.get("dropout", .01),
                   lr=config.get("lr", .01), weight_decay=config.get("weight_decay", 1e-8), seed=seed,
-                  device="cpu", positive_edge_index=positives, negative_pool=pool)
+                  device="cpu", positive_edge_index=positives, negative_pool=pool,
+                  x=features, edge_weight=ew, pre_normalized=pre_norm)
     decoders = [config["decoder"]] if "decoder" in config else (["bilinear"] if prepared["directed"] else ["bilinear", "distance"])
     result = sum(train_gae(ei, n, decoder=d, **kwargs) for d in decoders) / len(decoders)
     np.fill_diagonal(result, 0)
@@ -170,12 +196,21 @@ def score_config(prepared, config, expression=None):
         if "skipped" in panel:
             details.append(base); continue
         ids = np.setdiff1d(top_ids(panel["values"], prepared["n"], config), panel["positive"])
-        if not len(ids) or not len(panel["pool"]):
-            raise ValueError(f"Empty training graph or negative pool: {base}")
+        if not len(panel["pool"]):
+            raise ValueError(f"Empty training negative pool: {base}")
         assert not np.intersect1d(ids, panel["positive"]).size
         assert not np.intersect1d(ids, panel["negative"]).size
-        pred = fit_graph(prepared, panel["values"], ids, config,
-                         prepared["seed"] + panel["mask"], panel["pool"], expression)
+        if not len(ids):
+            # A masked one-edge graph has no positive training evidence. Give
+            # this diagnostic mask a tied ranking, rather than an undefined
+            # empty-positive loss or a selectively omitted validation panel.
+            if panel["kind"] != "heldout":
+                raise ValueError(f"Empty cross-algorithm training graph: {base}")
+            pred = np.zeros((prepared["n"], prepared["n"]), dtype=np.float32)
+            base["constant_fallback"] = True
+        else:
+            pred = fit_graph(prepared, panel["values"], ids, config,
+                             prepared["seed"] + panel["mask"], panel["pool"], expression)
         ev = np.r_[panel["positive"], panel["negative"]]
         scores = pred[prepared["src"][ev], prepared["dst"][ev]]
         if not prepared["directed"]:
@@ -199,15 +234,19 @@ def score_config(prepared, config, expression=None):
 
 def parameter_count(config, n, expression_columns=None):
     d, h = config.get("embedding_dim", 16), 2*config.get("hidden", 16)
-    return n*h + h + h*h + h + h*d + d + 2*h + d*d
+    mode = config.get("feature_mode", "identity")
+    k = min(config.get("n_components", 32), n-1,
+            expression_columns-1 if expression_columns is not None else n-1)
+    inputs = n if mode == "identity" else k + (n if mode == "expression+identity" else 0)
+    return inputs*h + h + h*h + h + h*d + d + 2*h + d*d
 
 
-def choose(results, n, tolerance=.005):
+def choose(results, n, tolerance=.005, expression_columns=None):
     if not results or not all(np.isfinite(r["cross_score"]) for r in results):
         raise ValueError("Selection requires complete finite cross scores")
     best = max(r["cross_score"] for r in results)
     tied = [r for r in results if r["cross_score"] >= best-tolerance]
-    return min(tied, key=lambda r: (parameter_count(r["config"], n),
+    return min(tied, key=lambda r: (parameter_count(r["config"], n, expression_columns),
                                     r["config"].get("epochs", 300), json.dumps(r["config"], sort_keys=True)))
 
 
@@ -218,13 +257,13 @@ def collect_results(paths):
         raise ValueError("No tuning reports")
     first = reports[0]
     for report in reports[1:]:
-        for key in ("input_sha256", "genes_sha256", "configs", "masks", "seed", "target", "n_genes"):
-            if report[key] != first[key]:
+        for key in ("input_sha256", "genes_sha256", "expression_sha256", "expression_columns", "implementation_sha256", "heldout_reference", "configs", "masks", "seed", "target", "n_genes"):
+            if report.get(key) != first.get(key):
                 raise ValueError(f"Mismatched tuning tasks: {key}")
     results = [r for report in reports for r in report["results"]]
     if sorted(r["config_index"] for r in results) != list(range(len(first["configs"]))):
         raise ValueError("Incomplete or duplicate tuning configuration tasks")
-    selected = choose(results, first["n_genes"])
+    selected = choose(results, first["n_genes"], expression_columns=first.get("expression_columns"))
     return {**first, "results": sorted(results, key=lambda r: r["config_index"]),
             "selected": {k: selected[k] for k in ("config", "cross_score", "heldout_score", "config_index")}}
 
@@ -241,10 +280,12 @@ def tune(networks, genes, configs, regulators=None, expression=None, masks=3, se
         print(f"config {idx}: cross={r['cross_score']:.4f} heldout={r['heldout_score']:.4f} {r['seconds']:.1f}s", flush=True)
     report = dict(protocol="algorithm recovery; fixed panels; five negatives per positive; no biological labels",
                   input_sha256=prepared["input_sha256"], genes_sha256=_digest(np.asarray(prepared["genes"], dtype="U")),
+                  expression_sha256=None if expression is None else _digest(expression),
+                  expression_columns=None if expression is None else np.asarray(expression).shape[1],
                   masks=masks, seed=seed, target=prepared["target"], n_genes=prepared["n"],
                   heldout_reference=prepared["heldout_reference"], configs=configs, results=results)
     if config_index is None:
-        selected = choose(results, prepared["n"])
+        selected = choose(results, prepared["n"], expression_columns=report["expression_columns"])
         report["selected"] = {k: selected[k] for k in ("config", "cross_score", "heldout_score", "config_index")}
         if save:
             recs = {}

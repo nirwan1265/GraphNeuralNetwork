@@ -1,0 +1,14 @@
+{
+  "algorithm": "PUC",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 20.358589531853795,
+  "sha256": "01e11d5c2377b4d6bfc978f5b27261d13ee1aea3d192bca97aac639106a3700d"
+}

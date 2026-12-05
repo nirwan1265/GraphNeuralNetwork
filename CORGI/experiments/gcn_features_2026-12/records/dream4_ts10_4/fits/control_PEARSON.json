@@ -1,0 +1,14 @@
+{
+  "algorithm": "PEARSON",
+  "mode": "control",
+  "config": {
+    "top_x": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 5.126555413007736,
+  "sha256": "936c5637ebaec664570d529121f12fab1198b7db055db701e06c6da6262ce803"
+}

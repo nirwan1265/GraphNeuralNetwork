@@ -1,0 +1,14 @@
+{
+  "algorithm": "ARACNE",
+  "mode": "control",
+  "config": {
+    "degree": 2
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 22.34701683372259,
+  "sha256": "08a6b9a6a8ca06103bdabed12a2b7adb5b564f977266168f09d7c24faad8840c"
+}

@@ -33,6 +33,8 @@ def train_gae(
     verbose: bool = False,
     positive_edge_index: Optional[torch.Tensor] = None,
     negative_pool: Optional[torch.Tensor] = None,
+    edge_weight: Optional[torch.Tensor] = None,
+    pre_normalized: bool = False,
 ) -> np.ndarray:
     """
     Train one GAE and return its dense reconstruction, min-max scaled to [0,1].
@@ -54,6 +56,7 @@ def train_gae(
         set_seed(seed)
 
     edge_index = edge_index.to(device)
+    ew = None if edge_weight is None else edge_weight.to(device)
     positives = edge_index if positive_edge_index is None else positive_edge_index.to(device)
     pool = None if negative_pool is None else negative_pool.to(device)
     if pool is not None and pool.shape[1] == 0:
@@ -63,14 +66,14 @@ def train_gae(
     else:
         x = x.to(device)
 
-    encoder = GCNEncoder(num_nodes, hidden, out_channels, dropout)
+    encoder = GCNEncoder(x.shape[1], hidden, out_channels, dropout, pre_normalized=pre_normalized)
     model = GAE(encoder, build_decoder(decoder, out_channels)).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
 
     model.train()
     for epoch in range(epochs):
         opt.zero_grad()
-        z = model.encode(x, edge_index)
+        z = model.encode(x, edge_index, ew)
         neg = None if pool is None else pool[:, torch.randint(pool.shape[1], (positives.shape[1],), device=device)]
         loss = model.recon_loss(z, positives, neg)
         loss.backward()
@@ -80,7 +83,7 @@ def train_gae(
 
     model.eval()
     with torch.no_grad():
-        z = model.encode(x, edge_index)
+        z = model.encode(x, edge_index, ew)
         recon = model.decoder.forward_all(z).cpu().numpy()
 
     span = recon.max() - recon.min()
@@ -111,6 +114,8 @@ def train_joint(
     target_adjacencies: Optional[dict] = None,
     neg_seed: Optional[int] = None,
     encoder_type: str = "rgcn",
+    keep_weights: bool = False,
+    normalization: Optional[str] = None,
 ):
     """
     Train ONE multi-relational GAE over every algorithm's graph.
@@ -242,13 +247,40 @@ def train_joint(
                     torch.full((e.shape[1],), r + R if directed else r, device=device)]
         return torch.stack([torch.cat(src), torch.cat(dst)]), torch.cat(typ)
 
+    weighted = keep_weights or normalization is not None
+    weight_lookup = []
+    if weighted:
+        from scipy.stats import rankdata
+        for name in names:
+            wi, wj = edges_of(adjacencies[name], name)
+            A = adjacencies[name]
+            if hasattr(A, "tocsr"):
+                A = A.tocsr()
+            vals = np.asarray(A[wi, wj]).ravel()
+            vals = rankdata(vals) / len(vals) if keep_weights else np.ones(len(vals))
+            codes = code(wi, wj); order = np.argsort(codes)
+            weight_lookup.append((torch.tensor(codes[order], device=device),
+                                  torch.tensor(vals[order], dtype=torch.float32, device=device)))
+
+    def mp_weights(edges):
+        if not weighted:
+            return None
+        out = []
+        for r, e in enumerate(edges):
+            keys, vals = weight_lookup[r]
+            w = vals[torch.searchsorted(keys, code(e[0], e[1]))]
+            out.extend([w, w])
+        return torch.cat(out)
+
     edge_index, edge_type = mp_graph(pos)
+    edge_weight = mp_weights(pos)
 
     feat_dim = 0 if node_features is None else node_features.shape[1]
     if encoder_type == "rgcn":
         encoder = JointEncoder(n, 2 * R if directed else R, dim, num_bases, dropout,
                                n_roles=2 if directed else 1, feat_dim=feat_dim,
-                               use_identity=use_identity).to(device)
+                               use_identity=use_identity, weighted=weighted,
+                               normalization=normalization or "symmetric").to(device)
     elif encoder_type == "none":
         if node_features is not None:
             raise ValueError("encoder_type='none' takes no node features")
@@ -317,7 +349,7 @@ def train_joint(
         from sklearn.metrics import roc_auc_score
         encoder.eval()
         with torch.no_grad():
-            z = encoder(x, edge_index, edge_type)
+            z = encoder(x, edge_index, edge_type, edge_weight)
             zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
             s = torch.stack([decoder(zs, val_pairs, r, zt) for r in range(R)]).mean(0)
         return roc_auc_score(val_y, s.cpu().numpy())
@@ -331,9 +363,11 @@ def train_joint(
                 k = max(1, int(round(mask_ratio * p.shape[1])))
                 tgt.append(p[:, perm[:k]]); vis.append(p[:, perm[k:]])
             ei, et = mp_graph(vis)
+            ew = mp_weights(vis)
         else:
             tgt, ei, et = pos_tgt, edge_index, edge_type
-        z = encoder(x, ei, et)
+            ew = edge_weight
+        z = encoder(x, ei, et, ew)
         zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         loss = 0.0
         for r in range(R):
@@ -366,7 +400,7 @@ def train_joint(
     if directed and regulators is not None:
         rows = np.zeros(n, dtype=bool); rows[list(regulators)] = True
     with torch.no_grad():
-        z = encoder(x, edge_index, edge_type)
+        z = encoder(x, edge_index, edge_type, edge_weight)
         zs, zt = (z[:, :dim], z[:, dim:]) if directed else (z, None)
         for r, name in enumerate(names):          # one n x n matrix at a time
             s = decoder.forward_relation(zs, r, zt).cpu().numpy().astype(np.float32)

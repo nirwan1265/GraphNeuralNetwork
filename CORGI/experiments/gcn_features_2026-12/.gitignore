@@ -1,0 +1,5 @@
+artifacts/
+logs/
+records/*/tasks/
+*.log
+*.exit

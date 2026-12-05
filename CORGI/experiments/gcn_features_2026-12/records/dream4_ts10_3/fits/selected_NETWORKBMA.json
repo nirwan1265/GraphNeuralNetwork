@@ -1,0 +1,18 @@
+{
+  "algorithm": "NETWORKBMA",
+  "mode": "selected",
+  "config": {
+    "epochs": 300,
+    "feature_mode": "expression+identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "top_x": 0.05
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seconds": 3.6680438108742237,
+  "sha256": "2303a6aaf293f5131eea2755be704723d4331b0282e48fa4ee75ba05af38b47a"
+}

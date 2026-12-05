@@ -35,8 +35,12 @@ def top_x_percent_edges(matrix: np.ndarray, top_x: float = 0.10,
         mask[idx] = True
         mask &= flat > 0
         mask = mask.reshape(n, n)
-        return np.where(mask, matrix, 0.0).astype(np.float32) if keep_weights \
-            else mask.astype(np.float32)
+        if keep_weights:
+            from scipy.stats import rankdata
+            out = np.zeros_like(matrix, dtype=np.float32)
+            out[mask] = rankdata(matrix[mask]) / max(1, mask.sum())
+            return out
+        return mask.astype(np.float32)
 
     triu = np.triu_indices(n, k=1)
     scores = matrix[triu]
@@ -57,13 +61,17 @@ def top_x_percent_edges(matrix: np.ndarray, top_x: float = 0.10,
 
     out = np.zeros((n, n), dtype=np.float32)
     rows, cols = triu[0][top_idx], triu[1][top_idx]
-    values = matrix[rows, cols] if keep_weights else 1.0
+    if keep_weights:
+        from scipy.stats import rankdata
+        values = rankdata(matrix[rows, cols]) / len(rows)
+    else:
+        values = 1.0
     out[rows, cols] = values
     out[cols, rows] = values
     return out
 
 
-def normalized_laplacian_edge_index(adj: np.ndarray):
+def normalized_laplacian_edge_index(adj: np.ndarray, return_weights=False):
     """
     Build the edge_index the GCN is trained on.
 
@@ -90,8 +98,8 @@ def normalized_laplacian_edge_index(adj: np.ndarray):
     d_mat = sp.diags(d_inv_sqrt)
     laplacian = sp.eye(coo.shape[0]) - d_mat.dot(coo).dot(d_mat)
 
-    edge_index, _ = from_scipy_sparse_matrix(laplacian.tocoo())
-    return edge_index
+    edge_index, weights = from_scipy_sparse_matrix(laplacian.tocoo())
+    return (edge_index, weights.float()) if return_weights else edge_index
 
 
 def density(adj: np.ndarray) -> float:
@@ -99,8 +107,35 @@ def density(adj: np.ndarray) -> float:
     return float((adj > 0).sum()) / (n * n)
 
 
-def edge_index_from_adj(adj: np.ndarray):
+def edge_index_from_adj(adj: np.ndarray, return_weights=False):
     """Plain dense adjacency -> edge_index, without Laplacian normalisation."""
     import torch
-    rows, cols = np.nonzero(adj)
-    return torch.tensor(np.vstack([rows, cols]), dtype=torch.long)
+    import scipy.sparse as sp
+    coo = sp.coo_matrix(adj)
+    ei = torch.tensor(np.vstack([coo.row, coo.col]), dtype=torch.long)
+    return (ei, torch.tensor(coo.data, dtype=torch.float32)) if return_weights else ei
+
+
+def propagation_edges(adj, normalization="symmetric"):
+    """Positive adjacency propagation, normalized ONCE (never signed Laplacian).
+
+    Stored edges are source -> target. Random-walk averages incoming messages;
+    symmetric uses sqrt(source out-degree * target in-degree). Self loops have
+    unit weight before normalization. GCNConv must have normalize=False.
+    """
+    import scipy.sparse as sp
+    import torch
+    if normalization not in ("symmetric", "random-walk"):
+        raise ValueError("normalization must be symmetric or random-walk")
+    A = sp.csr_matrix(adj, dtype=np.float32).copy()
+    A.setdiag(1); A.eliminate_zeros()
+    if not np.isfinite(A.data).all() or np.any(A.data < 0):
+        raise ValueError("Propagation weights must be finite and nonnegative")
+    C = A.tocoo()
+    incoming = np.asarray(A.sum(axis=0)).ravel()
+    if normalization == "random-walk":
+        denom = incoming[C.col]
+    else:
+        outgoing = np.asarray(A.sum(axis=1)).ravel()
+        denom = np.sqrt(outgoing[C.row] * incoming[C.col])
+    return torch.tensor(np.vstack([C.row, C.col]), dtype=torch.long), torch.tensor(C.data / denom, dtype=torch.float32)
