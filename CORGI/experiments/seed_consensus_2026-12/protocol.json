@@ -1,0 +1,206 @@
+{
+  "datasets": [
+    "dream5_net3_ecoli",
+    "dream5_net1_insilico"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072,
+    2073,
+    2074,
+    2075,
+    2076,
+    2077,
+    2078,
+    2079,
+    2080,
+    2081,
+    2082,
+    2083,
+    2084,
+    2085,
+    2086,
+    2087,
+    2088,
+    2089,
+    2090,
+    2091,
+    2092,
+    2093,
+    2094,
+    2095,
+    2096,
+    2097,
+    2098,
+    2099,
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118,
+    2119,
+    2120,
+    2121,
+    2122,
+    2123,
+    2124,
+    2125
+  ],
+  "thresholds_percent": [
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "depth": 2,
+  "config": {
+    "epochs": 300,
+    "hidden": 16,
+    "embedding_dim": 16,
+    "dropout": 0.01,
+    "lr": 0.01,
+    "weight_decay": 1e-08,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "decoder": "bilinear"
+  },
+  "source_sha256": "0bf7195966ac2d1fa969442b93fb3e93d8e0048fc7ce00770ce2dafc45a2b6e6",
+  "previous_seal_sha256": "6fe3e3dd8fedec22f5bf9b230b3a9c98b7f46f5b4786e885beb3745fcc8bd18f",
+  "cached_inputs": {
+    "dream5_net3_ecoli": {
+      "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net3_ecoli/input.npz",
+      "sha256": "64f463a0f2f61c33ec5315b7718e714bac47c75bbdf5a48c10a2cde6255120ff"
+    },
+    "dream5_net1_insilico": {
+      "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/input.npz",
+      "sha256": "b4d1b164d775bc4944b13110b705b3d8666f221edc4f3c822025d37fc57ccfa1"
+    }
+  },
+  "inputs": {
+    "dream5_net3_ecoli": {
+      "seal": "6c07ae01139ad9426987061222e1e62f23ffbe041135db5515c75d5c00c7ee3d",
+      "protocol": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+      "fit": "ee971bf49d1ae7086b4419fe13e32856470a0224d6fcdd9328607a5c523a8d20",
+      "graph": "ee983f0bb1952de318218125694268c75f0367e6746aa3c8fc08a6637fed23ae",
+      "pairs": "b7bb09f8a3e8d07eb8061c9a3c48d9de7cdc63feed709be3d925d8cbb5c423c8",
+      "predictions": {
+        "raw_acat": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+        "gcn": "475c411d941ff5ae3c8cc915bbe9ac5dc244ca33c1b8fffd8eb5ff2abfae057e",
+        "raw_plus_gcn": "52a261eceb5958623e6c4fa4382c960d2a83f75d02f6ec0ab19292f4c3a37175",
+        "vote_count": "dd7a94ececc71c1a536fc3bd1f8b0482ed2c05bb7933f812e3f061478163b67a"
+      }
+    },
+    "dream5_net1_insilico": {
+      "seal": "44f786c05a33c330f735015af041e8ae74d0061096de6e915c3b98312204b46d",
+      "protocol": "5ec972d85e498b6772fbd205eb121bf65f686a5ef273dc584001fc99c582f0de",
+      "graph": "f84cb1d1bdc7f441802ffc2e211ba8fcf029cb00476fb1d923d9fec2290caf44",
+      "pairs": "190032dc80c84e94eb6a82e111c8cce37217989896c066c86f9b463078496219",
+      "predictions": {
+        "raw_acat": "2764f68d6fcdc0eb281cb40217f8c4cd6c0e2ed06f92527bba462acd6f51f529",
+        "gcn": "be52ebc85dc647b42d0894637e0402ac95efb7e935af0494d10f6ef450d05e09",
+        "raw_plus_gcn": "f8ad7812527832a5be626f80a9c60dbd1716f8a7fc3a4cc91add366f9c218ca4",
+        "vote_count": "84739f2f1433d07e62c5f35c68cd1d0fd010f3463341a967ca44ab9a27bb20b7"
+      }
+    }
+  },
+  "budgets": {
+    "dream5_net3_ecoli": 626,
+    "dream5_net1_insilico": 756
+  },
+  "references": {
+    "dream5_net3_ecoli": {
+      "raw_acat": {
+        "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net3_ecoli/raw_acat.npy",
+        "sha256": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+        "kind": "raw_acat"
+      },
+      "gcn2": {
+        "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net3_ecoli/gcn2.npy",
+        "sha256": "7e2dcaa43dd1bfba0bf14e7b8986856c25c6573bc53dca556ca081b02fdff4b7",
+        "kind": "gcn",
+        "depth": 2
+      }
+    },
+    "dream5_net1_insilico": {
+      "raw_acat": {
+        "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net1_insilico/raw_acat.npy",
+        "sha256": "2764f68d6fcdc0eb281cb40217f8c4cd6c0e2ed06f92527bba462acd6f51f529",
+        "kind": "raw_acat"
+      },
+      "gcn2": {
+        "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net1_insilico/gcn2.npy",
+        "sha256": "c2d0c99b8235211810f68ac9e58f154a8d92ab395d244d02307c61c1ac47b727",
+        "kind": "gcn",
+        "depth": 2
+      }
+    }
+  },
+  "graph": "Unchanged 0.4 score / 30% algorithm-agreement voting graph; all 28 raw outputs frozen; no edge dropout or resampling.",
+  "training": "Same two-layer implementation, 300 epochs, directed bilinear decoder, identity features and original reconstruction loss. Seed changes initialization, dropout and sampled negatives.",
+  "selection": "Each run selects exactly the original input-graph edge budget from ALL eligible directed TF-target pairs; stable candidate-index ties. Keep edges selected in at least 50/60/70/80/90 of 100 runs.",
+  "aggregation": "Arithmetic mean of 100 normalized score vectors; vote count and full ranking by vote count then mean score. Thresholds define nested subsets of one ranking, not five different full rankings.",
+  "evaluation": "All 200 fits, both means, counts and all 10 strict subsets must freeze before external scorer reads gold. No gold in training/tuning; report every requested threshold; no best-threshold selection.",
+  "comparison": "AUPR and TP/FP/FN at top 100/500/1000/2000 labelled pairs; strict subset coverage/precision/recall and same all-candidate and labelled budgets versus raw ACAT, mean100 and frozen 3-seed two-layer mean.",
+  "caveat": "Previously examined benchmarks, diagnostic only. Seed stability is not biological correctness. Earlier repeated-fit DREAM4 experiment used a different architecture/input design."
+}

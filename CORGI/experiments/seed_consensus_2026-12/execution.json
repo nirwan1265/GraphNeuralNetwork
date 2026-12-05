@@ -1,0 +1,13 @@
+{
+  "jobs": {
+    "prepare": "2344066",
+    "fit_array": "2344067",
+    "score": "2344068"
+  },
+  "shards": 8,
+  "max_concurrent_fits": 4,
+  "seeds_per_shard": 25,
+  "cpus_per_task": 1,
+  "memory_per_task": "8G",
+  "time_limit_minutes": 20
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 2102,
+  "prediction": {
+    "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2102.npy",
+    "sha256": "3e046153eeb385897d045c7e4d6443338baad3c2cf64f77a04ddc7dc81d5572a"
+  },
+  "audit": {
+    "seed": 2102,
+    "depth": 2,
+    "initial_decoder_sha256": "fa637162d4aaf94c7ced6a1b4a8c2dd0b535a86815e86a1d30773250ef0fe90e",
+    "initial_encoder_sha256": "ff651e98aa8aef97cb63e0ef63869566d8d25360c395c7966e89dc7e30b4f090",
+    "initial_middle_sha256": "accd560e48bb1f7e2751593a56fdc7f2e7b28b349e69ddacf9de4bde41fb08c9",
+    "negative_indices_sha256": "823c9113f578f1734aa2a0595e7b4c6de91fe87ad73adc1f9a31c2201a165d57",
+    "negative_sample_calls": 300,
+    "negative_samples_per_epoch": 756,
+    "all_negative_batches_same_size": true,
+    "middle_gradient_absent": true,
+    "middle_parameters_unchanged": true,
+    "allocated_encoder_parameters": 54256,
+    "active_encoder_parameters": 53200,
+    "seconds": 2.345399722456932
+  }
+}

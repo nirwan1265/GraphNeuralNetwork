@@ -1,0 +1,43 @@
+{
+  "protocol_sha256": "fcb02dc7552c2a984d218170fad978d659d40b2c3d99a0deb785526e35a8b1c6",
+  "checks": {
+    "dream5_net3_ecoli": {
+      "max_abs_error": 0.0,
+      "bit_identical": true,
+      "audit": {
+        "seed": 2,
+        "depth": 2,
+        "initial_decoder_sha256": "61e899274a9d4c4905dce32c13ca8d72c21cd34ee56e42dedfd14b6d26552e66",
+        "initial_encoder_sha256": "53983a9d3a278b495a8d017246c6ff71f79ba03c7ad3d18269fed68ffad154e7",
+        "initial_middle_sha256": "0c2bf22992dbfdf9cb37128263fe9584247b628fbffa83ea74c59c8cd477debd",
+        "negative_indices_sha256": "618ca8be56055fbb04116a3c47d361aed7f6e0b8bd71bd3c616490cf465c2ace",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 626,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 146032,
+        "active_encoder_parameters": 144976
+      }
+    },
+    "dream5_net1_insilico": {
+      "max_abs_error": 0.0,
+      "bit_identical": true,
+      "audit": {
+        "seed": 2,
+        "depth": 2,
+        "initial_decoder_sha256": "a0c3a0ea7f5b9f5d4e2351bfef310b523e2227dee131070b062117f01214266f",
+        "initial_encoder_sha256": "c5bfccae8a6aa9491653032fb62bec14eebd3592cad846fb6986ca14f18b9fc2",
+        "initial_middle_sha256": "82ec0be5c758cae6e15a61bd8a9a61ea34da7388e0046b4e647e369a3c4dbf07",
+        "negative_indices_sha256": "076dd36897099b91a1f93d6fe34f34384d9d31e0ba5845a760c8a2210b100a6d",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200
+      }
+    }
+  }
+}

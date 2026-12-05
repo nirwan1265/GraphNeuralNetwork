@@ -1,0 +1,23 @@
+{
+  "seed": 2029,
+  "prediction": {
+    "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net3_ecoli/seed_2029.npy",
+    "sha256": "d3127c93ef1f3b3efc10c0b0a92d8f69b1e90ac6e241231005022cab8ae17b74"
+  },
+  "audit": {
+    "seed": 2029,
+    "depth": 2,
+    "initial_decoder_sha256": "1a11b814e67486461a06c19063d896285a3149aec7e2f075b7e83ad3d87b6f87",
+    "initial_encoder_sha256": "40a3e0da54b71d80a08997bc016ef7a12e0fcef4c4cbe2d45713c600d04a369d",
+    "initial_middle_sha256": "3f7f97702c6a81edcd82217460a27f3a4612c9eb350184721a49217d4dc89a70",
+    "negative_indices_sha256": "d0c612f5c21ff12d7d727048940189a36d637534409005ffa347454966e16f7f",
+    "negative_sample_calls": 300,
+    "negative_samples_per_epoch": 626,
+    "all_negative_batches_same_size": true,
+    "middle_gradient_absent": true,
+    "middle_parameters_unchanged": true,
+    "allocated_encoder_parameters": 146032,
+    "active_encoder_parameters": 144976,
+    "seconds": 5.813085153698921
+  }
+}

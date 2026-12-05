@@ -1,0 +1,609 @@
+{
+  "dataset": "dream5_net1_insilico",
+  "seeds": [
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072,
+    2073,
+    2074,
+    2075
+  ],
+  "protocol_sha256": "fcb02dc7552c2a984d218170fad978d659d40b2c3d99a0deb785526e35a8b1c6",
+  "fits": [
+    {
+      "seed": 2051,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2051.npy",
+        "sha256": "68eb69455b6867b37ed283d9b633679bc704c89b90cc67b3ec11b8b862c33fda"
+      },
+      "audit": {
+        "seed": 2051,
+        "depth": 2,
+        "initial_decoder_sha256": "16ab85bdf83c843e6fdd948070b0a369246c8dcb4e1f96c5d62db0827ad0e61f",
+        "initial_encoder_sha256": "3525ccb45a16cbfcdb7548e3059f58e21a402a43583150211348a4f24b67496e",
+        "initial_middle_sha256": "5ff3f55be160d581094fbcd7f4013ef5e82334336ca84d25846cae777b0be43e",
+        "negative_indices_sha256": "9ffb4c3a29c3ba8bac75d3340251b2fae823b68e22992434d4a9ef8d8143b190",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.719396147876978
+      }
+    },
+    {
+      "seed": 2052,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2052.npy",
+        "sha256": "c9aa689b09881329782d3e6694906d2a1d405e0c6178e4e656abc745f7a878a0"
+      },
+      "audit": {
+        "seed": 2052,
+        "depth": 2,
+        "initial_decoder_sha256": "edb8d1cc3cc3bcfc89454e88b6a7d4e66393773914da642fbd2f93bfe1e5d06b",
+        "initial_encoder_sha256": "72be0cf67d6ab5779971439e19a864cbda2a277aee2bfb45af947490fc194abf",
+        "initial_middle_sha256": "daeaef955fa54cca021bbf552be9cb2d820160534d1b555e262b4951bba239a7",
+        "negative_indices_sha256": "db76c6c7439543cf2b7eabe3f3e157293507c94daa35dc15ee72eb92d36dbf0b",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.550452621653676
+      }
+    },
+    {
+      "seed": 2053,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2053.npy",
+        "sha256": "94ee8571dbb084fa0fa586a1f1a018aa144406069adafff69b62166ff8dedb36"
+      },
+      "audit": {
+        "seed": 2053,
+        "depth": 2,
+        "initial_decoder_sha256": "5b7ffb82a8e9de353c1f6e44ff394fe71892579927dddfd3002eaaa70b81e5bc",
+        "initial_encoder_sha256": "004252b598b7ab4b43a8f9c4c2183f193631015b7925b0280efdef86c392b459",
+        "initial_middle_sha256": "7796e60ee259490a465e54f4801ddb36c193b7e763512de7a0bea4ad342d528a",
+        "negative_indices_sha256": "2b0ec46176903fbdd678ed6695bd5af82f9fcf1cf279421087bdcb2abbb5ae63",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.5260712057352066
+      }
+    },
+    {
+      "seed": 2054,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2054.npy",
+        "sha256": "e0aac79b47bb16b2adc52b3f5df7e65bc48d0c5c3478e0d649eea42f35578619"
+      },
+      "audit": {
+        "seed": 2054,
+        "depth": 2,
+        "initial_decoder_sha256": "49537d0fcf11198349d9d66cc6848d6616512a273028504c0b17e3f8aef9fa60",
+        "initial_encoder_sha256": "694aa46b72166b4259faae13d49f55ccf1cdebaec370d0e64eba0d93d6c2c313",
+        "initial_middle_sha256": "7811c0039a3ed4b09a84eb610f5ec41ab39bb6e3de74a726edb6070645b8a910",
+        "negative_indices_sha256": "84e70458125072f187f4d545b379888cab2f102227ed68f7f8f16eaa6cf37807",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.5444955434650183
+      }
+    },
+    {
+      "seed": 2055,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2055.npy",
+        "sha256": "de55451f01b6fd86cd8e2d5ce1df77747744800df00473dff089b4218c73715c"
+      },
+      "audit": {
+        "seed": 2055,
+        "depth": 2,
+        "initial_decoder_sha256": "c1668b6efcf3c1ce73c9cb06ef3c9f8630917ab66481b8fe50821339df22ef41",
+        "initial_encoder_sha256": "6c979186e9ed16e836a79c67e0f8bc225168621d75585e56943224fcc75b679b",
+        "initial_middle_sha256": "97f366aa9cf098642af9414753277190aaa93a691cd51dddd528dcf1c2ec8e04",
+        "negative_indices_sha256": "1d38d97c72ecba18d2561b8bdf66c7ea6e4afe9e6874b31355d788af9b0cd700",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.4211467187851667
+      }
+    },
+    {
+      "seed": 2056,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2056.npy",
+        "sha256": "4755d09a4fcd1fa56c4905f6c2d040938944a1f89dba8271720e240a3fcb74d7"
+      },
+      "audit": {
+        "seed": 2056,
+        "depth": 2,
+        "initial_decoder_sha256": "79e676555506c4a480c3d7a0520f73ccf72c56b35a824e138d41c4c3b63a10aa",
+        "initial_encoder_sha256": "0bc253c242d23c2afc65be08aeeddb7a3019c9c966b775d5bbe809f07a54e9f7",
+        "initial_middle_sha256": "7517813d98494434e0ce9d1be6d3113df1d811603eddc87f6624d998a70c5167",
+        "negative_indices_sha256": "8e663649f3db4a6eae87002d493aeb13d6da1e810a55c672b20c15b2c6c98dce",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3525491151958704
+      }
+    },
+    {
+      "seed": 2057,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2057.npy",
+        "sha256": "2288632c26289e442f60ca073b16d61e53d71fe4b97cf0ad9e25edb2f9202de5"
+      },
+      "audit": {
+        "seed": 2057,
+        "depth": 2,
+        "initial_decoder_sha256": "aa7e297ccf8b6671ce6a0e61a1f00bc3cc66b50a772ab44b7f58befa8fb8e3f9",
+        "initial_encoder_sha256": "016e38e65a359a3e3b793277040a51154950d318e5a1d1532c25f8cfce28cc1d",
+        "initial_middle_sha256": "c0507cd499ccbf4576c716a28d61e0f4806156816c0cdcebda8043167adc8d0d",
+        "negative_indices_sha256": "f34dfab24fe96aed66adc4bc302686db98bc3952ae448424369691dab4f94936",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3559864554554224
+      }
+    },
+    {
+      "seed": 2058,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2058.npy",
+        "sha256": "67fb7e21717a07f54d7e7e8e10674645d1741243ec236191a16dc8620b91cabc"
+      },
+      "audit": {
+        "seed": 2058,
+        "depth": 2,
+        "initial_decoder_sha256": "34b5559d26e5dc1de446b8fbcdaf7e18dc5f2a4ade03e19df33ed4767583e402",
+        "initial_encoder_sha256": "d66da527bf4f1cdb3828b2602804ba549b5c83ac803a918cda2a99dddcd5ead5",
+        "initial_middle_sha256": "fb195e72b891f652107c2242102fea23cae4834f9cdaf1bfafc8d5a68eddc3a9",
+        "negative_indices_sha256": "3b110a3a484eb7e2abba02580a1195e91ea9682133f0d8c99d44436c07c42ab3",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.337772162631154
+      }
+    },
+    {
+      "seed": 2059,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2059.npy",
+        "sha256": "3dbb9f038de0b0f4f3ed84702acdc520348020c1118e5f9d0d5e0ef2bf4352a2"
+      },
+      "audit": {
+        "seed": 2059,
+        "depth": 2,
+        "initial_decoder_sha256": "753ba16782e91a7d6d794d5262de23ae1284e9f53bbb47d82ec9e0651fd61395",
+        "initial_encoder_sha256": "efd3b9b4e45fa837952014e495c468a678a676d415f67ac899c8414255e8e74d",
+        "initial_middle_sha256": "019cc8b31b09b33a5836cc514cb8de8b6a4b1fbb1f9189ed03b047ec52314b6c",
+        "negative_indices_sha256": "52af7df7c7fe713f146054e0981f20fff91ebcdf474b1a2867dd46b1ffead279",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.353291669860482
+      }
+    },
+    {
+      "seed": 2060,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2060.npy",
+        "sha256": "926a24b065100016d4124751b7a8ab855c91ef9219feb0b32ce58468021ecc8e"
+      },
+      "audit": {
+        "seed": 2060,
+        "depth": 2,
+        "initial_decoder_sha256": "946bae5c86c00095c7b2d5645077d8f6c07d1ad60f3775d124945d99f504ac1b",
+        "initial_encoder_sha256": "4eb93c4dd13bf864afc04b35a17731765cd674882b05d13395c7815312f14ecf",
+        "initial_middle_sha256": "d1fa5dfa9eee642d395b320747bf7cb4d8d7c4e3509545cbeafcfb2c13c01ff6",
+        "negative_indices_sha256": "952b8ab8d31726b11f92c24681aae7790928303ead3569cbed8569ad4265d1f2",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.358340762555599
+      }
+    },
+    {
+      "seed": 2061,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2061.npy",
+        "sha256": "d56f43eabe99349a69ddd732a39fdec973854568a037ebc91b5627516f4f2792"
+      },
+      "audit": {
+        "seed": 2061,
+        "depth": 2,
+        "initial_decoder_sha256": "7dc8a73054be136de7bd0d480fe2f594452cb46aaf061bba3ea1675dd4b2e3ec",
+        "initial_encoder_sha256": "e02d197358cb02a8d411fc60846b2ac0129d74d99db0608f1267c312c7f3e35d",
+        "initial_middle_sha256": "22bccfacba5b201423f825f354417044117be4ecda1db0c2edb136a3b311c636",
+        "negative_indices_sha256": "bfca99cbdaa7474449ca4f8d9667c935688cb52e33e4486ec63bb0bcec8a18da",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.360304243862629
+      }
+    },
+    {
+      "seed": 2062,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2062.npy",
+        "sha256": "1f6b2accf029e2885e1697de2b6047981e7d91ef739b42dfee8b4f064ca1edf7"
+      },
+      "audit": {
+        "seed": 2062,
+        "depth": 2,
+        "initial_decoder_sha256": "a54261c96ac43b5546a1029377827985daa3be3ec0d5f5b5ac3d245f02bb57d2",
+        "initial_encoder_sha256": "cd183b149bc076f1f18f34aa6ad6805c3d1bd415d1afc1ca451d4b75abb940cd",
+        "initial_middle_sha256": "0693a677203be45f130b4dc22015282dd344738a25e02e164953cbac01f7013b",
+        "negative_indices_sha256": "e1e1f238ffc296baf6668e7ee414771708e154a34b766299d28443692fdc466b",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.424812627956271
+      }
+    },
+    {
+      "seed": 2063,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2063.npy",
+        "sha256": "df794b199d3a26adc49ce1eb19e08581f980749a1459bc312c103a83af9fa64d"
+      },
+      "audit": {
+        "seed": 2063,
+        "depth": 2,
+        "initial_decoder_sha256": "26ec7fbfff40e100fa894a6bb96a21b6ccc45f863b389f6e1f4e6a35a313e458",
+        "initial_encoder_sha256": "e727c835a7d7ac21f7c0efd36852ab9b9d9bce323736b6e0ca205eca1cd1c633",
+        "initial_middle_sha256": "bbaf2fe8b481d2df972a07273875c58a1d7a4d3e0ca977da350189073640bb26",
+        "negative_indices_sha256": "dda315d68015d7505eae8a635679355ab31ec7a1f11925f00c49789504af7904",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.39880315028131
+      }
+    },
+    {
+      "seed": 2064,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2064.npy",
+        "sha256": "54af7d69d06e5e5259fd209cecad37c1e96857670aeb5068da6c7eb00b222d7f"
+      },
+      "audit": {
+        "seed": 2064,
+        "depth": 2,
+        "initial_decoder_sha256": "a42972ecdf4c517e94b41b4e89fa2a3838342e0db92af5c232c9f5e1326b289e",
+        "initial_encoder_sha256": "29fae7bd10e182f30f9c0e83fc982a7a6bf1572c29331f82b5c6efbe13a899d1",
+        "initial_middle_sha256": "b5f60e68445357c3a61a266a74e49d974d2966ea35a7d24010096e919ed6722b",
+        "negative_indices_sha256": "ac0cba3ae870ef07e186528015d3b56fb0b306e121175d99dbe5b41164bb4cce",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.374892320483923
+      }
+    },
+    {
+      "seed": 2065,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2065.npy",
+        "sha256": "0a76a340aa9d34e40a4d957bcd6faed37e18c6c4cbc7d3d14c835813f5e05d83"
+      },
+      "audit": {
+        "seed": 2065,
+        "depth": 2,
+        "initial_decoder_sha256": "d0b51670d34e67a2043ff661a230e2610c9f810b88d01edb2065b03682545e93",
+        "initial_encoder_sha256": "0656f3d743175b5a9bd968aa1b0feeab9e6740f0f0a8da7b4a26dbd8e422fde9",
+        "initial_middle_sha256": "e45dd53d96208038e3c7314a70a1ec68fd36565881cd504c588a0aebc2f16bc8",
+        "negative_indices_sha256": "0136cf338cd9c558e4dc7ca7dc33f187213de2d1c8319ed6545cdac627ebc635",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.369942909106612
+      }
+    },
+    {
+      "seed": 2066,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2066.npy",
+        "sha256": "18f35a046a27a8b9120636b0b2cf6f1d7a934faa676bd5ab45a75fee50ee5ecb"
+      },
+      "audit": {
+        "seed": 2066,
+        "depth": 2,
+        "initial_decoder_sha256": "fcf0fd3bad5d4664991869e75ce1749c7e7a8120e78077246df41dfc1a7457c3",
+        "initial_encoder_sha256": "e841f0914fc315e49a69c1aab8e2aec12921ebd6056f3291589f6f3e425b46c3",
+        "initial_middle_sha256": "5b2d1f6539d7fbab0818319e4e20b3a7701084097e0b74183375181b09ad1f7b",
+        "negative_indices_sha256": "3b35bc0ad329ddce4b4eb16128ca808eeca486b7d1a3ec322a7cb33529905328",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3101862277835608
+      }
+    },
+    {
+      "seed": 2067,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2067.npy",
+        "sha256": "f0764d83201e5d4f3e33307b9a58d0f7a73163c8cf7f3e2360c9e80a2e51c0c7"
+      },
+      "audit": {
+        "seed": 2067,
+        "depth": 2,
+        "initial_decoder_sha256": "401d4cc8e312703669bc5fc747a17ea5da05e72efe6504090a6bf37e3dcfb7ee",
+        "initial_encoder_sha256": "c5ff84c1aff254c777586f2ed982de73b9bb84d1a1ce7491fa5b213eff55abe6",
+        "initial_middle_sha256": "7275e538ffb49a7002373891c14afca923458e695e5ae4cbe6d7db9c2f8afc35",
+        "negative_indices_sha256": "e8fc5cbe0645c886a990bf488bb59fc35db3cd54a5afefc6367f5f51f543549b",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.325578199699521
+      }
+    },
+    {
+      "seed": 2068,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2068.npy",
+        "sha256": "52752b5355bda8de4ad2283055ff4f6c2d2fd0ce84d1ddc6a14660b958760ba4"
+      },
+      "audit": {
+        "seed": 2068,
+        "depth": 2,
+        "initial_decoder_sha256": "4d4833878dd7f0ba8ccb329380622e977a49efa74c1140cf1b74b5340473c5cb",
+        "initial_encoder_sha256": "e908fced420f1307f385c740f31b5066aeeb717e878709da8c3fbe9325007aa5",
+        "initial_middle_sha256": "b2d3a8511ed8b0da770f0c6526c30ec6642ff93490832c5fe96efe64eaa091db",
+        "negative_indices_sha256": "86ddbb5ce48d4d28807004b0e3ddd5801e7f010026b9e0985f6a7ef24ff8334b",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.347281835973263
+      }
+    },
+    {
+      "seed": 2069,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2069.npy",
+        "sha256": "56a3e4076fad95a77fb6cb5a6e035a0678a917c10614d971537f932c4dea3000"
+      },
+      "audit": {
+        "seed": 2069,
+        "depth": 2,
+        "initial_decoder_sha256": "fd422127b367f0be0b34fe978ccc1b48402f6b8f2ddb8803dd528660211c5e07",
+        "initial_encoder_sha256": "714aeb5567b376da9949f3cdb3013a5b6a9b9e090e3e008f25c2519171cef36a",
+        "initial_middle_sha256": "05c27a6f39fc1c4dbf47827a01a669f31fee9610d8daafa1e1c50a79d14df090",
+        "negative_indices_sha256": "6f9884fd0ce9e8fb7c4f2674595bb7800797acc63796000ea0f8c4706bd2ebf8",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3547715730965137
+      }
+    },
+    {
+      "seed": 2070,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2070.npy",
+        "sha256": "c938ad339421ba3ea32cf1aae511136885a749fec2f478ee221480c252dd55c1"
+      },
+      "audit": {
+        "seed": 2070,
+        "depth": 2,
+        "initial_decoder_sha256": "4b7df5fed2141c5367816d4626666c54b2d0fa93d1347c6f4a1f8c683e6d5dcf",
+        "initial_encoder_sha256": "def8726e7c7552ef08f749245d9f82890eacbab16896ced247a75467ce1afd3f",
+        "initial_middle_sha256": "88ed9ddba083bd45bdae7dfeb07163f0271d5f467fbbd70268dadcaa8093391e",
+        "negative_indices_sha256": "f6e3b69186c7f0b3d07eb51d56fb7d54662d75450aa8763288f7473e666c6ccd",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3212824165821075
+      }
+    },
+    {
+      "seed": 2071,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2071.npy",
+        "sha256": "9e928ebf9536c7318cef695f604ee760a0ec9c30771197315a2dc19f9bba90ff"
+      },
+      "audit": {
+        "seed": 2071,
+        "depth": 2,
+        "initial_decoder_sha256": "f053132482db7f111584f7f61920de9d346be87d1b353d28ba9d4dfe3d5b2625",
+        "initial_encoder_sha256": "36cb122539e387b7f1ced1856d514187ed2149334eebd59687f2357c694d1532",
+        "initial_middle_sha256": "e085909abf7b2c9639d5e5aa78b9aaf2cc6d3b9f10754f694917a8055aada1cb",
+        "negative_indices_sha256": "bcdfad9287be2dafd60888e4937601c707961c3cd64ad0a7bc202eafc737c354",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3435096070170403
+      }
+    },
+    {
+      "seed": 2072,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2072.npy",
+        "sha256": "a68935e7926eae561e9eece2c0bb44bcb8a34a7f59ba05f9d18a02d829648ffe"
+      },
+      "audit": {
+        "seed": 2072,
+        "depth": 2,
+        "initial_decoder_sha256": "b9bcf21d749fc0d3c5ea338c9f7b16ddad40b9b30fa4663f89c92551e4c6cf57",
+        "initial_encoder_sha256": "147cffd0f7e1d18f42d8033517b0f82a49bd34ac4827b3bed55008c34a744409",
+        "initial_middle_sha256": "eba86d070602b347612eab2f0167673ba1d9df95c98b8c99f685f42434cb9f5d",
+        "negative_indices_sha256": "f039ca3254835c3eeb1c7d0bc42bff212e7e70bfc99f26afcfea3df844142d3c",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.335345186293125
+      }
+    },
+    {
+      "seed": 2073,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2073.npy",
+        "sha256": "fe25113f982b840f5768762e0805b2b982e53f3586df252c3f119b8e7de54e27"
+      },
+      "audit": {
+        "seed": 2073,
+        "depth": 2,
+        "initial_decoder_sha256": "d80f2d82234d970de27314e709ec5c76e49b7aabda00c2b490457e1507a87fb7",
+        "initial_encoder_sha256": "89df1a317485f4dfc1680914416a44612d609b30ef43e56460ca5ee85de961b7",
+        "initial_middle_sha256": "7eb7bdcc537ef85e0ba2e91d7a6623f39d0c6db3fa82f4074baeb3d34e5f0b62",
+        "negative_indices_sha256": "f54663920f8c79eaddf669beafcd193a0a3cf63b76f08f40e16a6248b442795e",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3550004437565804
+      }
+    },
+    {
+      "seed": 2074,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2074.npy",
+        "sha256": "cc0b172511379068ae277d472d76d75ff32467cf49a2243873a3c47f79a5b178"
+      },
+      "audit": {
+        "seed": 2074,
+        "depth": 2,
+        "initial_decoder_sha256": "eba0654d748e076c4feea39e15e5d5863c2375b865a196e58681538dec233b02",
+        "initial_encoder_sha256": "767eb3170d56a489c108dfb8a86c720547454fc160465ec7115d3f78faf6e7eb",
+        "initial_middle_sha256": "bc1075cb0bdb4526fd095b4c4d5d752b3236b58b1c174d7d3f989aced0c52d74",
+        "negative_indices_sha256": "a96b00751a7f44cabb722e2917147497c1d2bfcfb79bedbde4f801f0a55b4c13",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.3828769624233246
+      }
+    },
+    {
+      "seed": 2075,
+      "prediction": {
+        "path": "experiments/seed_consensus_2026-12/artifacts/dream5_net1_insilico/seed_2075.npy",
+        "sha256": "40cfedef4576ce8dff0b3d3fd8f47badb3371255561d837e61e0915edf05b978"
+      },
+      "audit": {
+        "seed": 2075,
+        "depth": 2,
+        "initial_decoder_sha256": "6a059caed53ed804609b45e3d4aa51d9e48656b977c6094ba9896a26c446a748",
+        "initial_encoder_sha256": "ec259d1aa68f83c8ea002e3d99d8ba4aa25a00f77378f04a8c4837ba03e61f61",
+        "initial_middle_sha256": "0d031976fc5b51d36106dbfe1a64ebe2639956819064b145447ab69f911cc8db",
+        "negative_indices_sha256": "ecf889bf069ac7379236c2c79d025a6358e565dc14c10e23cd51214bcee92959",
+        "negative_sample_calls": 300,
+        "negative_samples_per_epoch": 756,
+        "all_negative_batches_same_size": true,
+        "middle_gradient_absent": true,
+        "middle_parameters_unchanged": true,
+        "allocated_encoder_parameters": 54256,
+        "active_encoder_parameters": 53200,
+        "seconds": 2.374128984287381
+      }
+    }
+  ],
+  "seconds": 60.172447975724936
+}
