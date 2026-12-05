@@ -3,6 +3,30 @@
 Everything below was implemented and empirically tested, not merely considered.
 Re-testing any of it without new evidence repeats finished work.
 
+## Matched DREAM5 controls and seed consensus (2026-12-05)
+
+See [the current recommendation and complete index](CURRENT_RECOMMENDATION_2026-12.md)
+for scores and every committed report. The tested claims, not entire method
+families, are rejected as general fixes:
+
+- **Fewer layers universally improve reconstruction:** two layers help simulated
+  input-edge retention but lower E. coli AUPR; one/zero layers do not fix both.
+- **Averaging/voting depths 0/1/2 fixes inference:** modest simulated model-only
+  gains do not close the gap to raw ACAT; ACAT additions do not improve both datasets.
+- **100 runs plus 50–90% agreement yields reliably true edges:** the small E. coli
+  80% labelled subset improves slightly at matched budget, but every simulated
+  threshold loses to raw ACAT. It is not rejected as a possible small-subset
+  heuristic; it is not a demonstrated whole-network or cross-dataset fix.
+- **Confidence-aware negative loss fixes hidden-edge recovery:** the single fixed
+  upper-decile linear-to 0.1 rule lowers model-only AUPR on both datasets. Simulated
+  loses 79 TP at top 1,000, and selective weights underperform the equal-mass uniform
+  control. This rejects this tested rule as a fix, not all uncertainty-aware losses.
+
+All predictions were frozen before external gold scoring, all requested outcomes
+were reported, and no defaults changed. Repeatedly examined benchmark results
+are diagnostic, not independent confirmation. Do not silently rerun these tests
+as novel ideas or pick a threshold/seed from gold-standard performance.
+
 ## Agreement-weighted ACAT as a general default: DREAM5 follow-up (December 2026)
 
 The unchanged `agreement_weights(power=2)` rule improved the multifactorial

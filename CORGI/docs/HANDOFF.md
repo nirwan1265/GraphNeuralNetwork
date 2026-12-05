@@ -7,6 +7,23 @@ Then read `docs/REJECTED.md` before proposing any change to the method.
 > not yet published. Keep it out of public material until the paper is out.
 > `README.md` is deliberately vaguer than this file — that is intentional.
 
+
+## Current decision and complete experiment record — 2026-12-05
+
+Read [CURRENT_RECOMMENDATION_2026-12.md](CURRENT_RECOMMENDATION_2026-12.md) first
+for the latest matched DREAM5 comparisons, individual-algorithm scores, all
+recent experiment commits and storage locations. It supersedes historical
+"current state" claims below where they conflict. Current package tests:
+137 passed, 1 skipped; recent experiment-specific tests are recorded per run.
+
+Raw ACAT remains the recommended general baseline. The strongest observed
+E. coli GCN combination is the original three-layer 0.4/30% voting-graph model
+plus raw algorithms (AUPR 0.111683); this was an exploratory grid maximum and did
+not transfer as a general improvement. Depth changes, 100-seed consensus and
+confidence-aware loss have now been evaluated. No package defaults changed.
+Large predictions are saved on HPC outside Git; small records and scripts are
+committed on main. Publication remains user-controlled; no new pushes occurred.
+
 ---
 
 ## 1. What this is
