@@ -1,0 +1,552 @@
+{
+  "dataset": "dream5_net3_ecoli",
+  "graphs": [
+    {
+      "index": 0,
+      "key": "c02_a20",
+      "score_cutoff": 0.2,
+      "agreement_percent": 20,
+      "edges": 49927,
+      "required_votes": 6,
+      "filename": "graph_score_0.2_agreement_20.npz"
+    },
+    {
+      "index": 1,
+      "key": "c02_a30",
+      "score_cutoff": 0.2,
+      "agreement_percent": 30,
+      "edges": 6747,
+      "required_votes": 9,
+      "filename": "graph_score_0.2_agreement_30.npz"
+    },
+    {
+      "index": 2,
+      "key": "c02_a40",
+      "score_cutoff": 0.2,
+      "agreement_percent": 40,
+      "edges": 2771,
+      "required_votes": 12,
+      "filename": "graph_score_0.2_agreement_40.npz"
+    },
+    {
+      "index": 3,
+      "key": "c02_a50",
+      "score_cutoff": 0.2,
+      "agreement_percent": 50,
+      "edges": 1632,
+      "required_votes": 14,
+      "filename": "graph_score_0.2_agreement_50.npz"
+    },
+    {
+      "index": 4,
+      "key": "c02_a60",
+      "score_cutoff": 0.2,
+      "agreement_percent": 60,
+      "edges": 563,
+      "required_votes": 17,
+      "filename": "graph_score_0.2_agreement_60.npz"
+    },
+    {
+      "index": 5,
+      "key": "c02_a70",
+      "score_cutoff": 0.2,
+      "agreement_percent": 70,
+      "edges": 185,
+      "required_votes": 20,
+      "filename": "graph_score_0.2_agreement_70.npz"
+    },
+    {
+      "index": 6,
+      "key": "c02_a80",
+      "score_cutoff": 0.2,
+      "agreement_percent": 80,
+      "edges": 72,
+      "required_votes": 23,
+      "filename": "graph_score_0.2_agreement_80.npz"
+    },
+    {
+      "index": 7,
+      "key": "c03_a20",
+      "score_cutoff": 0.3,
+      "agreement_percent": 20,
+      "edges": 15836,
+      "required_votes": 6,
+      "filename": "graph_score_0.3_agreement_20.npz"
+    },
+    {
+      "index": 8,
+      "key": "c03_a30",
+      "score_cutoff": 0.3,
+      "agreement_percent": 30,
+      "edges": 1676,
+      "required_votes": 9,
+      "filename": "graph_score_0.3_agreement_30.npz"
+    },
+    {
+      "index": 9,
+      "key": "c03_a40",
+      "score_cutoff": 0.3,
+      "agreement_percent": 40,
+      "edges": 724,
+      "required_votes": 12,
+      "filename": "graph_score_0.3_agreement_40.npz"
+    },
+    {
+      "index": 10,
+      "key": "c03_a50",
+      "score_cutoff": 0.3,
+      "agreement_percent": 50,
+      "edges": 426,
+      "required_votes": 14,
+      "filename": "graph_score_0.3_agreement_50.npz"
+    },
+    {
+      "index": 11,
+      "key": "c03_a60",
+      "score_cutoff": 0.3,
+      "agreement_percent": 60,
+      "edges": 195,
+      "required_votes": 17,
+      "filename": "graph_score_0.3_agreement_60.npz"
+    },
+    {
+      "index": 12,
+      "key": "c03_a70",
+      "score_cutoff": 0.3,
+      "agreement_percent": 70,
+      "edges": 65,
+      "required_votes": 20,
+      "filename": "graph_score_0.3_agreement_70.npz"
+    },
+    {
+      "index": 13,
+      "key": "c03_a80",
+      "score_cutoff": 0.3,
+      "agreement_percent": 80,
+      "edges": 28,
+      "required_votes": 23,
+      "filename": "graph_score_0.3_agreement_80.npz"
+    },
+    {
+      "index": 14,
+      "key": "c04_a20",
+      "score_cutoff": 0.4,
+      "agreement_percent": 20,
+      "edges": 7029,
+      "required_votes": 6,
+      "filename": "graph_score_0.4_agreement_20.npz"
+    },
+    {
+      "index": 15,
+      "key": "c04_a30",
+      "score_cutoff": 0.4,
+      "agreement_percent": 30,
+      "edges": 626,
+      "required_votes": 9,
+      "filename": "graph_score_0.4_agreement_30.npz"
+    },
+    {
+      "index": 16,
+      "key": "c04_a40",
+      "score_cutoff": 0.4,
+      "agreement_percent": 40,
+      "edges": 281,
+      "required_votes": 12,
+      "filename": "graph_score_0.4_agreement_40.npz"
+    },
+    {
+      "index": 17,
+      "key": "c04_a50",
+      "score_cutoff": 0.4,
+      "agreement_percent": 50,
+      "edges": 185,
+      "required_votes": 14,
+      "filename": "graph_score_0.4_agreement_50.npz"
+    },
+    {
+      "index": 18,
+      "key": "c04_a60",
+      "score_cutoff": 0.4,
+      "agreement_percent": 60,
+      "edges": 78,
+      "required_votes": 17,
+      "filename": "graph_score_0.4_agreement_60.npz"
+    },
+    {
+      "index": 19,
+      "key": "c04_a70",
+      "score_cutoff": 0.4,
+      "agreement_percent": 70,
+      "edges": 34,
+      "required_votes": 20,
+      "filename": "graph_score_0.4_agreement_70.npz"
+    },
+    {
+      "index": 20,
+      "key": "c04_a80",
+      "score_cutoff": 0.4,
+      "agreement_percent": 80,
+      "edges": 11,
+      "required_votes": 23,
+      "filename": "graph_score_0.4_agreement_80.npz"
+    },
+    {
+      "index": 21,
+      "key": "c05_a20",
+      "score_cutoff": 0.5,
+      "agreement_percent": 20,
+      "edges": 3155,
+      "required_votes": 6,
+      "filename": "graph_score_0.5_agreement_20.npz"
+    },
+    {
+      "index": 22,
+      "key": "c05_a30",
+      "score_cutoff": 0.5,
+      "agreement_percent": 30,
+      "edges": 325,
+      "required_votes": 9,
+      "filename": "graph_score_0.5_agreement_30.npz"
+    },
+    {
+      "index": 23,
+      "key": "c05_a40",
+      "score_cutoff": 0.5,
+      "agreement_percent": 40,
+      "edges": 153,
+      "required_votes": 12,
+      "filename": "graph_score_0.5_agreement_40.npz"
+    },
+    {
+      "index": 24,
+      "key": "c05_a50",
+      "score_cutoff": 0.5,
+      "agreement_percent": 50,
+      "edges": 92,
+      "required_votes": 14,
+      "filename": "graph_score_0.5_agreement_50.npz"
+    },
+    {
+      "index": 25,
+      "key": "c05_a60",
+      "score_cutoff": 0.5,
+      "agreement_percent": 60,
+      "edges": 45,
+      "required_votes": 17,
+      "filename": "graph_score_0.5_agreement_60.npz"
+    },
+    {
+      "index": 26,
+      "key": "c05_a70",
+      "score_cutoff": 0.5,
+      "agreement_percent": 70,
+      "edges": 16,
+      "required_votes": 20,
+      "filename": "graph_score_0.5_agreement_70.npz"
+    },
+    {
+      "index": 27,
+      "key": "c05_a80",
+      "score_cutoff": 0.5,
+      "agreement_percent": 80,
+      "edges": 0,
+      "required_votes": 23,
+      "filename": "graph_score_0.5_agreement_80.npz"
+    },
+    {
+      "index": 28,
+      "key": "c06_a20",
+      "score_cutoff": 0.6,
+      "agreement_percent": 20,
+      "edges": 1408,
+      "required_votes": 6,
+      "filename": "graph_score_0.6_agreement_20.npz"
+    },
+    {
+      "index": 29,
+      "key": "c06_a30",
+      "score_cutoff": 0.6,
+      "agreement_percent": 30,
+      "edges": 198,
+      "required_votes": 9,
+      "filename": "graph_score_0.6_agreement_30.npz"
+    },
+    {
+      "index": 30,
+      "key": "c06_a40",
+      "score_cutoff": 0.6,
+      "agreement_percent": 40,
+      "edges": 85,
+      "required_votes": 12,
+      "filename": "graph_score_0.6_agreement_40.npz"
+    },
+    {
+      "index": 31,
+      "key": "c06_a50",
+      "score_cutoff": 0.6,
+      "agreement_percent": 50,
+      "edges": 44,
+      "required_votes": 14,
+      "filename": "graph_score_0.6_agreement_50.npz"
+    },
+    {
+      "index": 32,
+      "key": "c06_a60",
+      "score_cutoff": 0.6,
+      "agreement_percent": 60,
+      "edges": 21,
+      "required_votes": 17,
+      "filename": "graph_score_0.6_agreement_60.npz"
+    },
+    {
+      "index": 33,
+      "key": "c06_a70",
+      "score_cutoff": 0.6,
+      "agreement_percent": 70,
+      "edges": 7,
+      "required_votes": 20,
+      "filename": "graph_score_0.6_agreement_70.npz"
+    },
+    {
+      "index": 34,
+      "key": "c06_a80",
+      "score_cutoff": 0.6,
+      "agreement_percent": 80,
+      "edges": 0,
+      "required_votes": 23,
+      "filename": "graph_score_0.6_agreement_80.npz"
+    },
+    {
+      "index": 35,
+      "key": "c07_a20",
+      "score_cutoff": 0.7,
+      "agreement_percent": 20,
+      "edges": 551,
+      "required_votes": 6,
+      "filename": "graph_score_0.7_agreement_20.npz"
+    },
+    {
+      "index": 36,
+      "key": "c07_a30",
+      "score_cutoff": 0.7,
+      "agreement_percent": 30,
+      "edges": 102,
+      "required_votes": 9,
+      "filename": "graph_score_0.7_agreement_30.npz"
+    },
+    {
+      "index": 37,
+      "key": "c07_a40",
+      "score_cutoff": 0.7,
+      "agreement_percent": 40,
+      "edges": 30,
+      "required_votes": 12,
+      "filename": "graph_score_0.7_agreement_40.npz"
+    },
+    {
+      "index": 38,
+      "key": "c07_a50",
+      "score_cutoff": 0.7,
+      "agreement_percent": 50,
+      "edges": 17,
+      "required_votes": 14,
+      "filename": "graph_score_0.7_agreement_50.npz"
+    },
+    {
+      "index": 39,
+      "key": "c07_a60",
+      "score_cutoff": 0.7,
+      "agreement_percent": 60,
+      "edges": 6,
+      "required_votes": 17,
+      "filename": "graph_score_0.7_agreement_60.npz"
+    },
+    {
+      "index": 40,
+      "key": "c07_a70",
+      "score_cutoff": 0.7,
+      "agreement_percent": 70,
+      "edges": 2,
+      "required_votes": 20,
+      "filename": "graph_score_0.7_agreement_70.npz"
+    },
+    {
+      "index": 41,
+      "key": "c07_a80",
+      "score_cutoff": 0.7,
+      "agreement_percent": 80,
+      "edges": 0,
+      "required_votes": 23,
+      "filename": "graph_score_0.7_agreement_80.npz"
+    },
+    {
+      "index": 42,
+      "key": "c08_a20",
+      "score_cutoff": 0.8,
+      "agreement_percent": 20,
+      "edges": 191,
+      "required_votes": 6,
+      "filename": "graph_score_0.8_agreement_20.npz"
+    },
+    {
+      "index": 43,
+      "key": "c08_a30",
+      "score_cutoff": 0.8,
+      "agreement_percent": 30,
+      "edges": 55,
+      "required_votes": 9,
+      "filename": "graph_score_0.8_agreement_30.npz"
+    },
+    {
+      "index": 44,
+      "key": "c08_a40",
+      "score_cutoff": 0.8,
+      "agreement_percent": 40,
+      "edges": 18,
+      "required_votes": 12,
+      "filename": "graph_score_0.8_agreement_40.npz"
+    },
+    {
+      "index": 45,
+      "key": "c08_a50",
+      "score_cutoff": 0.8,
+      "agreement_percent": 50,
+      "edges": 10,
+      "required_votes": 14,
+      "filename": "graph_score_0.8_agreement_50.npz"
+    },
+    {
+      "index": 46,
+      "key": "c08_a60",
+      "score_cutoff": 0.8,
+      "agreement_percent": 60,
+      "edges": 1,
+      "required_votes": 17,
+      "filename": "graph_score_0.8_agreement_60.npz"
+    },
+    {
+      "index": 47,
+      "key": "c08_a70",
+      "score_cutoff": 0.8,
+      "agreement_percent": 70,
+      "edges": 0,
+      "required_votes": 20,
+      "filename": "graph_score_0.8_agreement_70.npz"
+    },
+    {
+      "index": 48,
+      "key": "c08_a80",
+      "score_cutoff": 0.8,
+      "agreement_percent": 80,
+      "edges": 0,
+      "required_votes": 23,
+      "filename": "graph_score_0.8_agreement_80.npz"
+    }
+  ],
+  "config": {
+    "epochs": 300,
+    "hidden": 16,
+    "embedding_dim": 16,
+    "dropout": 0.01,
+    "lr": 0.01,
+    "weight_decay": 1e-08,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "decoder": "bilinear"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary_graph": "c05_a50",
+  "members": [
+    "ANOVA",
+    "ARACNE",
+    "BC3NET",
+    "C3NET",
+    "CLR",
+    "CMI2NI",
+    "ELASTICNET",
+    "GENENET",
+    "GENIE3_ET",
+    "GENIE3_RF",
+    "GRNBOOST2",
+    "INFERELATOR",
+    "KBOOST",
+    "LEAP",
+    "MRNET",
+    "MRNETB",
+    "NARROMI",
+    "NONLINEARODES",
+    "PCACMI",
+    "PEARSON",
+    "PIDC",
+    "PLSNET",
+    "PORTIA",
+    "PPCOR",
+    "PUC",
+    "RTPSTAR",
+    "TIGRESS_LITE",
+    "WGCNA"
+  ],
+  "genes": 4511,
+  "candidate_pairs": 1506340,
+  "source_sha256": "23451d36f42460756b81c5179658fc057716f911d5d42da974896d26b81d559a",
+  "grid_frozen_sha256": "07d5a22d3cd8c73e3ba964ee93ab4270b2974dc9064e7b3e353673ab69809619",
+  "wp2_frozen_sha256": "833e07b0608624541957db31382beb893979572a2f897cab60d076ce0a87557e",
+  "raw_input_sha256": {
+    "pairs.npz": "68b14198f41c2c90f46460230f6b572012a74b49fcbd3dbcc8414fb46586a893",
+    "acat__raw.npy": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+    "raw__ANOVA.npy": "3b2ebf7fa9068dc760bbc6345a6b2992b9e875e6de6b1b25b9944eeb90958896",
+    "raw__ARACNE.npy": "bb842a504664d904b767157e07d00ea8541d9ca56e003db4ccd0a08f2dd05bb2",
+    "raw__BC3NET.npy": "9bf9b35d992ed0015f4a0a982cea02fa9471d28a98a64dd28c79b5a01eb5e53a",
+    "raw__C3NET.npy": "32bb93ea999974b2d951deeae618bec6afde9ea7eec0e66da2a95b55f1b11bab",
+    "raw__CLR.npy": "19ef6b65113fcd87202679f09e950628f7c4fbb2c9ab8aacb3601d50fb59a448",
+    "raw__CMI2NI.npy": "b9851a3137b4ef1ff27ccca636b03faa60777fa700b5fa9ee31a1130b2595efd",
+    "raw__ELASTICNET.npy": "b754d06db0230c5261ee8cf6c29e056c259d520e691fcebd9a3033b3360f3f49",
+    "raw__GENENET.npy": "ceef4d24a3692ad2bfef8e450ada944e254e8b2aff6df9a5fc9e45cf4bcd7091",
+    "raw__GENIE3_ET.npy": "4d86ace02028b18cfe3e62f06cb6de027c4b39ad1b6fa440f62cff027044448c",
+    "raw__GENIE3_RF.npy": "1e95b7062c38639f3b00470751c647fc8361e133febae34a9dafe9f46fcad77d",
+    "raw__GRNBOOST2.npy": "e40fdf68c6e316beaf84c09fe66f6b923a97a15003b7ea546a98c6ec8705d9ee",
+    "raw__INFERELATOR.npy": "33e74aee65aa089448a5925938ddee62432a54da6b5579f65b29227d4c6d9bd8",
+    "raw__KBOOST.npy": "b6cf8dbd16477282b6f6d105b95e5bdac47a0b6e9bdf3318d83236672b7d10c0",
+    "raw__LEAP.npy": "81ea93740526c8d1e437c11d0215bc223d73eb49df98a536770568d55a851796",
+    "raw__MRNET.npy": "67509740582ef96546c7f1d53a0fb97e7c3697a305495d151c92fb9a911b22e0",
+    "raw__MRNETB.npy": "878fd6cb517a7eb7b19faf38fe43dc99f0c826593873579180a357b82decd88f",
+    "raw__NARROMI.npy": "921eb471f225a4661b192d4e0f2787ccaaec669eb8098be5362b619eb9c0a516",
+    "raw__NONLINEARODES.npy": "5714a8fcd25c2e8cac0a3304bb1d07d6adcddf2543742215b6246ae839361d5f",
+    "raw__PCACMI.npy": "97eec96f5ed48f356ab37051c22ba134ac4c5989b2a7e562ded2ac0a358cc19c",
+    "raw__PEARSON.npy": "00a10c49035b1fa5926bf45fc979466d557b795a5c05ca098f9ac47816f2035b",
+    "raw__PIDC.npy": "e831f4e249d48f1296416b821ac0e345184ca8aeb497ce7c55637f9362175767",
+    "raw__PLSNET.npy": "3d43c7788104c069cb06e76c143a582d4c224bb87041c6b99abe7727e8b0606b",
+    "raw__PORTIA.npy": "da88b1c2167897d3733ff07022eabc518918e36fa3de114a9f6f1df5fd9337e6",
+    "raw__PPCOR.npy": "b14b0654ebdba370919917a1e874501eac10a371108e6b8e2facd7bff6297654",
+    "raw__PUC.npy": "cbe79b0d06810ccb0ff6f9d674014a5af4e8f364627783da6d30d77989bbe887",
+    "raw__RTPSTAR.npy": "36ac6281ff25e0ff5f6e56b7a791289213decb707d3295fa04c3531d54b7532c",
+    "raw__TIGRESS_LITE.npy": "0ae39777793336a563609c3d38d6e1f2a141a62abfcf608a8ce27bde1ad2a38c",
+    "raw__WGCNA.npy": "01208e1e491c406d0203601e5bc2245a3a5a22b0db22494ef41e5053778d049e"
+  },
+  "base_commit": "cb040a35a10e53ce72ed6397d8370f89f408df8c",
+  "training": "All selected graph edges, no additional cutoff; binary ordered positives; uniformly sampled other eligible TF-target pairs as pseudo-negatives; no biological labels or early stopping",
+  "direction": "Directed propagation and asymmetric bilinear decoder; never symmetrize predictions",
+  "averaging": "Mean predictions over seeds 0,1,2; no best seed selection",
+  "empty_graphs": "Record not_trainable_empty_graph; retain no-GCN baselines, no fabricated GCN prediction",
+  "baselines": [
+    "raw ACAT",
+    "28 raw algorithms",
+    "binary voting graph at every setting",
+    "vote count for each score cutoff",
+    "vote count with raw-ACAT tie break",
+    "raw algorithms plus binary graph as one ACAT member"
+  ],
+  "model_outputs": [
+    "GCN only",
+    "raw algorithms plus one GCN ensemble as an ACAT member",
+    "individual seed predictions as diagnostics"
+  ],
+  "evaluation": "Freeze ALL planned outputs before external scoring on labelled ordered TF-target pairs only; AUPR/AUROC; fixed labelled budgets and actual binary operating points",
+  "fixed_gcn_binary_threshold": 0.5,
+  "interpretation": "Primary 0.5/50% setting fixed before evaluation. Report all settings; any observed maximum across grid is post-hoc descriptive, not label-free model selection or independent validation. No defaults changed."
+}

@@ -1,0 +1,74 @@
+{
+  "graph": {
+    "index": 18,
+    "key": "c04_a60",
+    "score_cutoff": 0.4,
+    "agreement_percent": 60,
+    "edges": 78,
+    "required_votes": 17,
+    "filename": "graph_score_0.4_agreement_60.npz"
+  },
+  "status": "trained",
+  "protocol_sha256": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+  "config": {
+    "epochs": 300,
+    "hidden": 16,
+    "embedding_dim": 16,
+    "dropout": 0.01,
+    "lr": 0.01,
+    "weight_decay": 1e-08,
+    "feature_mode": "identity",
+    "keep_weights": false,
+    "normalization": "symmetric",
+    "decoder": "bilinear"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "positive_pair_ids_sha256": "97a7d5cf2d05bed8c35d1c3de66d07db963404b94c90741a62992db076c10988",
+  "positive_count": 78,
+  "negative_pool_count": 1506262,
+  "predictions": {
+    "gcn_c04_a60_seed0": {
+      "path": "experiments/ecoli_voting_gcn_2026-12/artifacts/gcn_c04_a60_seed0.npy",
+      "sha256": "fd2ea74eae0b0a79a500ee53c4a3710b4e8bfc5760254f769fd415006156503d",
+      "kind": "gcn_seed",
+      "graph_key": "c04_a60",
+      "seed": 0
+    },
+    "gcn_c04_a60_seed1": {
+      "path": "experiments/ecoli_voting_gcn_2026-12/artifacts/gcn_c04_a60_seed1.npy",
+      "sha256": "e2d207c112b7c86ccbca66d257897110fe672a1d84dc4d9c0c3f46d4ca5788e8",
+      "kind": "gcn_seed",
+      "graph_key": "c04_a60",
+      "seed": 1
+    },
+    "gcn_c04_a60_seed2": {
+      "path": "experiments/ecoli_voting_gcn_2026-12/artifacts/gcn_c04_a60_seed2.npy",
+      "sha256": "47942caa76ce3e75110a63e7796a8893b3440e32abb05c03c27cfd1da2cc9ec7",
+      "kind": "gcn_seed",
+      "graph_key": "c04_a60",
+      "seed": 2
+    },
+    "gcn_c04_a60": {
+      "path": "experiments/ecoli_voting_gcn_2026-12/artifacts/gcn_c04_a60.npy",
+      "sha256": "2e84f994bdb2b36edcb67f6809d87d016f2863658ea09d8ae0c983665f9a4b51",
+      "kind": "gcn",
+      "graph_key": "c04_a60"
+    },
+    "raw_plus_gcn_c04_a60": {
+      "path": "experiments/ecoli_voting_gcn_2026-12/artifacts/raw_plus_gcn_c04_a60.npy",
+      "sha256": "ffcb24f3255417b801f242229af3a86522dffa4b4ed79cad437904bd6de53281",
+      "kind": "raw_plus_gcn",
+      "graph_key": "c04_a60"
+    }
+  },
+  "constant_seed_predictions": [
+    false,
+    false,
+    false
+  ],
+  "seconds": 13.787528190761805
+}

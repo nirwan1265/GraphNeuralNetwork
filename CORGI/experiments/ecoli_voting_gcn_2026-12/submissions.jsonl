@@ -1,0 +1,4 @@
+{"stage": "prepare", "array": null, "job_id": "2329851", "dependency": null, "dependency_kind": "afterany", "cpus": 1, "memory": "4G", "time_limit_minutes": 20, "submitted_at": 1796443995.9026928}
+{"stage": "fit", "array": "0", "job_id": "2329852", "dependency": "2329851", "dependency_kind": "afterany", "cpus": 1, "memory": "4G", "time_limit_minutes": 20, "submitted_at": 1796443995.9371476}
+{"stage": "fit", "array": "1-48%8", "job_id": "2329853", "dependency": "2329852", "dependency_kind": "afterany", "cpus": 1, "memory": "4G", "time_limit_minutes": 20, "submitted_at": 1796443995.9705215}
+{"stage": "evaluate", "array": null, "job_id": "2329854", "dependency": "2329853", "dependency_kind": "afterany", "cpus": 1, "memory": "8G", "time_limit_minutes": 20, "submitted_at": 1796443995.996809}

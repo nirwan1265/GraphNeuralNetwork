@@ -1,0 +1,15 @@
+{
+  "graph": {
+    "index": 27,
+    "key": "c05_a80",
+    "score_cutoff": 0.5,
+    "agreement_percent": 80,
+    "edges": 0,
+    "required_votes": 23,
+    "filename": "graph_score_0.5_agreement_80.npz"
+  },
+  "status": "not_trainable_empty_graph",
+  "protocol_sha256": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+  "predictions": {},
+  "seconds": 0.011501545086503029
+}

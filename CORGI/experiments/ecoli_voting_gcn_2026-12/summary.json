@@ -1,0 +1,17 @@
+{
+  "dataset": "dream5_net3_ecoli",
+  "settings": 49,
+  "trained_settings": 44,
+  "empty_settings": 5,
+  "raw_acat_aupr": 0.1073317627287538,
+  "primary_graph": "c05_a50",
+  "gcn_beats_raw": 0,
+  "gcn_beats_vote_rank": 0,
+  "combined_beats_raw": 8,
+  "combined_beats_raw_plus_binary": 8,
+  "best_observed_gcn_graph": "c04_a30",
+  "best_observed_combination_graph": "c04_a30",
+  "best_raw_algorithm": "PORTIA",
+  "best_raw_algorithm_aupr": 0.12192559837177824,
+  "interpretation": "Grid maxima are post-hoc descriptive, not a gold-free selected configuration or confirmatory result."
+}

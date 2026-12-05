@@ -1,0 +1,47 @@
+{
+  "reason": "Cast unsigned scores to float64 before descending top-K sort; unsigned negation wraps around",
+  "changed_predictions": 49,
+  "changed_kinds": [
+    "binary_graph",
+    "vote_count"
+  ],
+  "unchanged_metrics": [
+    "aupr",
+    "auroc",
+    "scored_pairs",
+    "positives",
+    "selected_all_pairs",
+    "selected_labelled_pairs",
+    "selected_tp",
+    "selected_fp",
+    "selected_fn",
+    "selected_precision",
+    "selected_recall"
+  ],
+  "original_files_sha256": {
+    "binary_aupr_matrix.csv": "b49c484303bd6c7ea12837d29e0192395fe28f7b208c616c523f64185865cd91",
+    "raw_plus_binary_aupr_matrix.csv": "f3d7134e2dc85027470d8480840ae3e8bfa8c61aa46af38b6b9172538bdda8f2",
+    "individual_algorithms.csv": "4370da063d005dc1d8e42aa2904a7abcb489c3bf10479add13a35bf97911820e",
+    "raw_plus_gcn_aupr_matrix.csv": "5b472c7f3545d3123637d0023bb967389607c54529001aa91c92faa7cf4be716",
+    "edge_changes_vs_raw.csv": "ce7ece912cb17fa883940bdce3cfa9c61f504d5711e0bfa91362bb53f616ce80",
+    "results.csv": "d1c449b0c25ee1cfc95532f658b7da0448519916d2af26a0dbbbc840457e4e83",
+    "gcn_aupr_matrix.csv": "9492d3aff22277e2f29c3f25656b37995f0ee2c66e49d79b140da572749884f5",
+    "grid_comparison.csv": "f9e692617e963f7d01bd579929e32ecc20eca7b03a3553905a58d2bd55f9a541",
+    "summary.json": "7d285b5af96e2fc11a36bf449deb15fbd6f4e80ff709ee9e3ddbe36145a56796"
+  },
+  "corrected_files_sha256": {
+    "binary_aupr_matrix.csv": "b49c484303bd6c7ea12837d29e0192395fe28f7b208c616c523f64185865cd91",
+    "raw_plus_binary_aupr_matrix.csv": "f3d7134e2dc85027470d8480840ae3e8bfa8c61aa46af38b6b9172538bdda8f2",
+    "individual_algorithms.csv": "4370da063d005dc1d8e42aa2904a7abcb489c3bf10479add13a35bf97911820e",
+    "raw_plus_gcn_aupr_matrix.csv": "5b472c7f3545d3123637d0023bb967389607c54529001aa91c92faa7cf4be716",
+    "edge_changes_vs_raw.csv": "ce7ece912cb17fa883940bdce3cfa9c61f504d5711e0bfa91362bb53f616ce80",
+    "results.csv": "9c11c40c8ab826cbf81758d1f631d8e32595b7cfd2ff608359fd3f37334d43cf",
+    "gcn_aupr_matrix.csv": "9492d3aff22277e2f29c3f25656b37995f0ee2c66e49d79b140da572749884f5",
+    "grid_comparison.csv": "f9e692617e963f7d01bd579929e32ecc20eca7b03a3553905a58d2bd55f9a541",
+    "summary.json": "7d285b5af96e2fc11a36bf449deb15fbd6f4e80ff709ee9e3ddbe36145a56796"
+  },
+  "original_protocol_sha256": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+  "original_prediction_seal_sha256": "6c07ae01139ad9426987061222e1e62f23ffbe041135db5515c75d5c00c7ee3d",
+  "correction_script_sha256": "cf869a2cd90991be072abebe8317f6284b6510f9557720b69432b3b82d8bedb8",
+  "training_or_tuning_changes": false
+}
