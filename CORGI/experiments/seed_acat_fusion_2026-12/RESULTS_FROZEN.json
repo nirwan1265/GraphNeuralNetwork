@@ -1,0 +1,8 @@
+{
+  "predictions_seal_sha256": "658c42e8cc7ef07de650f21025b6c3e206157ad4a680a2c1faa08059601cc7ee",
+  "files_sha256": {
+    "changes_vs_raw.csv": "7cd4a191bf75973bcc44b00eea88e718e746e4cf5d079113375ac2c7dc98fbc6",
+    "comparisons.csv": "5a521e3c861135454588aa7375e88a4d49c03b594e635c5948808a4c72ff047f",
+    "results.csv": "a7bca1b9623f4747f920d4d347f5266d8d03d7effd0c5ac23bad6abda6de4fcb"
+  }
+}
