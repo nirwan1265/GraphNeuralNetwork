@@ -1,0 +1,9 @@
+prediction,kind,graph_key,budget,true_gained,true_lost,false_added,false_removed
+gcn,gcn,c04_a30,100,40,70,47,17
+gcn,gcn,c04_a30,500,85,236,216,65
+gcn,gcn,c04_a30,1000,46,250,362,158
+gcn,gcn,c04_a30,2000,29,439,944,534
+raw_plus_gcn,raw_plus_gcn,c04_a30,100,2,2,1,1
+raw_plus_gcn,raw_plus_gcn,c04_a30,500,14,18,10,6
+raw_plus_gcn,raw_plus_gcn,c04_a30,1000,6,11,20,15
+raw_plus_gcn,raw_plus_gcn,c04_a30,2000,1,14,38,25

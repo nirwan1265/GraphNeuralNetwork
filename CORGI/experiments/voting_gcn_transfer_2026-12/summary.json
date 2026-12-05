@@ -1,0 +1,22 @@
+{
+  "dataset": "dream5_net1_insilico",
+  "status": "trained",
+  "cutoff": 0.4,
+  "agreement_percent": 30,
+  "members": 28,
+  "scored_pairs": 278392,
+  "positives": 4012,
+  "raw_acat_aupr": 0.27533432508655753,
+  "original_29_acat_aupr": 0.27508316778607034,
+  "binary_aupr": 0.10616055092941361,
+  "vote_raw_tiebreak_aupr": 0.26765014531453024,
+  "raw_plus_binary_aupr": 0.2754111838110134,
+  "best_individual_algorithm": "PORTIA",
+  "best_individual_aupr": 0.37155767975727444,
+  "interpretation": "One fixed transfer from E. coli; this benchmark has been examined before. No retuning or statistical significance claim.",
+  "gcn_aupr": 0.09106148015259588,
+  "combined_aupr": 0.27329734152328256,
+  "combined_minus_raw": -0.0020369835632749744,
+  "primary_pass": false,
+  "beats_original_29": false
+}

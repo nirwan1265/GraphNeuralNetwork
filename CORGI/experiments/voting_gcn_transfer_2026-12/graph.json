@@ -1,0 +1,127 @@
+{
+  "edges": 756,
+  "required_votes": 9,
+  "genes_with_incident_edge": 641,
+  "TFs_with_outgoing": 135,
+  "per_method": [
+    {
+      "algorithm": "ANOVA",
+      "edges": 1113
+    },
+    {
+      "algorithm": "ARACNE",
+      "edges": 34
+    },
+    {
+      "algorithm": "BC3NET",
+      "edges": 378
+    },
+    {
+      "algorithm": "C3NET",
+      "edges": 31
+    },
+    {
+      "algorithm": "CLR",
+      "edges": 115
+    },
+    {
+      "algorithm": "CMI2NI",
+      "edges": 388
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "edges": 615
+    },
+    {
+      "algorithm": "GENENET",
+      "edges": 284
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "edges": 652
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "edges": 633
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "edges": 382
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "edges": 4387
+    },
+    {
+      "algorithm": "KBOOST",
+      "edges": 9
+    },
+    {
+      "algorithm": "LEAP",
+      "edges": 4266
+    },
+    {
+      "algorithm": "MRNET",
+      "edges": 31
+    },
+    {
+      "algorithm": "MRNETB",
+      "edges": 34
+    },
+    {
+      "algorithm": "NARROMI",
+      "edges": 8
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "edges": 1697
+    },
+    {
+      "algorithm": "PCACMI",
+      "edges": 384
+    },
+    {
+      "algorithm": "PEARSON",
+      "edges": 5074
+    },
+    {
+      "algorithm": "PIDC",
+      "edges": 190724
+    },
+    {
+      "algorithm": "PLSNET",
+      "edges": 83
+    },
+    {
+      "algorithm": "PORTIA",
+      "edges": 39
+    },
+    {
+      "algorithm": "PPCOR",
+      "edges": 7624
+    },
+    {
+      "algorithm": "PUC",
+      "edges": 38922
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "edges": 816
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "edges": 2115
+    },
+    {
+      "algorithm": "WGCNA",
+      "edges": 905
+    }
+  ],
+  "positive_ids_sha256": "6d57c281b0d0f3165623feadaf2ad1a417ce8371bb0a6cb42ef6667d91adf653",
+  "original_29_baseline_check": {
+    "max_absolute_difference": 0.0,
+    "rtol": 1e-13,
+    "atol": 1e-13,
+    "baseline_source": "original frozen WP2 scores"
+  }
+}
