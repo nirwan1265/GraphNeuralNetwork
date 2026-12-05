@@ -1,5 +1,19 @@
 # Current recommendation and saved experiment index — 2026-12-05
 
+
+## Filtered raw ACAT follow-up
+
+The fixed data-type filter has now been evaluated on all 13 development
+benchmarks. AUPR improves on 8/13 and decreases on 5/13; the rank sum using the
+unchanged original reference set improves from 54 to 51. Filtered raw ACAT ranks
+first in the separate eligible-method leaderboard. These are modest mixed gains,
+not a win on every dataset or an untouched validation set.
+
+[Full results](FILTERED_ACAT_RESULTS_2026-12.md) and
+[frozen protocol](../experiments/filtered_acat_2026-12/README.md) are saved.
+The historical GCN configurations below were not retrained or substituted into
+this comparison. Package model defaults are unchanged.
+
 ## Decision
 
 For a general expression-only pipeline, keep **raw equal-weight ACAT** as the

@@ -226,6 +226,12 @@ def main():
         block = document.replace('# GCN + ACAT benchmark results', '## Benchmark results', 1)
         block = block.replace('../experiments/', link_prefix)
         path.write_text(text[:start] + block + '\n' + text[end:])
+    # Preserve the newer filtered comparison when regenerating historical tables.
+    filtered = root / 'experiments/filtered_acat_2026-12'
+    if (filtered / 'evaluation.json').exists():
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, str(filtered / 'report.py')], check=True)
     print(json.dumps({'datasets': 18, 'model13_competitors': len(model13),
                       'model13_top5': model13[:5],
                       'model13_ensembles': [r for r in model13 if r['method'] in ('GCN + ACAT', 'Raw ACAT')]}, indent=2))

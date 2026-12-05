@@ -1,0 +1,23 @@
+{
+  "prediction_job": 2345918,
+  "scoring_and_tests_job": 2345968,
+  "prediction_elapsed_seconds": 69,
+  "scoring_and_tests_elapsed_seconds": 93,
+  "tests_passed": 148,
+  "tests_skipped": 1,
+  "source_and_prediction_hashes_verified": true,
+  "independent_primary_ranks_verified": true,
+  "independent_fixed_reference_sums_verified": true,
+  "historical_and_updated_document_regeneration_identical": true,
+  "new_result_files_sha256": {
+    "fixed_reference_rank_sums.csv": "19346d15e9f0b8517ec36f1f54d6ead0dfe4244b3b4bfffcc8727693e5a3c0ba",
+    "comparison.csv": "65a3c5d56445a1923534e6c62d597d82e7c568cc65f7817c873aed459ade42b3",
+    "edge_changes.csv": "96b8caefaaf35bfceb7804677a94a60eba91f4a92c871892f4110ea53ae7a7e9",
+    "primary_rank_sums.csv": "ccb9aa9079b1ef7ee29fdeef7a5c0a5f3d386517d92d6ad4f5a1bca4736cfa56",
+    "fixed_reference_ranks.csv": "487ebc5880e2a1ffd85210b70dcd450deef4d5f2501878a88f67bbab2f79eb5e",
+    "original_individuals_ranks.csv": "10c5271ff972c7a4607300795390d5c7b81ce35d246d224b45a9a24c70dba327",
+    "original_individuals_rank_sums.csv": "91cc2a35f42f18c84dcaf81db25c0a74d2ae58a87a0df96995cee5f36955a7f9",
+    "results.csv": "af01ea8289468744ec5129654b81754b26b7ad6fb70f8da69546ef70c5e5b7f8",
+    "primary_ranks.csv": "9a549653c86c794011f3127124813652d3985f0eb5aee0dbfe1242b50fc7e80d"
+  }
+}

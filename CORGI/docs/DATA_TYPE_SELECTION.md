@@ -84,12 +84,18 @@ for a clean filtered raw-ACAT comparison.
 
 ## Benchmark provenance
 
-Published result tables and frozen predictions are unchanged. Their algorithm
-counts and AUPRs describe the previous selection policy, including legacy LEAP
-outputs. This update is an input-compatibility correction, not evidence of an
-AUPR improvement. A new comparison must freeze the filtered predictions before
-separate biological scoring; selection must not depend on those scores.
+Original benchmark tables and frozen predictions remain preserved. The filtered
+raw-ACAT comparison has now been run once on all 13 development datasets using
+the fixed policy above. All new predictions were frozen before separate gold
+scoring; no member selection or tuning used those scores.
 
-The [selection audit](../experiments/data_type_selection_2026-12/README.md)
+See the [full filtered ACAT results](FILTERED_ACAT_RESULTS_2026-12.md) and
+[protocol, hashes and member lists](../experiments/filtered_acat_2026-12/README.md).
+AUPR improved on 8/13 datasets and decreased on 5/13. With the original reference
+set held fixed, raw ACAT's rank sum improved from 54 to 51.
+
+The earlier [selection audit](../experiments/data_type_selection_2026-12/README.md)
 reads only dataset metadata and cached-file names/contracts, never gold standards
-or performance tables.
+or performance tables. Its inventory counts precede GCN-coverage matching; the
+new comparison deliberately keeps the original matched benchmark member sets
+before applying the filter.
