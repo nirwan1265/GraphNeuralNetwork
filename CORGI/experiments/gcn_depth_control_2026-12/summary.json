@@ -1,0 +1,57 @@
+{
+  "comparisons": [
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "gcn",
+      "aupr_2": 0.06335863310553617,
+      "aupr_3": 0.07010620274929555,
+      "aupr_delta": -0.006747569643759374,
+      "fp1000_2": 847,
+      "fp1000_3": 853,
+      "fp1000_delta": -6,
+      "tp1000_2": 153,
+      "tp1000_3": 147,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net3_ecoli",
+      "family": "combined",
+      "aupr_2": 0.10959559516808033,
+      "aupr_3": 0.11168258732158795,
+      "aupr_delta": -0.002086992153507619,
+      "fp1000_2": 728,
+      "fp1000_3": 729,
+      "fp1000_delta": -1,
+      "tp1000_2": 272,
+      "tp1000_3": 271,
+      "raw_acat_aupr": 0.1073317627287538
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "gcn",
+      "aupr_2": 0.1088419473483985,
+      "aupr_3": 0.09106148015259588,
+      "aupr_delta": 0.01778046719580262,
+      "fp1000_2": 455,
+      "fp1000_3": 537,
+      "fp1000_delta": -82,
+      "tp1000_2": 545,
+      "tp1000_3": 463,
+      "raw_acat_aupr": 0.27533432508655753
+    },
+    {
+      "dataset": "dream5_net1_insilico",
+      "family": "combined",
+      "aupr_2": 0.2737257292022569,
+      "aupr_3": 0.27329734152328256,
+      "aupr_delta": 0.00042838767897435126,
+      "fp1000_2": 337,
+      "fp1000_3": 338,
+      "fp1000_delta": -1,
+      "tp1000_2": 663,
+      "tp1000_3": 662,
+      "raw_acat_aupr": 0.27533432508655753
+    }
+  ],
+  "interpretation": "Single fixed paired control; no gold used in training or tuning; all three seeds averaged; no defaults changed"
+}
