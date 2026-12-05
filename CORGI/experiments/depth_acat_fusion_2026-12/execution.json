@@ -1,0 +1,11 @@
+{
+  "job": 2339308,
+  "cpus": 1,
+  "memory": "8G",
+  "time_limit_minutes": 10,
+  "stages": [
+    "package_tests",
+    "verify_and_freeze_both_combinations_both_datasets",
+    "external_score"
+  ]
+}

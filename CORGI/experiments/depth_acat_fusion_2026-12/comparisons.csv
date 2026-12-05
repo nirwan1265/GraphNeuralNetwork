@@ -1,0 +1,5 @@
+dataset,prediction,aupr,raw_aupr,aupr_delta,tp_delta_100,fp_delta_100,tp_delta_500,fp_delta_500,tp_delta_1000,fp_delta_1000,tp_delta_2000,fp_delta_2000
+dream5_net3_ecoli,acat_plus_depth_average,0.10814347658198063,0.1073317627287538,0.0008117138532268281,6,-6,1,-1,0,0,1,-1
+dream5_net3_ecoli,acat_plus_depth_vote,0.10815921563135014,0.1073317627287538,0.0008274529025963373,6,-6,1,-1,0,0,1,-1
+dream5_net1_insilico,acat_plus_depth_average,0.2748595627785455,0.27533432508655753,-0.00047476230801202224,1,-1,-3,3,-2,2,-5,5
+dream5_net1_insilico,acat_plus_depth_vote,0.27487626394334996,0.27533432508655753,-0.0004580611432075665,1,-1,-2,2,-3,3,-6,6

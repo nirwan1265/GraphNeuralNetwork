@@ -1,0 +1,161 @@
+{
+  "input": {
+    "seal": "6c07ae01139ad9426987061222e1e62f23ffbe041135db5515c75d5c00c7ee3d",
+    "protocol": "e81631e35c061ef441eed74333166b900d080b1cede1952a63875a898b111146",
+    "fit": "ee971bf49d1ae7086b4419fe13e32856470a0224d6fcdd9328607a5c523a8d20",
+    "graph": "ee983f0bb1952de318218125694268c75f0367e6746aa3c8fc08a6637fed23ae",
+    "pairs": "b7bb09f8a3e8d07eb8061c9a3c48d9de7cdc63feed709be3d925d8cbb5c423c8",
+    "predictions": {
+      "raw_acat": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+      "gcn": "475c411d941ff5ae3c8cc915bbe9ac5dc244ca33c1b8fffd8eb5ff2abfae057e",
+      "raw_plus_gcn": "52a261eceb5958623e6c4fa4382c960d2a83f75d02f6ec0ab19292f4c3a37175",
+      "vote_count": "dd7a94ececc71c1a536fc3bd1f8b0482ed2c05bb7933f812e3f061478163b67a"
+    }
+  },
+  "raw_members": {
+    "ANOVA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__ANOVA.npy",
+      "sha256": "3b2ebf7fa9068dc760bbc6345a6b2992b9e875e6de6b1b25b9944eeb90958896"
+    },
+    "ARACNE": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__ARACNE.npy",
+      "sha256": "bb842a504664d904b767157e07d00ea8541d9ca56e003db4ccd0a08f2dd05bb2"
+    },
+    "BC3NET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__BC3NET.npy",
+      "sha256": "9bf9b35d992ed0015f4a0a982cea02fa9471d28a98a64dd28c79b5a01eb5e53a"
+    },
+    "C3NET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__C3NET.npy",
+      "sha256": "32bb93ea999974b2d951deeae618bec6afde9ea7eec0e66da2a95b55f1b11bab"
+    },
+    "CLR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__CLR.npy",
+      "sha256": "19ef6b65113fcd87202679f09e950628f7c4fbb2c9ab8aacb3601d50fb59a448"
+    },
+    "CMI2NI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__CMI2NI.npy",
+      "sha256": "b9851a3137b4ef1ff27ccca636b03faa60777fa700b5fa9ee31a1130b2595efd"
+    },
+    "ELASTICNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__ELASTICNET.npy",
+      "sha256": "b754d06db0230c5261ee8cf6c29e056c259d520e691fcebd9a3033b3360f3f49"
+    },
+    "GENENET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__GENENET.npy",
+      "sha256": "ceef4d24a3692ad2bfef8e450ada944e254e8b2aff6df9a5fc9e45cf4bcd7091"
+    },
+    "GENIE3_ET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__GENIE3_ET.npy",
+      "sha256": "4d86ace02028b18cfe3e62f06cb6de027c4b39ad1b6fa440f62cff027044448c"
+    },
+    "GENIE3_RF": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__GENIE3_RF.npy",
+      "sha256": "1e95b7062c38639f3b00470751c647fc8361e133febae34a9dafe9f46fcad77d"
+    },
+    "GRNBOOST2": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__GRNBOOST2.npy",
+      "sha256": "e40fdf68c6e316beaf84c09fe66f6b923a97a15003b7ea546a98c6ec8705d9ee"
+    },
+    "INFERELATOR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__INFERELATOR.npy",
+      "sha256": "33e74aee65aa089448a5925938ddee62432a54da6b5579f65b29227d4c6d9bd8"
+    },
+    "KBOOST": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__KBOOST.npy",
+      "sha256": "b6cf8dbd16477282b6f6d105b95e5bdac47a0b6e9bdf3318d83236672b7d10c0"
+    },
+    "LEAP": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__LEAP.npy",
+      "sha256": "81ea93740526c8d1e437c11d0215bc223d73eb49df98a536770568d55a851796"
+    },
+    "MRNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__MRNET.npy",
+      "sha256": "67509740582ef96546c7f1d53a0fb97e7c3697a305495d151c92fb9a911b22e0"
+    },
+    "MRNETB": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__MRNETB.npy",
+      "sha256": "878fd6cb517a7eb7b19faf38fe43dc99f0c826593873579180a357b82decd88f"
+    },
+    "NARROMI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__NARROMI.npy",
+      "sha256": "921eb471f225a4661b192d4e0f2787ccaaec669eb8098be5362b619eb9c0a516"
+    },
+    "NONLINEARODES": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__NONLINEARODES.npy",
+      "sha256": "5714a8fcd25c2e8cac0a3304bb1d07d6adcddf2543742215b6246ae839361d5f"
+    },
+    "PCACMI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PCACMI.npy",
+      "sha256": "97eec96f5ed48f356ab37051c22ba134ac4c5989b2a7e562ded2ac0a358cc19c"
+    },
+    "PEARSON": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PEARSON.npy",
+      "sha256": "00a10c49035b1fa5926bf45fc979466d557b795a5c05ca098f9ac47816f2035b"
+    },
+    "PIDC": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PIDC.npy",
+      "sha256": "e831f4e249d48f1296416b821ac0e345184ca8aeb497ce7c55637f9362175767"
+    },
+    "PLSNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PLSNET.npy",
+      "sha256": "3d43c7788104c069cb06e76c143a582d4c224bb87041c6b99abe7727e8b0606b"
+    },
+    "PORTIA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PORTIA.npy",
+      "sha256": "da88b1c2167897d3733ff07022eabc518918e36fa3de114a9f6f1df5fd9337e6"
+    },
+    "PPCOR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PPCOR.npy",
+      "sha256": "b14b0654ebdba370919917a1e874501eac10a371108e6b8e2facd7bff6297654"
+    },
+    "PUC": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__PUC.npy",
+      "sha256": "cbe79b0d06810ccb0ff6f9d674014a5af4e8f364627783da6d30d77989bbe887"
+    },
+    "RTPSTAR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__RTPSTAR.npy",
+      "sha256": "36ac6281ff25e0ff5f6e56b7a791289213decb707d3295fa04c3531d54b7532c"
+    },
+    "TIGRESS_LITE": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__TIGRESS_LITE.npy",
+      "sha256": "0ae39777793336a563609c3d38d6e1f2a141a62abfcf608a8ce27bde1ad2a38c"
+    },
+    "WGCNA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net3_ecoli/predictions/raw__WGCNA.npy",
+      "sha256": "01208e1e491c406d0203601e5bc2245a3a5a22b0db22494ef41e5053778d049e"
+    }
+  },
+  "extra_members": {
+    "acat_plus_depth_average": {
+      "path": "experiments/depth_ensemble_2026-12/artifacts/dream5_net3_ecoli/mean_rank012.npy",
+      "sha256": "1c79f9f8e8d657fe6cc11a9ce0d88b1ce22b9ba3040f1804f3e1bcc185bd1d03"
+    },
+    "acat_plus_depth_vote": {
+      "path": "experiments/depth_ensemble_2026-12/artifacts/dream5_net3_ecoli/vote_rank012.npy",
+      "sha256": "d42bc4f84916ee61f66c7682988d1f10a13da28ea79f3492d9fe991d3e4a3f33"
+    }
+  },
+  "predictions": {
+    "raw_acat": {
+      "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net3_ecoli/raw_acat.npy",
+      "sha256": "7af992e66656fa8eb205e646a7ec4831cec9474b4a951e0099be17ab0aaebaff",
+      "kind": "raw_acat"
+    },
+    "acat_plus_depth_average": {
+      "path": "experiments/depth_acat_fusion_2026-12/artifacts/dream5_net3_ecoli/acat_plus_depth_average.npy",
+      "sha256": "804f1e8194375a75dbc68d78b927890aa15859943e10e1506fa19e854ff23b2e"
+    },
+    "acat_plus_depth_vote": {
+      "path": "experiments/depth_acat_fusion_2026-12/artifacts/dream5_net3_ecoli/acat_plus_depth_vote.npy",
+      "sha256": "a2142a3922715ab5443577e217d86ec007d79573f3f9c873bc7152614c6a1e81"
+    }
+  },
+  "baseline_max_abs_error": 0.0,
+  "frozen_single_depth_fusion_max_abs_errors": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0
+  }
+}

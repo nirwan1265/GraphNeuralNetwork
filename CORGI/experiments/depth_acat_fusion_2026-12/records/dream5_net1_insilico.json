@@ -1,0 +1,160 @@
+{
+  "input": {
+    "seal": "44f786c05a33c330f735015af041e8ae74d0061096de6e915c3b98312204b46d",
+    "protocol": "5ec972d85e498b6772fbd205eb121bf65f686a5ef273dc584001fc99c582f0de",
+    "graph": "f84cb1d1bdc7f441802ffc2e211ba8fcf029cb00476fb1d923d9fec2290caf44",
+    "pairs": "190032dc80c84e94eb6a82e111c8cce37217989896c066c86f9b463078496219",
+    "predictions": {
+      "raw_acat": "2764f68d6fcdc0eb281cb40217f8c4cd6c0e2ed06f92527bba462acd6f51f529",
+      "gcn": "be52ebc85dc647b42d0894637e0402ac95efb7e935af0494d10f6ef450d05e09",
+      "raw_plus_gcn": "f8ad7812527832a5be626f80a9c60dbd1716f8a7fc3a4cc91add366f9c218ca4",
+      "vote_count": "84739f2f1433d07e62c5f35c68cd1d0fd010f3463341a967ca44ab9a27bb20b7"
+    }
+  },
+  "raw_members": {
+    "ANOVA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__ANOVA.npy",
+      "sha256": "d739a5b8667018b543278c61dec0a7c981256f2dc08e0c0e746c3c31be676d21"
+    },
+    "ARACNE": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__ARACNE.npy",
+      "sha256": "f6cc6b08f57de9d23cd860ad006b50e04e91164a5dffcfd0754a127661d2333e"
+    },
+    "BC3NET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__BC3NET.npy",
+      "sha256": "3da13bb54b38f0f6651925a12bc6406f26700dc1d8818ac0673e3944c6f26330"
+    },
+    "C3NET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__C3NET.npy",
+      "sha256": "cd5bfbc3b4cf8c79235a46783b3a14d88943aacef548278d703042040b248eef"
+    },
+    "CLR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__CLR.npy",
+      "sha256": "5438ebec920fca1dfc58cdec48f244f7bf6de50e9d326351c5e6e2d7479e987c"
+    },
+    "CMI2NI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__CMI2NI.npy",
+      "sha256": "e176cba915274d3b19a351d57d01f08bcd8a315499ef9eb46504f10f5d28cc1a"
+    },
+    "ELASTICNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__ELASTICNET.npy",
+      "sha256": "3188fc7217ba1ecdd04cd6fac227c572176f917db75ba0cbd6ea070057b0c182"
+    },
+    "GENENET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__GENENET.npy",
+      "sha256": "6748c5b3f181a808f748ac26447fb0bae1c3e16da7fb75ee4940ba932896a187"
+    },
+    "GENIE3_ET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__GENIE3_ET.npy",
+      "sha256": "3272d982c65e9943234046dac9d3c6d42e3d901e9b8cee2667ad2e03d1dfefb1"
+    },
+    "GENIE3_RF": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__GENIE3_RF.npy",
+      "sha256": "6bf71dbecf2c5b1ec8d8b846424efc0376288a5b5ca62d5323d236a89b9d47a4"
+    },
+    "GRNBOOST2": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__GRNBOOST2.npy",
+      "sha256": "12252ac3f666860ac6bb5263e0ae30eaa11e955401690cc2debbd4b74c002940"
+    },
+    "INFERELATOR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__INFERELATOR.npy",
+      "sha256": "745e22d854bf0d33e9a11d32c24645e2db2a348d7636595a4a90a58811e5aefa"
+    },
+    "KBOOST": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__KBOOST.npy",
+      "sha256": "8074bcb0efb436710fcd44b307ca55d8e3cb64bcfacd41eee2232942cf1e4b0e"
+    },
+    "LEAP": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__LEAP.npy",
+      "sha256": "4b48c725f210dc707e794b84608802ee9eedc006b7b0b2884e44b9653ec9291c"
+    },
+    "MRNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__MRNET.npy",
+      "sha256": "e98dbcb5db8670370c05a3673128fb0c6163b74f6980872f289dcb4df07d010a"
+    },
+    "MRNETB": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__MRNETB.npy",
+      "sha256": "19eb8b52bb08881ee783040515216d43c55383107403bada4a0b1d64dd46e148"
+    },
+    "NARROMI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__NARROMI.npy",
+      "sha256": "4864a52805c852cb68d9caa2fe14c20b126ac8570fea617805847254544e5e59"
+    },
+    "NONLINEARODES": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__NONLINEARODES.npy",
+      "sha256": "35e2d4e342c93d077da2a6cd921e782b2491c7eb4320698b7260324417d548ed"
+    },
+    "PCACMI": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PCACMI.npy",
+      "sha256": "c9ecd62683eb3e6dc2e46481c1ef07fb56d769d2d622002251157b90cb0a45a0"
+    },
+    "PEARSON": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PEARSON.npy",
+      "sha256": "f234655740565ef612a0fab71dc0ea64784bc23bba29d96310b08c560fe1a8be"
+    },
+    "PIDC": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PIDC.npy",
+      "sha256": "1c1abc7abf8c1bdde7e5f80dea2a7753cd5e4bbb6e593cf397d95fb4427539b6"
+    },
+    "PLSNET": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PLSNET.npy",
+      "sha256": "dfc63abd6deebf3ea45bb16cc410ae9eea124278b07d719167a718decf6c0e7e"
+    },
+    "PORTIA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PORTIA.npy",
+      "sha256": "f0d3be90a9d76f0aeac7418d9f61d20cb2d0aefe4525cf5051efee6699538130"
+    },
+    "PPCOR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PPCOR.npy",
+      "sha256": "bfde69794517e6b05c2b3e5d14a639409b877c68a73cbff12f24e665bc8873dc"
+    },
+    "PUC": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__PUC.npy",
+      "sha256": "a34219e5619fc7e8c3d2ae44d3e120026d3f48bd8b97ab0784827be81318bb3d"
+    },
+    "RTPSTAR": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__RTPSTAR.npy",
+      "sha256": "fc644f3e3ad52a8948fff8f60b7f02c8e0f72751fa5fd69d3ca2902579927f62"
+    },
+    "TIGRESS_LITE": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__TIGRESS_LITE.npy",
+      "sha256": "f75e35b151ac8f7aacd53e73ae01867e00223a11371b6138a33e1c38dbc6419e"
+    },
+    "WGCNA": {
+      "path": "experiments/gcn_features_2026-12/artifacts/dream5_net1_insilico/predictions/raw__WGCNA.npy",
+      "sha256": "0a816e06a1cf4a2fef372fcc4785f717083fdac61d62f53d13da2a6e8f1a39c5"
+    }
+  },
+  "extra_members": {
+    "acat_plus_depth_average": {
+      "path": "experiments/depth_ensemble_2026-12/artifacts/dream5_net1_insilico/mean_rank012.npy",
+      "sha256": "f4d5fb0024640e84941e8e6ca196a86197478b297773186f356de2ef5a0e440c"
+    },
+    "acat_plus_depth_vote": {
+      "path": "experiments/depth_ensemble_2026-12/artifacts/dream5_net1_insilico/vote_rank012.npy",
+      "sha256": "53731d1063847626f96cebab7f4c22c97d8295cef470a773f2d972bee9776314"
+    }
+  },
+  "predictions": {
+    "raw_acat": {
+      "path": "experiments/gcn_depth_control_2026-12/artifacts/dream5_net1_insilico/raw_acat.npy",
+      "sha256": "2764f68d6fcdc0eb281cb40217f8c4cd6c0e2ed06f92527bba462acd6f51f529",
+      "kind": "raw_acat"
+    },
+    "acat_plus_depth_average": {
+      "path": "experiments/depth_acat_fusion_2026-12/artifacts/dream5_net1_insilico/acat_plus_depth_average.npy",
+      "sha256": "a41907515ab7c3f4504642d5352c327aaebe57860466204230511520b752c9e1"
+    },
+    "acat_plus_depth_vote": {
+      "path": "experiments/depth_acat_fusion_2026-12/artifacts/dream5_net1_insilico/acat_plus_depth_vote.npy",
+      "sha256": "f12a6881d21378576c0b319df4f1bfad39412d9c90e3e42d724ef3f595705dd5"
+    }
+  },
+  "baseline_max_abs_error": 0.0,
+  "frozen_single_depth_fusion_max_abs_errors": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0
+  }
+}
