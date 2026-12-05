@@ -2,25 +2,13 @@
 
 Updated December 5, 2026.
 
-We used graph convolutional networks (GCNs) to reconstruct algorithm-derived gene networks, then combined the GCN and raw algorithm scores with ACAT. Training used algorithm predictions, not known regulatory edges. The tables summarize saved benchmark scores; no models were retrained.
+We used GCNs to reconstruct algorithm-derived gene networks and ACAT to combine the raw and reconstructed scores. GCN training used algorithm predictions, not known regulatory edges. These are saved results; no models were retrained for this summary.
 
-AUPR is average precision (higher is better). **Our rank** compares one GCN + ACAT model with the individual algorithms in that experiment, excluding other ensemble variants. Thus 3/29 means third among 28 individual algorithms plus our model. Counts vary with data type and available outputs; 40 competitors means 39 algorithms plus our model, not 40 input algorithms.
+## Per-algorithm GCN + ACAT — 13 datasets
 
-## Current voting-graph GCN + ACAT
+This workflow was tested on **five DREAM4 multifactorial networks, five DREAM4 10-gene time-series networks, and all three DREAM5 networks**. Each algorithm has its own GCN reconstruction; ACAT combines the raw and reconstructed scores. These rows use the saved per-algorithm reference configuration throughout, including DREAM5.
 
-Both runs use the same 28 algorithms, a 0.4 normalized-score cutoff, 30% algorithm agreement (9/28), three GCN layers, and averaged predictions from seeds 0/1/2. ACAT combines the 28 raw outputs and the one averaged GCN output. This setting was identified in the E. coli exploratory grid and transferred unchanged to simulated data; the E. coli result is not an independently validated configuration.
-
-| Dataset | Individual algorithms | Raw ACAT | GCN + ACAT | Best individual (AUPR) | Our rank |
-|---|---:|---:|---:|---|---:|
-| DREAM5 E. coli | 28 | 0.1073 | 0.1117 | PORTIA: 0.1219 | 3/29 |
-| DREAM5 simulated | 28 | 0.2753 | 0.2733 | PORTIA: 0.3716 | 6/29 |
-| DREAM5 yeast | 26 (raw benchmark) | 0.0253 | Not tested | PORTIA: 0.0294 | — |
-
-DREAM5 scores use explicitly labelled directed TF→target pairs; unlabelled pairs are excluded. GLASSO was only a simulated-data reference and is excluded from this matched 28-member comparison.
-
-## Earlier per-algorithm GCN + ACAT
-
-These are saved earlier configurations, not tests of the current voting-graph model. The later multifactorial consensus-GCN pilot is a separate experiment ([results](../experiments/consensus_acat_pilot_2026-12/README.md)).
+AUPR is average precision (higher is better). **Our rank** compares this GCN + ACAT workflow against the individual algorithms available for that dataset. For example, 4/40 means fourth among 39 individual algorithms plus our model; it does not mean 40 input algorithms.
 
 | Dataset | Individual algorithms | Raw ACAT | GCN + ACAT | Best individual (AUPR) | Our rank |
 |---|---:|---:|---:|---|---:|
@@ -34,11 +22,54 @@ These are saved earlier configurations, not tests of the current voting-graph mo
 | DREAM4 time series 10 — 3 | 38 | 0.5658 | 0.5818 | SCANBMA: 0.7827 | 9/39 |
 | DREAM4 time series 10 — 4 | 38 | 0.5118 | 0.4686 | SCANBMA: 0.7063 | 21/39 |
 | DREAM4 time series 10 — 5 | 39 | 0.8424 | 0.8446 | SWING: 0.8808 | 2/40 |
+| DREAM5 simulated | 29 | 0.2751 | 0.2635 | PORTIA: 0.3716 | 7/30 |
+| DREAM5 E. coli | 28 | 0.1073 | 0.0961 | PORTIA: 0.1219 | 6/29 |
 | DREAM5 yeast | 26 | 0.0253 | 0.0242 | PORTIA: 0.0294 | 4/27 |
 
-## Historical joint GCN + ACAT — tuning set
+DREAM4 uses undirected gene pairs. DREAM5 uses explicitly labelled directed TF→target pairs; unlabelled pairs are excluded. These benchmarks have been examined during development.
 
-These five 100-gene time-series networks were used for historical GCN tuning. They are not an independent test. These rows retain their original benchmark member sets. DREAM4 scores use undirected gene pairs.
+## Summed ranks — all 13 datasets
+
+**Rank sum = rank on dataset 1 + rank on dataset 2 + … + rank on dataset 13. Lower is better.** This table includes GCN + ACAT, raw ACAT and the 26 individual algorithms with results on every one of the 13 datasets (28 competitors). Each dataset is ranked against that same set before summing, so these ranks can differ from the full per-dataset comparisons above. Time-series-only algorithms do not have results on all 13 and are excluded from this sum.
+
+Every dataset contributes once. Exact AUPR ties split the occupied ranks; tied rank sums share the same integer position. No mean-rank column or per-dataset model switching is used.
+
+| Position | Method | Datasets | Rank sum |
+|---:|---|---:|---:|
+| 1 | Raw ACAT | 13 | 54 |
+| 2 | GENIE3_RF | 13 | 62 |
+| 3 | GRNBOOST2 | 13 | 73 |
+| 4 | GENIE3_ET | 13 | 94 |
+| 5 | GCN + ACAT | 13 | 95 |
+| 6 | TIGRESS_LITE | 13 | 115 |
+| 7 | INFERELATOR | 13 | 151 |
+| 8 | ANOVA | 13 | 153 |
+| 9 | KBOOST | 13 | 159 |
+| 10 | PEARSON | 13 | 169 |
+| 11 | GENENET | 13 | 170 |
+| 12 | PCACMI | 13 | 178 |
+| 13 | MRNET | 13 | 180 |
+| 14 | MRNETB | 13 | 184 |
+| 15 | CMI2NI | 13 | 185 |
+| 16 | NARROMI | 13 | 187 |
+| 17 | CLR | 13 | 188 |
+| 17 | PORTIA | 13 | 188 |
+| 19 | WGCNA | 13 | 204 |
+| 20 | ELASTICNET | 13 | 211 |
+| 21 | PLSNET | 13 | 250 |
+| 22 | ARACNE | 13 | 270.5 |
+| 23 | LEAP | 13 | 272 |
+| 24 | BC3NET | 13 | 277 |
+| 25 | PPCOR | 13 | 279 |
+| 26 | RTPSTAR | 13 | 300 |
+| 27 | C3NET | 13 | 301.5 |
+| 28 | NONLINEARODES | 13 | 328 |
+
+[Per-dataset ranks behind these sums](../experiments/benchmark_summary_2026-12/gcn_acat_ranks_13.csv)
+
+## Five additional DREAM4 100-gene networks — tuning set
+
+These five time-series networks were used for historical GCN tuning. They use the historical joint GCN configuration and are shown separately from the 13-dataset comparison above. They are not an independent test.
 
 | Dataset | Individual algorithms | Raw ACAT | GCN + ACAT | Best individual (AUPR) | Our rank |
 |---|---:|---:|---:|---|---:|
@@ -48,55 +79,55 @@ These five 100-gene time-series networks were used for historical GCN tuning. Th
 | DREAM4 time series 100 (tuning set) — 4 | 37 | 0.1463 | 0.1525 | SWING: 0.2708 | 4/38 |
 | DREAM4 time series 100 (tuning set) — 5 | 37 | 0.1648 | 0.1880 | SWING: 0.2410 | 2/38 |
 
-## Ranking algorithms across datasets
+## Separate voting-graph GCN experiment
 
-Rank algorithms by unrounded AUPR within each dataset (1 is best), then sum those ranks. **Lower rank sum or mean rank is better.** Exact ties receive the average of the occupied ranks. Each dataset has equal weight. Each leaderboard uses one fixed comparison set with complete results; missing results are not assigned good ranks or averaged over fewer datasets.
+This is a different configuration: one voting graph from 28 algorithms, a 0.4 normalized-score cutoff, 30% agreement (9/28), three GCN layers and seeds 0/1/2. ACAT combines the 28 raw outputs and the one seed-averaged GCN output. It was tested on E. coli and simulated DREAM5 only; yeast has not been tested with this configuration. The E. coli setting was exploratory and transferred unchanged to simulated data. Its scores are not substituted into the 13-dataset rank sum.
 
-### Individual algorithms: all 18 datasets (26 complete methods)
+| Dataset | Individual algorithms | Raw ACAT | GCN + ACAT | Best individual (AUPR) | Our rank |
+|---|---:|---:|---:|---|---:|
+| DREAM5 E. coli | 28 | 0.1073 | 0.1117 | PORTIA: 0.1219 | 3/29 |
+| DREAM5 simulated | 28 | 0.2753 | 0.2733 | PORTIA: 0.3716 | 6/29 |
 
-This descriptive summary includes the five historical tuning networks. It excludes all ensemble variants and is not a model-selection rule or an independent validation claim. Time-series-only methods are excluded because they do not have results on all 18 datasets.
+The matched simulated voting experiment excludes GLASSO, explaining its 28 members versus the 29 members in the per-algorithm experiment.
 
-| Position | Method | Datasets | Rank sum | Mean rank |
-|---:|---|---:|---:|---:|
-| 1 | GENIE3_RF | 18 | 74 | 4.11 |
-| 2 | GRNBOOST2 | 18 | 93 | 5.17 |
-| 3 | GENIE3_ET | 18 | 109 | 6.06 |
-| 4 | ANOVA | 18 | 142 | 7.89 |
-| 5 | TIGRESS_LITE | 18 | 149 | 8.28 |
-| 6 | PEARSON | 18 | 171 | 9.50 |
-| 7 | MRNETB | 18 | 189 | 10.50 |
-| 8 | KBOOST | 18 | 193 | 10.72 |
-| 9 | INFERELATOR | 18 | 195 | 10.83 |
-| 10 | CLR | 18 | 199 | 11.06 |
+## Individual-algorithm rank sums — all 18 datasets
 
-[Full 26-method ranking](../experiments/benchmark_summary_2026-12/individual_rank_sum_18.csv) · [Per-dataset ranks](../experiments/benchmark_summary_2026-12/individual_ranks_18.csv)
+This separate table ranks the 26 individual algorithms with complete results on all 18 networks. It includes the five historical tuning networks; 15 of the 18 datasets are DREAM4. GCN configurations are not mixed to invent an 18-dataset model rank. Lower rank sum is better. This is a descriptive comparison, not a training or selection rule.
 
-Excluding the historical tuning set, the separate 13-dataset table contains 26 complete methods: [rank sums](../experiments/benchmark_summary_2026-12/individual_rank_sum_13.csv). These remaining datasets have also been inspected during development; they are not a new blind test.
+| Position | Method | Datasets | Rank sum |
+|---:|---|---:|---:|
+| 1 | GENIE3_RF | 18 | 74 |
+| 2 | GRNBOOST2 | 18 | 93 |
+| 3 | GENIE3_ET | 18 | 109 |
+| 4 | ANOVA | 18 | 142 |
+| 5 | TIGRESS_LITE | 18 | 149 |
+| 6 | PEARSON | 18 | 171 |
+| 7 | MRNETB | 18 | 189 |
+| 8 | KBOOST | 18 | 193 |
+| 9 | INFERELATOR | 18 | 195 |
+| 10 | CLR | 18 | 199 |
+| 11 | MRNET | 18 | 203 |
+| 12 | WGCNA | 18 | 206 |
+| 13 | PCACMI | 18 | 214 |
+| 14 | CMI2NI | 18 | 219 |
+| 15 | NARROMI | 18 | 236 |
+| 16 | PORTIA | 18 | 250 |
+| 17 | GENENET | 18 | 256 |
+| 18 | ELASTICNET | 18 | 308 |
+| 19 | PLSNET | 18 | 337 |
+| 20 | BC3NET | 18 | 338 |
+| 21 | ARACNE | 18 | 338.5 |
+| 22 | LEAP | 18 | 340 |
+| 23 | RTPSTAR | 18 | 370 |
+| 24 | C3NET | 18 | 382.5 |
+| 25 | PPCOR | 18 | 383 |
+| 26 | NONLINEARODES | 18 | 423 |
 
-### Current GCN + ACAT: two matched DREAM5 datasets
+[Per-dataset individual ranks](../experiments/benchmark_summary_2026-12/individual_ranks_18.csv)
 
-Here the comparison set contains 28 individual methods, raw ACAT and GCN + ACAT (30 entries). Because both ensembles appear together, these per-dataset ranks can differ from the 29-entry model-versus-individual ranks above. A two-dataset rank sum is descriptive, not evidence of universal superiority.
+## Reproduce the tables
 
-| Position | Method | Datasets | Rank sum | Mean rank |
-|---:|---|---:|---:|---:|
-| 1 | PORTIA | 2 | 2 | 1.00 |
-| 2.5 | ELASTICNET | 2 | 7 | 3.50 |
-| 2.5 | GRNBOOST2 | 2 | 7 | 3.50 |
-| 5 | GCN + ACAT | 2 | 10 | 5.00 |
-| 5 | GENIE3_RF | 2 | 10 | 5.00 |
-| 5 | Raw ACAT | 2 | 10 | 5.00 |
-| 7 | GENIE3_ET | 2 | 16 | 8.00 |
-| 8 | TIGRESS_LITE | 2 | 20 | 10.00 |
-| 9 | PUC | 2 | 21 | 10.50 |
-| 10 | NARROMI | 2 | 27 | 13.50 |
-
-[All 30 entries](../experiments/benchmark_summary_2026-12/current_rank_sum_2.csv) · [Per-dataset ranks](../experiments/benchmark_summary_2026-12/current_ranks_2.csv)
-
-We do not assign the current GCN a rank across all 18 datasets: it has only been tested on two. Substituting older configurations or choosing the best model separately on each dataset would mix methods.
-
-## Reproduce the summary
-
-[Saved scores and scripts](../experiments/benchmark_summary_2026-12/README.md) contain full-precision results, source hashes, algorithm membership and all ranks. Rebuild from the committed score snapshot:
+[Saved scores and scripts](../experiments/benchmark_summary_2026-12/README.md) contain full-precision scores, source hashes and all ranks. These summaries read saved scores only, never gold standards or prediction arrays.
 
 ```bash
 cd CORGI

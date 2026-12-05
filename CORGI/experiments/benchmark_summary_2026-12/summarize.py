@@ -92,10 +92,9 @@ def leaderboard(matrices, output, details):
     rows = []
     for m in members:
         total = sum(r[m] for r in ds_ranks.values())
-        rows.append(dict(method=m, datasets=len(matrices), rank_sum=total,
-                         mean_rank=total / len(matrices)))
+        rows.append(dict(method=m, datasets=len(matrices), rank_sum=total))
     rows.sort(key=lambda r: (r["rank_sum"], r["method"]))
-    positions = ranks({r["method"]: -r["rank_sum"] for r in rows})
+    positions = {r['method']: 1 + sum(s['rank_sum'] < r['rank_sum'] for s in rows) for r in rows}
     rows = [dict(position=positions[r['method']], **r) for r in rows]
     write_csv(output, rows)
     write_csv(details, [dict(dataset=d, method=m, aupr=matrices[d][m], rank=ds_ranks[d][m])
@@ -143,87 +142,93 @@ def main():
     current = leaderboard({d: s for (p, d), s in grouped.items() if p == 'current'},
                           out / 'current_rank_sum_2.csv', out / 'current_ranks_2.csv')
 
+    model13 = leaderboard({d: scores for (p, d), scores in grouped.items() if p == 'earlier'},
+                          out / 'gcn_acat_rank_sum_13.csv', out / 'gcn_acat_ranks_13.csv')
+    assert len(model13) == 28 and all(r['datasets'] == 13 for r in model13)
+    prefix = '../experiments/benchmark_summary_2026-12/'
     lines = ['# GCN + ACAT benchmark results', '', 'Updated December 5, 2026.', '',
-             'We used graph convolutional networks (GCNs) to reconstruct algorithm-derived gene networks, '
-             'then combined the GCN and raw algorithm scores with ACAT. Training used algorithm predictions, '
-             'not known regulatory edges. The tables summarize saved benchmark scores; no models were retrained.', '',
-             'AUPR is average precision (higher is better). **Our rank** compares one GCN + ACAT model with '
-             'the individual algorithms in that experiment, excluding other ensemble variants. '
-             'Thus 3/29 means third among 28 individual algorithms plus our model. '
-             'Counts vary with data type and available outputs; 40 competitors means 39 algorithms plus our model, '
-             'not 40 input algorithms.', '',
-             '## Current voting-graph GCN + ACAT', '',
-             'Both runs use the same 28 algorithms, a 0.4 normalized-score cutoff, 30% algorithm agreement '
-             '(9/28), three GCN layers, and averaged predictions from seeds 0/1/2. '
-             'ACAT combines the 28 raw outputs and the one averaged GCN output. '
-             'This setting was identified in the E. coli exploratory grid and transferred unchanged to simulated data; '
-             'the E. coli result is not an independently validated configuration.', '']
+             'We used GCNs to reconstruct algorithm-derived gene networks and ACAT to combine '
+             'the raw and reconstructed scores. GCN training used algorithm predictions, not known regulatory edges. '
+             'These are saved results; no models were retrained for this summary.', '',
+             '## Per-algorithm GCN + ACAT — 13 datasets', '',
+             'This workflow was tested on **five DREAM4 multifactorial networks, five DREAM4 10-gene '
+             'time-series networks, and all three DREAM5 networks**. Each algorithm has its own GCN '
+             'reconstruction; ACAT combines the raw and reconstructed scores. These rows use the saved '
+             'per-algorithm reference configuration throughout, including DREAM5.', '',
+             'AUPR is average precision (higher is better). **Our rank** compares this GCN + ACAT '
+             'workflow against the individual algorithms available for that dataset. '
+             'For example, 4/40 means fourth among 39 individual algorithms plus our model; '
+             'it does not mean 40 input algorithms.', '']
 
-    def table(rows, missing_yeast=False):
+    def table(rows):
         lines.extend(['| Dataset | Individual algorithms | Raw ACAT | GCN + ACAT | Best individual (AUPR) | Our rank |',
                       '|---|---:|---:|---:|---|---:|'])
         for r in rows:
             lines.append(f"| {label(r['dataset'])} | {r['individual_algorithms']} | {r['raw_acat']:.4f} | "
                          f"{r['gcn_acat']:.4f} | {r['best_individual']}: {r['best_aupr']:.4f} | "
                          f"{r['model_rank']:g}/{r['rank_denominator']} |")
-        if missing_yeast:
-            r = next(r for r in summaries if r['panel'] == 'earlier' and r['dataset'] == 'dream5_net4_yeast')
-            lines.append(f"| DREAM5 yeast | 26 (raw benchmark) | {r['raw_acat']:.4f} | Not tested | "
-                         f"{r['best_individual']}: {r['best_aupr']:.4f} | — |")
         lines.append('')
-
-    table(sorted([r for r in summaries if r['panel'] == 'current'], key=lambda r: r['dataset'], reverse=True), True)
-    lines += ['DREAM5 scores use explicitly labelled directed TF→target pairs; unlabelled pairs are excluded. '
-              'GLASSO was only a simulated-data reference and is excluded from this matched 28-member comparison.', '',
-              '## Earlier per-algorithm GCN + ACAT', '',
-              'These are saved earlier configurations, not tests of the current voting-graph model. '
-              'The later multifactorial consensus-GCN pilot is a separate experiment '
-              '([results](../experiments/consensus_acat_pilot_2026-12/README.md)).', '']
-    table([r for r in summaries if r['panel'] == 'earlier' and
-           (r['dataset'].startswith('dream4_') or r['dataset'] == 'dream5_net4_yeast')])
-    lines += ['## Historical joint GCN + ACAT — tuning set', '',
-              'These five 100-gene time-series networks were used for historical GCN tuning. '
-              'They are not an independent test. These rows retain their original benchmark member sets. '
-              'DREAM4 scores use undirected gene pairs.', '']
-    table([r for r in summaries if r['panel'] == 'historical_tuning'])
-    lines += ['## Ranking algorithms across datasets', '',
-              'Rank algorithms by unrounded AUPR within each dataset (1 is best), then sum those ranks. '
-              '**Lower rank sum or mean rank is better.** Exact ties receive the average of the occupied ranks. '
-              'Each dataset has equal weight. Each leaderboard uses one fixed comparison set with complete results; '
-              'missing results are not assigned good ranks or averaged over fewer datasets.', '',
-              f'### Individual algorithms: all 18 datasets ({len(overall)} complete methods)', '',
-              'This descriptive summary includes the five historical tuning networks. It excludes all ensemble '
-              'variants and is not a model-selection rule or an independent validation claim. '
-              'Time-series-only methods are excluded because they do not have results on all 18 datasets.', '']
 
     def rank_table(rows):
-        lines.extend(['| Position | Method | Datasets | Rank sum | Mean rank |', '|---:|---|---:|---:|---:|'])
+        lines.extend(['| Position | Method | Datasets | Rank sum |', '|---:|---|---:|---:|'])
         for r in rows:
-            lines.append(f"| {r['position']:g} | {r['method']} | {r['datasets']} | {r['rank_sum']:g} | {r['mean_rank']:.2f} |")
+            lines.append(f"| {r['position']:g} | {r['method']} | {r['datasets']} | {r['rank_sum']:g} |")
         lines.append('')
 
-    rank_table(overall[:10])
-    prefix = '../experiments/benchmark_summary_2026-12/'
-    lines += [f'[Full {len(overall)}-method ranking]({prefix}individual_rank_sum_18.csv) · '
-              f'[Per-dataset ranks]({prefix}individual_ranks_18.csv)', '',
-              f'Excluding the historical tuning set, the separate 13-dataset table contains {len(development)} '
-              f'complete methods: [rank sums]({prefix}individual_rank_sum_13.csv). '
-              'These remaining datasets have also been inspected during development; they are not a new blind test.', '',
-              '### Current GCN + ACAT: two matched DREAM5 datasets', '',
-              'Here the comparison set contains 28 individual methods, raw ACAT and GCN + ACAT (30 entries). '
-              'Because both ensembles appear together, these per-dataset ranks can differ from the 29-entry '
-              'model-versus-individual ranks above. A two-dataset rank sum is descriptive, not evidence of universal superiority.', '']
-    rank_table(current[:10])
-    lines += [f'[All 30 entries]({prefix}current_rank_sum_2.csv) · [Per-dataset ranks]({prefix}current_ranks_2.csv)', '',
-              'We do not assign the current GCN a rank across all 18 datasets: it has only been tested on two. '
-              'Substituting older configurations or choosing the best model separately on each dataset would mix methods.', '',
-              '## Reproduce the summary', '',
-              f'[Saved scores and scripts]({prefix}README.md) contain full-precision results, source hashes, '
-              'algorithm membership and all ranks. Rebuild from the committed score snapshot:', '',
+    table([r for r in summaries if r['panel'] == 'earlier'])
+    lines += ['DREAM4 uses undirected gene pairs. DREAM5 uses explicitly labelled directed TF→target pairs; '
+              'unlabelled pairs are excluded. These benchmarks have been examined during development.', '',
+              '## Summed ranks — all 13 datasets', '',
+              '**Rank sum = rank on dataset 1 + rank on dataset 2 + … + rank on dataset 13. Lower is better.** '
+              'This table includes GCN + ACAT, raw ACAT and the 26 individual algorithms with results on '
+              'every one of the 13 datasets (28 competitors). Each dataset is ranked against that same set '
+              'before summing, so these ranks can differ from the full per-dataset comparisons above. '
+              'Time-series-only algorithms do not have results on all 13 and are excluded from this sum.', '',
+              'Every dataset contributes once. Exact AUPR ties split the occupied ranks; tied rank sums '
+              'share the same integer position. No mean-rank column or per-dataset model switching is used.', '']
+    rank_table(model13)
+    lines += [f'[Per-dataset ranks behind these sums]({prefix}gcn_acat_ranks_13.csv)', '',
+              '## Five additional DREAM4 100-gene networks — tuning set', '',
+              'These five time-series networks were used for historical GCN tuning. '
+              'They use the historical joint GCN configuration and are shown separately from the 13-dataset '
+              'comparison above. They are not an independent test.', '']
+    table([r for r in summaries if r['panel'] == 'historical_tuning'])
+    lines += ['## Separate voting-graph GCN experiment', '',
+              'This is a different configuration: one voting graph from 28 algorithms, a 0.4 normalized-score '
+              'cutoff, 30% agreement (9/28), three GCN layers and seeds 0/1/2. ACAT combines the 28 raw '
+              'outputs and the one seed-averaged GCN output. It was tested on E. coli and simulated DREAM5 only; '
+              'yeast has not been tested with this configuration. The E. coli setting was exploratory and '
+              'transferred unchanged to simulated data. Its scores are not substituted into the 13-dataset rank sum.', '']
+    table(sorted([r for r in summaries if r['panel'] == 'current'], key=lambda r: r['dataset'], reverse=True))
+    lines += ['The matched simulated voting experiment excludes GLASSO, explaining its 28 members '
+              'versus the 29 members in the per-algorithm experiment.', '',
+              '## Individual-algorithm rank sums — all 18 datasets', '',
+              'This separate table ranks the 26 individual algorithms with complete results on all 18 networks. '
+              'It includes the five historical tuning networks; 15 of the 18 datasets are DREAM4. '
+              'GCN configurations are not mixed to invent an 18-dataset model rank. '
+              'Lower rank sum is better. This is a descriptive comparison, not a training or selection rule.', '']
+    rank_table(overall)
+    lines += [f'[Per-dataset individual ranks]({prefix}individual_ranks_18.csv)', '',
+              '## Reproduce the tables', '',
+              f'[Saved scores and scripts]({prefix}README.md) contain full-precision scores, source hashes '
+              'and all ranks. These summaries read saved scores only, never gold standards or prediction arrays.', '',
               '```bash', 'cd CORGI', 'python experiments/benchmark_summary_2026-12/summarize.py --from-snapshot', '```', '']
-    (root / 'docs' / 'BENCHMARK_RESULTS_2026-12.md').write_text('\n'.join(lines))
-    print(json.dumps({'datasets': 18, 'overall_complete_methods': len(overall),
-                      'overall_top5': overall[:5], 'current_top8': current[:8]}, indent=2))
+    document = '\n'.join(lines)
+    (root / 'docs' / 'BENCHMARK_RESULTS_2026-12.md').write_text(document)
+    # Keep full, visible tables on both GitHub landing pages; do not use collapsed details.
+    for path, end_heading, link_prefix in (
+        (root.parent / 'README.md', '## COVID-19 results', 'CORGI/experiments/'),
+        (root / 'README.md', '## December 2026: label-free tuning and optional expression features', 'experiments/'),
+    ):
+        text = path.read_text()
+        start = text.index('## Benchmark results')
+        end = text.index(end_heading, start)
+        block = document.replace('# GCN + ACAT benchmark results', '## Benchmark results', 1)
+        block = block.replace('../experiments/', link_prefix)
+        path.write_text(text[:start] + block + '\n' + text[end:])
+    print(json.dumps({'datasets': 18, 'model13_competitors': len(model13),
+                      'model13_top5': model13[:5],
+                      'model13_ensembles': [r for r in model13 if r['method'] in ('GCN + ACAT', 'Raw ACAT')]}, indent=2))
 
 
 if __name__ == '__main__':
