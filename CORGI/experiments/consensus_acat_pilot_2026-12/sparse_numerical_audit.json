@@ -1,0 +1,222 @@
+{
+  "torch.float32": [
+    {
+      "epoch": 0,
+      "embedding_max_abs": 0.0,
+      "losses": [
+        2.1273958683013916,
+        2.1273958683013916
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 0.0,
+        "encoder.conv1.lin.weight": 5.960464477539063e-08,
+        "encoder.conv2.bias": 0.0,
+        "encoder.conv2.lin.weight": 0.0,
+        "encoder.conv3.bias": 0.0,
+        "encoder.conv3.lin.weight": 0.0,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 0.0,
+        "decoder.W": 0.0
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          1.4193356037139893e-06,
+          1.4193356037139893e-06
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 0.0,
+        "encoder.conv1.lin.weight": 1.4901161193847656e-08,
+        "encoder.conv2.bias": 0.0,
+        "encoder.conv2.lin.weight": 0.0,
+        "encoder.conv3.bias": 0.0,
+        "encoder.conv3.lin.weight": 0.0,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 0.0,
+        "decoder.W": 0.0
+      }
+    },
+    {
+      "epoch": 1,
+      "embedding_max_abs": 1.7881393432617188e-07,
+      "losses": [
+        1.3782737255096436,
+        1.3782737255096436
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 6.705522537231445e-08,
+        "encoder.conv1.lin.weight": 3.5390257835388184e-08,
+        "encoder.conv2.bias": 1.341104507446289e-07,
+        "encoder.conv2.lin.weight": 3.073364496231079e-08,
+        "encoder.conv3.bias": 2.2351741790771484e-08,
+        "encoder.conv3.lin.weight": 2.9802322387695312e-08,
+        "encoder.bn1.weight": 1.4901161193847656e-08,
+        "encoder.bn1.bias": 7.450580596923828e-09,
+        "decoder.W": 2.9802322387695312e-08
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          1.862645149230957e-07,
+          1.9371509552001953e-07
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 7.450580596923828e-09,
+        "encoder.conv1.lin.weight": 2.9802322387695312e-08,
+        "encoder.conv2.bias": 0.00852319784462452,
+        "encoder.conv2.lin.weight": 1.1920928955078125e-07,
+        "encoder.conv3.bias": 1.862645149230957e-09,
+        "encoder.conv3.lin.weight": 2.9802322387695312e-08,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 1.862645149230957e-09,
+        "decoder.W": 3.725290298461914e-09
+      }
+    },
+    {
+      "epoch": 2,
+      "embedding_max_abs": 2.980232238769531e-07,
+      "losses": [
+        1.2636656761169434,
+        1.2636656761169434
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 5.960464477539063e-08,
+        "encoder.conv1.lin.weight": 3.725290298461914e-08,
+        "encoder.conv2.bias": 2.2724270820617676e-07,
+        "encoder.conv2.lin.weight": 4.842877388000488e-08,
+        "encoder.conv3.bias": 1.4901161193847656e-08,
+        "encoder.conv3.lin.weight": 3.725290298461914e-08,
+        "encoder.bn1.weight": 1.862645149230957e-08,
+        "encoder.bn1.bias": 1.4901161193847656e-08,
+        "decoder.W": 1.6763806343078613e-08
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          1.280568540096283e-07,
+          1.300359144806862e-07
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 7.450580596923828e-09,
+        "encoder.conv1.lin.weight": 5.960464477539063e-08,
+        "encoder.conv2.bias": 0.013001831248402596,
+        "encoder.conv2.lin.weight": 1.7881393432617188e-07,
+        "encoder.conv3.bias": 1.862645149230957e-09,
+        "encoder.conv3.lin.weight": 2.9802322387695312e-08,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 3.725290298461914e-09,
+        "decoder.W": 9.313225746154785e-09
+      }
+    }
+  ],
+  "torch.float64": [
+    {
+      "epoch": 0,
+      "embedding_max_abs": 0.0,
+      "losses": [
+        2.1273963405333265,
+        2.1273963405333265
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 0.0,
+        "encoder.conv1.lin.weight": 1.1102230246251565e-16,
+        "encoder.conv2.bias": 0.0,
+        "encoder.conv2.lin.weight": 0.0,
+        "encoder.conv3.bias": 0.0,
+        "encoder.conv3.lin.weight": 0.0,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 0.0,
+        "decoder.W": 0.0
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          4.128641872824801e-15,
+          4.128641872824801e-15
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 0.0,
+        "encoder.conv1.lin.weight": 2.7755575615628914e-17,
+        "encoder.conv2.bias": 0.0,
+        "encoder.conv2.lin.weight": 0.0,
+        "encoder.conv3.bias": 0.0,
+        "encoder.conv3.lin.weight": 0.0,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 0.0,
+        "decoder.W": 0.0
+      }
+    },
+    {
+      "epoch": 1,
+      "embedding_max_abs": 2.498001805406602e-16,
+      "losses": [
+        1.3782736138562757,
+        1.3782736138562757
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 1.8041124150158794e-16,
+        "encoder.conv1.lin.weight": 9.71445146547012e-17,
+        "encoder.conv2.bias": 3.608224830031759e-16,
+        "encoder.conv2.lin.weight": 9.71445146547012e-17,
+        "encoder.conv3.bias": 1.1102230246251565e-16,
+        "encoder.conv3.lin.weight": 1.3877787807814457e-16,
+        "encoder.bn1.weight": 2.7755575615628914e-17,
+        "encoder.bn1.bias": 4.163336342344337e-17,
+        "decoder.W": 8.326672684688674e-17
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          4.2327252813834093e-16,
+          4.0245584642661925e-16
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 3.8163916471489756e-17,
+        "encoder.conv1.lin.weight": 5.551115123125783e-17,
+        "encoder.conv2.bias": 1.899065562684098e-10,
+        "encoder.conv2.lin.weight": 1.3877787807814457e-16,
+        "encoder.conv3.bias": 3.469446951953614e-18,
+        "encoder.conv3.lin.weight": 5.551115123125783e-17,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 3.469446951953614e-18,
+        "decoder.W": 8.673617379884035e-18
+      }
+    },
+    {
+      "epoch": 2,
+      "embedding_max_abs": 6.661338147750939e-16,
+      "losses": [
+        1.2636656316653667,
+        1.2636656316653667
+      ],
+      "gradient_differences": {
+        "encoder.conv1.bias": 1.1796119636642288e-16,
+        "encoder.conv1.lin.weight": 8.326672684688674e-17,
+        "encoder.conv2.bias": 2.990229591715021e-16,
+        "encoder.conv2.lin.weight": 1.0408340855860843e-16,
+        "encoder.conv3.bias": 1.942890293094024e-16,
+        "encoder.conv3.lin.weight": 1.3877787807814457e-16,
+        "encoder.bn1.weight": 6.245004513516506e-17,
+        "encoder.bn1.bias": 4.5102810375396984e-17,
+        "decoder.W": 6.245004513516506e-17
+      },
+      "conv2_bias_gradients": {
+        "encoder.conv2.bias": [
+          3.677613769070831e-16,
+          4.440892098500626e-16
+        ]
+      },
+      "parameter_differences_after_adam": {
+        "encoder.conv1.bias": 8.326672684688674e-17,
+        "encoder.conv1.lin.weight": 1.1102230246251565e-16,
+        "encoder.conv2.bias": 3.0593660347901995e-10,
+        "encoder.conv2.lin.weight": 2.220446049250313e-16,
+        "encoder.conv3.bias": 3.469446951953614e-18,
+        "encoder.conv3.lin.weight": 5.551115123125783e-17,
+        "encoder.bn1.weight": 0.0,
+        "encoder.bn1.bias": 1.734723475976807e-17,
+        "decoder.W": 1.3877787807814457e-17
+      }
+    }
+  ]
+}

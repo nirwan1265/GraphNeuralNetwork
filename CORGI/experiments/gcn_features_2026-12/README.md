@@ -188,3 +188,13 @@ every grid script to have exited zero and all reports to pass validation; fits
 require the exact selected configuration; freezing requires every final-fit
 file to match its saved hash and seed ensemble. Actual missing or failed model
 outputs still stop the pipeline. No model settings or labels enter this repair.
+
+## Subsequent numerical-test correction
+
+The [consensus pilot's numerical audit](../consensus_acat_pilot_2026-12/README.md#pre-run-numerical-audit)
+found that sparse/dense feature storage can yield different Adam trajectories on
+a compute node, despite equivalent fixed-weight outputs and gradients. The test
+now checks those mathematical invariants and same-seed sparse repeatability,
+rather than asserting that separate training trajectories match. No WP2 model
+code, frozen prediction or biological result was changed. Earlier passing tests
+did not establish hardware-independent sparse/dense training equivalence.

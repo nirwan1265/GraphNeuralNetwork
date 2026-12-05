@@ -96,13 +96,55 @@ def test_pipeline_directed_inputs_are_not_symmetrized(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("mode", ["identity", "expression+identity"])
 def test_sparse_identity_is_same_model_as_dense_input(mode):
-    from corgi.features.expression import node_tensor
+    # Compare representations at identical weights. Separate Adam trajectories
+    # amplify tiny gradient differences in the redundant pre-BatchNorm bias;
+    # matching trained predictions is not a storage-equivalence invariant.
+    import copy
+    from torch_geometric.nn import GAE
+    from corgi.features.expression import node_tensor, node_input
+    from corgi.models.encoders import GCNEncoder
+    from corgi.models.decoders import build_decoder
+    from corgi.training.train import set_seed
+    torch.set_num_threads(1)
     X = np.random.default_rng(7).normal(size=(16, 10))
     features = node_tensor(X, mode, n_components=4)
     assert features.is_sparse
+    expected = (np.eye(16, dtype=np.float32) if mode == "identity"
+                else node_input(X, mode, 4))
+    np.testing.assert_array_equal(features.to_dense().numpy(), expected)
+    A = top_x_percent_edges(np.random.default_rng(9).random((16, 16)), .3)
+    ei, ew = propagation_edges(A)
+    negatives = torch.tensor(np.array(np.where((A == 0) & ~np.eye(16, dtype=bool))))
+    set_seed(4)
+    initial = GAE(GCNEncoder(features.shape[1], 16, 16, .01, pre_normalized=True),
+                  build_decoder("bilinear", 16))
+    for training in (False, True):
+        outputs = []
+        for x in (features, torch.from_numpy(expected)):
+            model = copy.deepcopy(initial)
+            model.train(training)
+            set_seed(100)
+            z = model.encode(x, ei, ew)
+            prediction = model.decoder.forward_all(z)
+            loss = model.recon_loss(z, ei, negatives)
+            loss.backward()
+            outputs.append((z.detach(), prediction.detach(),
+                            {n: p.grad.clone() for n, p in model.named_parameters()}))
+        for i in (0, 1):
+            torch.testing.assert_close(outputs[0][i], outputs[1][i], atol=1e-6, rtol=1e-5)
+        for name in outputs[0][2]:
+            torch.testing.assert_close(outputs[0][2][name], outputs[1][2][name],
+                                       atol=1e-6, rtol=1e-5)
+
+
+def test_sparse_training_repeats_with_fixed_seed():
+    from corgi.features.expression import node_tensor
+    torch.set_num_threads(1)
+    X = np.random.default_rng(7).normal(size=(16, 10))
+    features = node_tensor(X, "expression+identity", n_components=4)
     A = top_x_percent_edges(np.random.default_rng(9).random((16, 16)), .3)
     ei, ew = propagation_edges(A)
     common = dict(edge_weight=ew, pre_normalized=True, epochs=3, seed=4, device="cpu")
-    sparse_pred = train_gae(ei, 16, x=features, **common)
-    dense_pred = train_gae(ei, 16, x=features.to_dense(), **common)
-    np.testing.assert_allclose(sparse_pred, dense_pred, atol=2e-5, rtol=2e-5)
+    first = train_gae(ei, 16, x=features, **common)
+    second = train_gae(ei, 16, x=features, **common)
+    np.testing.assert_array_equal(first, second)

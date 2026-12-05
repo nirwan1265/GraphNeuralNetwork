@@ -1,0 +1,25 @@
+{
+  "initial_test_gate_job": 2326358,
+  "initial_script_exit": 1,
+  "initial_failure": "Sparse/dense separate Adam trajectories differed on compute node; no pilot predictions or biological scoring executed",
+  "numerical_audit_job": 2326403,
+  "rerun_job": 2326445,
+  "partition": "compute",
+  "account": "maize_cpu",
+  "cpus": 1,
+  "memory": "4G",
+  "time_limit": "00:15:00",
+  "node": "c207n13",
+  "requested_scope": "Five DREAM4 multifactorial networks; fixed seven comparisons; no DREAM5 or parameter sweep",
+  "final_script_exit": 0,
+  "full_tests": {
+    "passed": 137,
+    "skipped": 1
+  },
+  "method_tests": {
+    "passed": 7
+  },
+  "all_predictions_frozen_before_biological_scoring": true,
+  "wall_seconds": 118,
+  "queue_seconds": 36
+}

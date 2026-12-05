@@ -44,6 +44,13 @@ baseline. Defaults are unchanged pending the requested review before WP3.
 See the [full experiment and comparison table](experiments/gcn_features_2026-12/README.md).
 Older results below use different members/configurations and are historical.
 
+A subsequent [fixed multifactorial pilot](experiments/consensus_acat_pilot_2026-12/README.md)
+found no mean benefit from adding one consensus GCN (0.3120 vs raw ACAT 0.3124).
+Agreement-weighted ACAT reached 0.3183, improving 4/5 networks; inverse-correlation
+redundancy weighting fell to 0.2763. These are development results on previously
+examined networks, not independent confirmation. No default change or DREAM5
+follow-up was made.
+
 Both separate and joint models now support `feature_mode="expression"` and
 `"expression+identity"`. Expression is standardized per gene and reduced to
 32 PCs by default, capped by samples−1 and genes−1. With `keep_weights=True`,

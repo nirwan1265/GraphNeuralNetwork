@@ -3,6 +3,24 @@
 Everything below was implemented and empirically tested, not merely considered.
 Re-testing any of it without new evidence repeats finished work.
 
+## Consensus GCN and redundancy-weighted ACAT pilot (December 2026)
+
+One fixed configuration, five previously examined DREAM4 multifactorial networks,
+31 matched algorithms, predictions frozen before biological scoring:
+
+| Variant | Mean AUPR | Paired wins vs raw ACAT | Verdict |
+|---|---:|---:|---|
+| Raw ACAT | 0.312446 | — | Baseline |
+| Raw + one consensus GCN | 0.312048 | 3/5 (tiny gains) | No mean gain; GCN-only AUPR 0.173810 |
+| Inverse positive-correlation redundancy weighting | 0.276251 | 0/5 | Reject this fixed weighting rule for this pilot |
+
+This does not reject every consensus GCN or redundancy correction. The seven-way
+pilot also found a modest positive result for agreement-weighted ACAT (0.318287,
+4/5 wins); that is a candidate for unchanged cross-family testing, not a rejected
+method or a new default. A strict nonpositive-agreement filter removed no methods,
+so it did not test the benefit of actual filtering. No DREAM5 follow-up or second
+parameter round was run. See [protocol, all scores and numerical audit](../experiments/consensus_acat_pilot_2026-12/README.md).
+
 ## WP2 expression/weighted GAE selection (December 2026)
 
 The fixed 48-configuration grid selected settings using algorithm-edge recovery
