@@ -32,10 +32,26 @@ This is a feasibility measurement, not a calibrated-p-value or accuracy experime
 cd /share/maize/ntanduk/GraphNeuralNetwork
 git pull --ff-only origin main
 cd CORGI
-source hpc/config.sh
-activate_env
 bash experiments/shuffle_runtime_pilot_2026-12/submit.sh --partition=compute --account=maize_cpu
 ```
+
+The environment must already be active in the submitting shell. Both batch
+scripts inherit it with `--export=ALL`; neither activates conda again.
+
+If the pull is blocked by the previous filtered-GCN results that were already
+published from the Mac, preserve those local files in a stash before pulling:
+
+```bash
+cd /share/maize/ntanduk/GraphNeuralNetwork
+git stash push -u -m "Server filtered-GCN results backup before pilot pull" -- \
+  README.md CORGI/README.md CORGI/docs/BENCHMARK_RESULTS_2026-12.md \
+  CORGI/experiments/filtered_gcn_acat_2026-12
+git pull --ff-only origin main
+```
+
+Keep that stash as a backup; do not automatically pop it over the published
+results. `-u` saves untracked files but leaves ignored prediction artifacts on
+disk. No server push is required.
 
 `submit.sh` prepares the five inputs on the login node (no inference), submits
 150 array tasks with at most four concurrent, then submits a dependent report
@@ -45,7 +61,7 @@ server environment that ran the original algorithms. Missing dependencies fail
 explicitly, rather than silently changing the member set.
 
 Each array task requests **8 CPUs, 16 GB RAM, 15 minutes**, not an exclusive node.
-Inference has a **10-minute timeout**; the extra five minutes allow activation,
+Inference has a **10-minute timeout**; the extra five minutes allow startup,
 imports, source checks and output recording. Timeout kills the subprocess group.
 This cap is an engineering safeguard; it does not change algorithm hyperparameters.
 If a member cannot finish, its cost is unresolved and there is no full-ensemble

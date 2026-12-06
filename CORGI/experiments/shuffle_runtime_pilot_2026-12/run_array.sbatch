@@ -7,10 +7,11 @@
 #SBATCH --time=00:15:00
 #SBATCH --array=0-149%4
 #SBATCH --output=logs/shuffle5_%A_%a.out
+#SBATCH --export=ALL
 set -eo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source hpc/config.sh
-activate_env
+# Use the already activated environment inherited from the submitting shell.
 set -u
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 python experiments/shuffle_runtime_pilot_2026-12/pilot.py run \
