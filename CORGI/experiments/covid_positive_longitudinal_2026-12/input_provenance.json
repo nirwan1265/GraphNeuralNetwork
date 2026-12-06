@@ -1,0 +1,12 @@
+{
+  "geo": "GSE212041",
+  "tpm_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212041/suppl/GSE212041_Neutrophil_RNAseq_TPM_Matrix.txt.gz",
+  "tpm_gzip_sha256": "2fde22f76fc415a8466272138784773dda29b102b44b29e6a44497f730eec847",
+  "verification": "All 1682 local expression rows match exactly one selected Ensembl row across all 781 sample values in the public TPM matrix. gene_mapping.csv records these exact profile matches.",
+  "files": {
+    "COVID_DE_expression.csv": "78816ee0ead226a22be1130300a7617b98afcb4bf7be6a127f1c2c0150dafe7b",
+    "DEG.csv": "605e9a614f68daae44284e153e6fc81437b2cc8337b8b7f59fbdf15f248865ca",
+    "Supp1_mmc2.xlsx": "6e623948c8bb236a072a197ef474d393f5ef6318b5c1a13c651d4e954c4780d5"
+  },
+  "mapping_sha256": "04e1fc18572269d7225121645bc1ea1008e1e4d700af87db0bee73ebfe75508d"
+}
