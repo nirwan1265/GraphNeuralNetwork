@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+results/raw/
+results/predictions.npz
+results/labelled_pair_scores.csv.gz
+results/tf_cluster_bootstrap.npz
+*.log
