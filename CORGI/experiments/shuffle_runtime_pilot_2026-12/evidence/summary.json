@@ -1,0 +1,8 @@
+{
+  "complete": false,
+  "expected_tasks": 150,
+  "projected_100_task_hours": null,
+  "recorded_allocated_cpu_hours": 13.83236010764622,
+  "recorded_task_hours": 1.7290450134557775,
+  "successful_tasks": 149
+}

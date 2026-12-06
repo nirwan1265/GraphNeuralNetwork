@@ -1,0 +1,37 @@
+{
+  "algorithm": "ELASTICNET",
+  "command": [
+    "/usr/local/usrapps/maize/ntanduk/corgi_env/bin/python",
+    "-m",
+    "corgi.cli",
+    "run",
+    "/gpfs_common/share01/maize/ntanduk/GraphNeuralNetwork/CORGI/experiments/shuffle_runtime_pilot_2026-12/artifacts/inputs/shuffle_4.csv",
+    "-a",
+    "ELASTICNET",
+    "--no-fuse",
+    "--allow-slow",
+    "--strict",
+    "-o",
+    "/gpfs_common/share01/maize/ntanduk/GraphNeuralNetwork/CORGI/experiments/shuffle_runtime_pilot_2026-12/artifacts/tasks/127/run"
+  ],
+  "cpu_seconds": 65.72772499999999,
+  "cpus": 8,
+  "ended_unix": 1796523429.970745,
+  "hostname": "c203n13",
+  "id": 127,
+  "job_id": "2349789",
+  "output": {
+    "distinct_scores": 9899,
+    "edges": 9899,
+    "max_score": 1.0,
+    "min_score": 6.182406460733064e-05,
+    "sha256": "6c3db89844d72708ee4d8bcd5f6c95f017b664e37aff86d7c645db8b3541b854"
+  },
+  "peak_child_rss_mb": 155.859375,
+  "protocol_sha256": "bec364756e4f343bdacc2e1fdec59155111b91a83e15be6fc4fcd900d27f2cb7",
+  "returncode": 0,
+  "shuffle": 4,
+  "started_unix": 1796523417.0246625,
+  "status": "ok",
+  "wall_seconds": 12.94462358765304
+}

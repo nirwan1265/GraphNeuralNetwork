@@ -1,0 +1,1059 @@
+{
+  "algorithm_policy": "Existing wrapper defaults and seeds; no parameter overrides. Only expression rows are shuffled.",
+  "commit": "76ba8723e075813018616010dd2a1dbd23186f60",
+  "concurrency": 4,
+  "cpus": 8,
+  "dataset": "dream4_mf100_1",
+  "executable": "/usr/local/usrapps/maize/ntanduk/corgi_env/bin/python",
+  "expression_sha256": "0cb36b2dc4fb4e34daf7f2349ee3e1698f3fdb4ce90ddf2ffd005ccdf5c2739e",
+  "members": [
+    "ANOVA",
+    "ARACNE",
+    "BC3NET",
+    "BNLEARN",
+    "C3NET",
+    "CLR",
+    "CMI2NI",
+    "ELASTICNET",
+    "GENENET",
+    "GENIE3_ET",
+    "GENIE3_RF",
+    "GLASSO",
+    "GRNBOOST2",
+    "INFERELATOR",
+    "KBOOST",
+    "MRNET",
+    "MRNETB",
+    "NARROMI",
+    "NONLINEARODES",
+    "PCACMI",
+    "PEARSON",
+    "PIDC",
+    "PLSNET",
+    "PORTIA",
+    "PPCOR",
+    "PUC",
+    "RTPSTAR",
+    "TIGRESS",
+    "TIGRESS_LITE",
+    "WGCNA"
+  ],
+  "members_sha256": "cdf6d39a9089689c5c3e650b4137a68280b123ee08a19535cc3994adbed6b992",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "platform": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "purpose": "Runtime pilot only: no gold, GCN, p-values, ACAT, performance evaluation, or automatic 100-shuffle run.",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "registered_defaults": {
+    "ANOVA": {
+      "n_bins": 0
+    },
+    "ARACNE": {
+      "disc": "none",
+      "estimator": "spearman",
+      "nbins": 0
+    },
+    "BC3NET": {
+      "boot": 100,
+      "estimator": "spearman",
+      "replicates": 11
+    },
+    "BNLEARN": {
+      "R": 200,
+      "algorithm": "hc",
+      "cluster": 0,
+      "restart": 0,
+      "score": "bic-g"
+    },
+    "C3NET": {
+      "alpha": 0.01,
+      "cutoffMI": 0.0
+    },
+    "CLR": {
+      "disc": "none",
+      "estimator": "spearman",
+      "nbins": 0
+    },
+    "CMI2NI": {
+      "exact_below": 2000,
+      "lamda": 0.03,
+      "max_subsets": 5000,
+      "order0": 0
+    },
+    "ELASTICNET": {
+      "eps": 0.001,
+      "l1_ratio": 0.5,
+      "n_alphas": 50,
+      "n_jobs": -1
+    },
+    "GENENET": {
+      "method": "static",
+      "statistic": "pcor"
+    },
+    "GENIE3_ET": {
+      "max_features": "sqrt",
+      "n_jobs": -1,
+      "ntrees": 1000,
+      "seed": 777
+    },
+    "GENIE3_RF": {
+      "max_features": "sqrt",
+      "n_jobs": -1,
+      "ntrees": 1000,
+      "seed": 777
+    },
+    "GLASSO": {
+      "alpha_min_ratio": 0.05,
+      "max_iter": 200,
+      "n_alphas": 12
+    },
+    "GRNBOOST2": {
+      "max_features": "sqrt",
+      "n_jobs": -1,
+      "ntrees": 1000,
+      "seed": 777
+    },
+    "INFERELATOR": {
+      "num_bootstraps": 50,
+      "regression": "bbsr",
+      "seed": 100,
+      "workflow": "tfa"
+    },
+    "KBOOST": {
+      "g": 60.0,
+      "ite": 5,
+      "v": 0.1
+    },
+    "MRNET": {
+      "disc": "none",
+      "estimator": "spearman",
+      "nbins": 0
+    },
+    "MRNETB": {
+      "disc": "none",
+      "estimator": "spearman",
+      "nbins": 0
+    },
+    "NARROMI": {
+      "alpha": 0.05,
+      "beta": 0.05,
+      "lamda": 1.0,
+      "n_jobs": -1,
+      "significance": 0.0,
+      "t": 0.6
+    },
+    "NONLINEARODES": {
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "n_estimators": 0,
+      "n_jobs": -1,
+      "seed": 777,
+      "tree_method": "exact"
+    },
+    "PCACMI": {
+      "exact_below": 2000,
+      "lamda": 0.03,
+      "max_subsets": 5000,
+      "order0": 0
+    },
+    "PEARSON": {
+      "method": "pearson"
+    },
+    "PIDC": {
+      "discretizer": "uniform_count",
+      "n_bins": 0
+    },
+    "PLSNET": {
+      "n_components": 5,
+      "n_iter": 1000,
+      "n_jobs": -1,
+      "seed": 777
+    },
+    "PORTIA": {
+      "lambda1": 0.8,
+      "method": "fast",
+      "normalize": true
+    },
+    "PPCOR": {
+      "method": "pearson",
+      "statistic": "estimate"
+    },
+    "PUC": {
+      "discretizer": "uniform_count",
+      "n_bins": 0
+    },
+    "RTPSTAR": {
+      "connect_hubs": true,
+      "iterations": 10,
+      "n_jobs": -1,
+      "n_trees": 1000,
+      "seed": 1
+    },
+    "TIGRESS": {
+      "alpha": 0.2,
+      "nsplit": 100,
+      "nstepsLARS": 5,
+      "replicates": 5
+    },
+    "TIGRESS_LITE": {
+      "alpha": 0.2,
+      "n_jobs": -1,
+      "n_runs": 50,
+      "n_steps": 5,
+      "seed": 777
+    },
+    "WGCNA": {
+      "beta": 0,
+      "network_type": "unsigned",
+      "rsquared_cut": 0.85
+    }
+  },
+  "seeds": [
+    2026120501,
+    2026120502,
+    2026120503,
+    2026120504,
+    2026120505
+  ],
+  "shuffled_sha256": {
+    "0": "0a631fa2c62ba95d19bb3476ef655b1f41616d4626d5c1458a03c9f3075a466f",
+    "1": "eee991c4fd6e845b2d4f4925b8174446d5d840db5d3915f051fd2fb8f40c3365",
+    "2": "5bfa4fc4440b59debec936629c0baeb0003b2a3517d94cfe21e789d93ffd016c",
+    "3": "fd6562b1626205f2e2a79cca6430d78dffd7842f2ce6e086a7e0a0d1630a6566",
+    "4": "af8adeead5bcfaa62f2eb0d8a95cc2fceb00a0d9c70bf7e892eb6d783508ae5e"
+  },
+  "source_hashes": {
+    "corgi/__init__.py": "d60e67252223461d22a285cda20d9c909d742d008428d996991e1872924b4585",
+    "corgi/api.py": "6acd39a06c37e41586f95c5a8282455a9282843912fd2cba019fee59b1b648d9",
+    "corgi/cli.py": "72adb4609bff4a271436c3faa1b80b28765a5a1bd1541e0af244d00d5228869d",
+    "corgi/config.py": "24f6c889670b31633fe9b3bcce053bf84ff4e72ace40ac6d2009f2cd6058806a",
+    "corgi/data/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/data/dream4.py": "68355802242d9d356052b6cd5429a680ab1dde2570e7f6f0adb203111264ed22",
+    "corgi/data/dream5.py": "eebbbfe9f045cdab723b4717e53d4650f5318c5d930ae292bf141d12cbdda1f4",
+    "corgi/data/loaders.py": "8d8b6464af06d5b18d042dcc794cd8958fa89c2ae4dec8f9b763b9c2a576d389",
+    "corgi/evaluation/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/evaluation/metrics.py": "9601950c5d39910af69e32a8f0b5cf1fda8fde9026ca7f0ef61519e2014cfff6",
+    "corgi/features/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "corgi/features/expression.py": "1513ffd5bbc63d37f75f7b6459a768503eb5773b9a6ee01fa31defd0bde4780f",
+    "corgi/features/sequence.py": "be57729927aeb13a0e6ea0c5b7a5df7a079f49fdeb0a272d80451bc562460a73",
+    "corgi/fusion/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/fusion/combine.py": "0045bd48f413f29eee07916d8faa017bb85f66100c8e6773b9eff6c4d622bd07",
+    "corgi/inference/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/inference/base.py": "be8de042781bae433ac4f45723ef8855444beb41a3c165bce33680657d7ac7ec",
+    "corgi/inference/native/__init__.py": "bd6b1d4564345e36e3bb06e54f29f10909c037d0862e8dae0798f390c7827ce0",
+    "corgi/inference/native/_io.py": "76fd794a64ae74426a64e62d4a2de520c488f8407f179c24748b13ea8fd877df",
+    "corgi/inference/native/conditional.py": "7cb45ccfd6fdb2759195069ef95d2fc4adc57efed7230d6a5a720c50284040b2",
+    "corgi/inference/native/correlation.py": "1dabcba878eb94dee0cf8cf026e81781661835eddde41b5204036e1427a6ccd0",
+    "corgi/inference/native/dynamics.py": "abb416737cbdfa55c5696ce3c8cdc2be86d008b4f290810df92c09c1dde97e5c",
+    "corgi/inference/native/graphical.py": "7090678fb3b98d1e6c3fcf04b6d34202ecaf05ce20e9978028eb3efe7a3a0956",
+    "corgi/inference/native/information.py": "99f8a0ed6863552dcc7340288799bc2ac953a013e800c0406cb9c38c1facc4aa",
+    "corgi/inference/native/narromi.py": "1690cb71ade4b30836f85656e9bf9a578712dad2783310fcb4be0ab361bbc5a2",
+    "corgi/inference/native/perturbation.py": "bb188d9f42df70e540ce0ac9a12ae7966d0e5da2841ecfe06e5aa91b302f8304",
+    "corgi/inference/native/regression.py": "949e0f8421e4ec6e2c34d0384d57c5a0e71d1636cb68d110fec30cc28c19c643",
+    "corgi/inference/native/rtpstar.py": "96e862b40ef08c8f55dfdc20c327edf4855a582d3f801d570c3db786a8a73ad4",
+    "corgi/inference/native/specs.py": "6787c0ad5422598fc8b29c8d1ca9766855e8abff66517c364663807e81de2f23",
+    "corgi/inference/native/stability.py": "75cfa90d4f015389639d857a7ad27754781bab5ef402351750595a0f36c44b13",
+    "corgi/inference/native/trees.py": "943179e2a8d9ec1ec9f844549e1b49d6d1c464469d48bf32646521861c3b826d",
+    "corgi/inference/runners.py": "a4eb488157f2f7d0d0e5c555721478defc6d9dab5d15646f7f34506812e7f0c8",
+    "corgi/inference/scripts/python/DYNGENIE3.py": "db3b3af3af41b04e045da3c887b8d038eefa75039e986ca87bf31bf16d8a0de7",
+    "corgi/inference/scripts/python/GENIE3.py": "001c8b7a7e209f4b833e2a9e2e2fb42c3f11167690258bb79a91680caf18cc9a",
+    "corgi/inference/scripts/python/INFERELATOR.py": "4b256360b3847bf6f15c0dae370066c3d86580e095e50b14c16f56e4761a9a8b",
+    "corgi/inference/scripts/python/SWING.py": "8c261285ee0addab8e7dba42bad5ae3090a93239b47f10eb24e033e7b0919c9f",
+    "corgi/inference/scripts/python/native.py": "b072f41d988cf93354839c69219793a3a17f6e182de69af99a484e3c385d61bf",
+    "corgi/inference/scripts/r/ARACNE.R": "a50ebe8c457405fb9da600c84a7aa0af34b374337977cc37518c9790e420f3be",
+    "corgi/inference/scripts/r/BC3NET.R": "785edfc55bbce985ee30646e86d9fd42fc7cc5557339d1055c224c8aa33c9741",
+    "corgi/inference/scripts/r/BNLEARN.R": "dae42104b65adf1f0dd676fe8fc7ea961f0f962b97b7d88d5287fe521f6d733e",
+    "corgi/inference/scripts/r/C3NET.R": "c09e2be1d83973319bd3ca34ffd2c41a36f201db598577b1324f8c3e01b3fe50",
+    "corgi/inference/scripts/r/CLR.R": "a062ff2cbf9db51dcf61cc5c849a27a37ca1a7ec61bc1fd5d183238d4a5e19a1",
+    "corgi/inference/scripts/r/DYNUGENE.R": "e07eb3c84726890f6077a882d5f86e703e89dc3243248a874c6b27a70a5e62a7",
+    "corgi/inference/scripts/r/G1DBN.R": "072eb958a557bf92767f94fb0dbb87e8abf15725fa17af765cfc55f69cf7a584",
+    "corgi/inference/scripts/r/GENENET.R": "c3cf9c6cbd30aecb6bf78bd04dde59066c9d552213937be56b511d3e68842235",
+    "corgi/inference/scripts/r/GRENITS.R": "dddcb9ce461cff283e04d285d0f1086f702dc546c6ed0fdb141799d330f3b9b0",
+    "corgi/inference/scripts/r/KBOOST.R": "89bff5585d9189adf57d87b468787a4b9b70398ac9da88f0a282ffa18508b278",
+    "corgi/inference/scripts/r/LEAP.R": "cd44a95f2017df10450788a3f266bbe9e01a47037666c530de31b3bb72942cc8",
+    "corgi/inference/scripts/r/MRNET.R": "594b8e25c23b55ca306965205ea6ab6fbb49b25025c35bf23a8acf6a49b902b9",
+    "corgi/inference/scripts/r/MRNETB.R": "068067036d61ca46a0bed8a3a82fce70fdc444c551eb08e5038573727d1593dc",
+    "corgi/inference/scripts/r/NETWORKBMA.R": "99c2c444956b85b14b1b0723e74e98684d6ca7465d7e631c4fd49da641fcc884",
+    "corgi/inference/scripts/r/PCIT.R": "8cd24d8c3a41189cd179c2cfae5329cd1ad1c052ab998797a8b79bdfa1e3bd99",
+    "corgi/inference/scripts/r/PPCOR.R": "ee7248987e11846a23b98e02b84b6e30bacd0b538ac3259b07ac06ef9fe8d3ec",
+    "corgi/inference/scripts/r/SCANBMA.R": "72855c1870e779eb63bb8ed897548ad7d6a1667b5ed82f97ccce20cbfb29ea65",
+    "corgi/inference/scripts/r/TDARACNE.R": "73598468ce57170ccf0199e812031d23c9dde096eab1ab711f1270e3b782a00b",
+    "corgi/inference/scripts/r/TIGRESS.R": "097fc0472d96bc194680c4db7eb83b6f6f5e3ccdca21020e895acdf669e1e988",
+    "corgi/inference/scripts/r/_corgi_common.R": "69fe8c86cc1020f2a8d2459a9c266d6825a79fb00f7416e53e633f1e98042c3e",
+    "corgi/inference/scripts/r/_leap_input.R": "51aa628e762cabf1e62aae5e10ee3d62bbe6cd4398011759ef9dbc127342acf9",
+    "corgi/inference/scripts/r/_minet_core.R": "4ef68dc3db35da160f294ed90a94c73692b556fa59c220020675d8ba279c7f52",
+    "corgi/inference/vendor.py": "4d2b23b888af6ded9898831353c59b752b898b450928b2b5c9576b3b0d6ab364",
+    "corgi/models/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/models/decoders.py": "5afc7dbd751458fd9373e845a09fb025455616d14e219bd8fb18de1497d43189",
+    "corgi/models/encoders.py": "606e05b652242bd00112470bcfa9ac6d12fa4dd00c942549bd14d64d7e375795",
+    "corgi/models/relational.py": "91cddac5e05bf46f1ee9738aae1552e2c59cb438f74b3c3ae1813bdb0a9638d0",
+    "corgi/params.py": "57d8d52a885cb4072eb7a846d26c0242df806137e62fe86cb1bfc140769a7b82",
+    "corgi/pipeline.py": "bf7af95d54d9e4c7a9a2b8762585a30e76883e6154781b22d3029a582b355eed",
+    "corgi/postprocessing/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/postprocessing/tukey.py": "0e0987ae758c4ce8a3486f93dae3a9f197e1523dff91ad18af7934acefd1507c",
+    "corgi/registry.py": "6c225f70cab66f273d5aa9b6be2eb1324e1b60b91b620793dd40c4d2babee226",
+    "corgi/selection.py": "acae6f3c21906f99493889eca232f1ca2750ba9f341786b3f03c3fbcff73b40a",
+    "corgi/steps.py": "014752b5ecedf1413511b292883bf19ef7b6fe9a56c30d7ff47f635d6e4bd09b",
+    "corgi/topology/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/topology/threshold.py": "b8d986757b3e98fd55025b6053a9045403b9eb0a80c43624c96d7fe06a63e84f",
+    "corgi/training/__init__.py": "06c1662dadc0cbf61301a292adcda616de870e0cec0c9f3e48fdf02da4e7e90f",
+    "corgi/training/train.py": "be1b55bebce0919d3d68ce228a70f0efd1669b90813f118c530ba4a3f90ae611",
+    "corgi/tuning/__init__.py": "e6db558d4f0c79e421fbe33c39926f2091abbe4db168530927465bc57a20cb94",
+    "corgi/tuning/heldout.py": "e87f9ea18a649a7b906342ddc0160a8d04f5e09a75f7fd5bddf4051a405c23c5",
+    "experiments/shuffle_runtime_pilot_2026-12/pilot.py": "0a2b68c5f97784434976828de71fa6ba26ad7e4ef4783077a5a2c65984016bd5",
+    "experiments/shuffle_runtime_pilot_2026-12/run_array.sbatch": "3805f58833ff10dcfca38850c35bc27cc0233da9bcd326008402d238e6a2164e"
+  },
+  "tasks": [
+    {
+      "algorithm": "ANOVA",
+      "id": 0,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "ARACNE",
+      "id": 1,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "BC3NET",
+      "id": 2,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "BNLEARN",
+      "id": 3,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "C3NET",
+      "id": 4,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "CLR",
+      "id": 5,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "CMI2NI",
+      "id": 6,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "id": 7,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "GENENET",
+      "id": 8,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "id": 9,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "id": 10,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "GLASSO",
+      "id": 11,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "id": 12,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "id": 13,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "KBOOST",
+      "id": 14,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "MRNET",
+      "id": 15,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "MRNETB",
+      "id": 16,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "NARROMI",
+      "id": 17,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "id": 18,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PCACMI",
+      "id": 19,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PEARSON",
+      "id": 20,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PIDC",
+      "id": 21,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PLSNET",
+      "id": 22,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PORTIA",
+      "id": 23,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PPCOR",
+      "id": 24,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "PUC",
+      "id": 25,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "id": 26,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "TIGRESS",
+      "id": 27,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "id": 28,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "WGCNA",
+      "id": 29,
+      "shuffle": 0
+    },
+    {
+      "algorithm": "ANOVA",
+      "id": 30,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "ARACNE",
+      "id": 31,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "BC3NET",
+      "id": 32,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "BNLEARN",
+      "id": 33,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "C3NET",
+      "id": 34,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "CLR",
+      "id": 35,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "CMI2NI",
+      "id": 36,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "id": 37,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "GENENET",
+      "id": 38,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "id": 39,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "id": 40,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "GLASSO",
+      "id": 41,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "id": 42,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "id": 43,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "KBOOST",
+      "id": 44,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "MRNET",
+      "id": 45,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "MRNETB",
+      "id": 46,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "NARROMI",
+      "id": 47,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "id": 48,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PCACMI",
+      "id": 49,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PEARSON",
+      "id": 50,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PIDC",
+      "id": 51,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PLSNET",
+      "id": 52,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PORTIA",
+      "id": 53,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PPCOR",
+      "id": 54,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "PUC",
+      "id": 55,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "id": 56,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "TIGRESS",
+      "id": 57,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "id": 58,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "WGCNA",
+      "id": 59,
+      "shuffle": 1
+    },
+    {
+      "algorithm": "ANOVA",
+      "id": 60,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "ARACNE",
+      "id": 61,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "BC3NET",
+      "id": 62,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "BNLEARN",
+      "id": 63,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "C3NET",
+      "id": 64,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "CLR",
+      "id": 65,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "CMI2NI",
+      "id": 66,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "id": 67,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "GENENET",
+      "id": 68,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "id": 69,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "id": 70,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "GLASSO",
+      "id": 71,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "id": 72,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "id": 73,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "KBOOST",
+      "id": 74,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "MRNET",
+      "id": 75,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "MRNETB",
+      "id": 76,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "NARROMI",
+      "id": 77,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "id": 78,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PCACMI",
+      "id": 79,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PEARSON",
+      "id": 80,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PIDC",
+      "id": 81,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PLSNET",
+      "id": 82,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PORTIA",
+      "id": 83,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PPCOR",
+      "id": 84,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "PUC",
+      "id": 85,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "id": 86,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "TIGRESS",
+      "id": 87,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "id": 88,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "WGCNA",
+      "id": 89,
+      "shuffle": 2
+    },
+    {
+      "algorithm": "ANOVA",
+      "id": 90,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "ARACNE",
+      "id": 91,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "BC3NET",
+      "id": 92,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "BNLEARN",
+      "id": 93,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "C3NET",
+      "id": 94,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "CLR",
+      "id": 95,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "CMI2NI",
+      "id": 96,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "id": 97,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "GENENET",
+      "id": 98,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "id": 99,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "id": 100,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "GLASSO",
+      "id": 101,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "id": 102,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "id": 103,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "KBOOST",
+      "id": 104,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "MRNET",
+      "id": 105,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "MRNETB",
+      "id": 106,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "NARROMI",
+      "id": 107,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "id": 108,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PCACMI",
+      "id": 109,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PEARSON",
+      "id": 110,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PIDC",
+      "id": 111,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PLSNET",
+      "id": 112,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PORTIA",
+      "id": 113,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PPCOR",
+      "id": 114,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "PUC",
+      "id": 115,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "id": 116,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "TIGRESS",
+      "id": 117,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "id": 118,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "WGCNA",
+      "id": 119,
+      "shuffle": 3
+    },
+    {
+      "algorithm": "ANOVA",
+      "id": 120,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "ARACNE",
+      "id": 121,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "BC3NET",
+      "id": 122,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "BNLEARN",
+      "id": 123,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "C3NET",
+      "id": 124,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "CLR",
+      "id": 125,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "CMI2NI",
+      "id": 126,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "ELASTICNET",
+      "id": 127,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "GENENET",
+      "id": 128,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "GENIE3_ET",
+      "id": 129,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "GENIE3_RF",
+      "id": 130,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "GLASSO",
+      "id": 131,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "GRNBOOST2",
+      "id": 132,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "INFERELATOR",
+      "id": 133,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "KBOOST",
+      "id": 134,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "MRNET",
+      "id": 135,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "MRNETB",
+      "id": 136,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "NARROMI",
+      "id": 137,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "NONLINEARODES",
+      "id": 138,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PCACMI",
+      "id": 139,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PEARSON",
+      "id": 140,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PIDC",
+      "id": 141,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PLSNET",
+      "id": 142,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PORTIA",
+      "id": 143,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PPCOR",
+      "id": 144,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "PUC",
+      "id": 145,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "RTPSTAR",
+      "id": 146,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "TIGRESS",
+      "id": 147,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "TIGRESS_LITE",
+      "id": 148,
+      "shuffle": 4
+    },
+    {
+      "algorithm": "WGCNA",
+      "id": 149,
+      "shuffle": 4
+    }
+  ],
+  "timeout_seconds": 600
+}
