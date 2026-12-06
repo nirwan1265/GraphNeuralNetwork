@@ -1,0 +1,17 @@
+{
+  "algorithm": "CLR",
+  "ended_unix": 1796567948.4333436,
+  "hostname": "c022n01",
+  "job_id": "2355861",
+  "output": {
+    "distinct_scores": 745670,
+    "omitted_ordered_pairs": 1336104,
+    "rows": 1491338,
+    "sha256": "38cbfee615cbab622a181bbb18e2cec756231b58d362fd6df7fb6feff61be7fc"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796567940.346786,
+  "status": "ok",
+  "wall_seconds": 8.074738003313541
+}

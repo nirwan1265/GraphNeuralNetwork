@@ -1,0 +1,17 @@
+{
+  "algorithm": "KBOOST",
+  "ended_unix": 1796568329.5198994,
+  "hostname": "c203n03",
+  "job_id": "2355869",
+  "output": {
+    "distinct_scores": 2825314,
+    "omitted_ordered_pairs": 1,
+    "rows": 2827441,
+    "sha256": "4aff9a71f1b8c863e37a1a7711378a534c103527d4bd6b0c4e9ae627a2ad53c6"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568012.1308029,
+  "status": "ok",
+  "wall_seconds": 317.3880043718964
+}

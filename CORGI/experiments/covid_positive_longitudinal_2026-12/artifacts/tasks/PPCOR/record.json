@@ -1,0 +1,17 @@
+{
+  "algorithm": "PPCOR",
+  "ended_unix": 1796568147.1722243,
+  "hostname": "c201n01",
+  "job_id": "2355876",
+  "output": {
+    "distinct_scores": 1413721,
+    "omitted_ordered_pairs": 1,
+    "rows": 2827441,
+    "sha256": "d5ac93cff36beef4d5996625a02d00e06597c806820a171e1119c469d19514ba"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568130.405006,
+  "status": "ok",
+  "wall_seconds": 16.76539013441652
+}

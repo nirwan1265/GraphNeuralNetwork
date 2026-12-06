@@ -1,0 +1,17 @@
+{
+  "algorithm": "TIGRESS_LITE",
+  "ended_unix": 1796568634.596212,
+  "hostname": "c201n01",
+  "job_id": "2355877",
+  "output": {
+    "distinct_scores": 184,
+    "omitted_ordered_pairs": 2690805,
+    "rows": 136637,
+    "sha256": "54150fe140bfc6d886d3c20671ad3ae49fae1506599417562dbf5ac6c516af5b"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568189.8462338,
+  "status": "ok",
+  "wall_seconds": 444.7483730427921
+}

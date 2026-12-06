@@ -1,0 +1,17 @@
+{
+  "algorithm": "PCACMI",
+  "ended_unix": 1796569123.4919717,
+  "hostname": "c202n03",
+  "job_id": "2355873",
+  "output": {
+    "distinct_scores": 1413721,
+    "omitted_ordered_pairs": 2,
+    "rows": 2827440,
+    "sha256": "003dc1aa4050a0b668156165271fd5336c6999bf8d655ec653af9da0b2ef7a18"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568071.0440845,
+  "status": "ok",
+  "wall_seconds": 1052.4460961204022
+}

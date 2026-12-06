@@ -1,0 +1,17 @@
+{
+  "algorithm": "NARROMI",
+  "ended_unix": 1796570582.9856706,
+  "hostname": "c022n01",
+  "job_id": "2355872",
+  "output": {
+    "distinct_scores": 1547373,
+    "omitted_ordered_pairs": 519753,
+    "rows": 2307689,
+    "sha256": "7228ac40fd442de2d5aaa6c08494c092fee17ded0905b2ad33bd99b36f924206"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568012.1253362,
+  "status": "ok",
+  "wall_seconds": 2570.848467413336
+}

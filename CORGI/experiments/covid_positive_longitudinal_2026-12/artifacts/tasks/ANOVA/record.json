@@ -1,0 +1,17 @@
+{
+  "algorithm": "ANOVA",
+  "ended_unix": 1796567962.7720761,
+  "hostname": "c203n03",
+  "job_id": "2355858",
+  "output": {
+    "distinct_scores": 2827442,
+    "omitted_ordered_pairs": 1,
+    "rows": 2827441,
+    "sha256": "aedd93103f7a5b667199080aff9c5823ce30e360050553d71e7a343f4cae91ff"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796567939.3002691,
+  "status": "ok",
+  "wall_seconds": 23.47065039165318
+}

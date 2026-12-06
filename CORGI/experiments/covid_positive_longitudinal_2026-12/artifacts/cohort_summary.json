@@ -1,0 +1,21 @@
+{
+  "day_counts": {
+    "0": 283,
+    "3": 190,
+    "7": 117
+  },
+  "duplicate_patient_days": 3,
+  "genes": 1682,
+  "observations": 590,
+  "patients": 297,
+  "qc_samples": 698,
+  "selected_samples": 593,
+  "temporal_observations": 498,
+  "temporal_patients": 205,
+  "visits_per_patient": {
+    "1": 92,
+    "2": 117,
+    "3": 88
+  },
+  "within_patient_intervals": 293
+}

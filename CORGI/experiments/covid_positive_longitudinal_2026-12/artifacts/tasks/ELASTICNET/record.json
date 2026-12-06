@@ -1,0 +1,17 @@
+{
+  "algorithm": "ELASTICNET",
+  "ended_unix": 1796573725.3009567,
+  "hostname": "c023n01",
+  "job_id": "2355864",
+  "output": {
+    "distinct_scores": 1159694,
+    "omitted_ordered_pairs": 1667749,
+    "rows": 1159693,
+    "sha256": "6e449fef98c491d43ff013e04ff9877e5ca9dbb2d83912f5029ede977370cb09"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796567939.386717,
+  "status": "ok",
+  "wall_seconds": 5785.911705965176
+}

@@ -1,0 +1,17 @@
+{
+  "algorithm": "MRNETB",
+  "ended_unix": 1796568032.6890874,
+  "hostname": "c201n01",
+  "job_id": "2355871",
+  "output": {
+    "distinct_scores": 718780,
+    "omitted_ordered_pairs": 1389884,
+    "rows": 1437558,
+    "sha256": "e3d4c948aafd8dcaf6d077e312211ded89c031617276d43c865aa16ac9ace902"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796568010.9446142,
+  "status": "ok",
+  "wall_seconds": 21.74313368368894
+}

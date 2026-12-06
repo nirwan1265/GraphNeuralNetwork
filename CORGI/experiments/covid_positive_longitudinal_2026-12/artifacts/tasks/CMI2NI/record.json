@@ -1,0 +1,17 @@
+{
+  "algorithm": "CMI2NI",
+  "ended_unix": 1796571698.1674645,
+  "hostname": "c022n01",
+  "job_id": "2355862",
+  "output": {
+    "distinct_scores": 1413721,
+    "omitted_ordered_pairs": 2,
+    "rows": 2827440,
+    "sha256": "94e36b5ba5382ce05fce15831e183d06c9854544b6f4440a537cc2ae08fe2cda"
+  },
+  "protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796567940.3401966,
+  "status": "ok",
+  "wall_seconds": 3757.825642924756
+}
