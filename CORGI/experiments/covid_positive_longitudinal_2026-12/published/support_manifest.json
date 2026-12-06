@@ -1,12 +1,12 @@
 {
   "candidate_pairs": 2827442,
   "files": {
-    "top10_algorithm_ranks.csv": "91b4307c0b386ff7946af03ebc22080117f70afc8c1eaf4339d8df293dfef2c8",
-    "top10_algorithm_support.csv": "6f18d3601073a81ed3e0e157fd8474a2e29df39d1a02eb2d92a8cf8846d25197",
+    "top10_algorithm_ranks.csv": "cf504fea0476bc1bee3860a40e4d45a139fe21756bb577d53d951c4133c9ed50",
+    "top10_algorithm_support.csv": "695ad5fa5cc30ba3f6bb649549c7ca2f407dd1c0807c30eecefe41b62f926168",
     "top50_cytoscape.png": "177ab1c07da53c4b61ba9b80197a6af01d861774b88711fc927dbc58e23e6327",
     "top50_edges.csv": "e414af6f04756fdedea2ec6ecc952c7eeecec5b6d85bffa5f676b3e495720da9"
   },
-  "generator_sha256": "20f105c14882a7db4fc52eee93d1ac3b06554e10d67b883dc72b8c556ddf5e64",
+  "generator_sha256": "966b3fc3cdc0bee18ae48919a2abfb406c9412a1dbd55803da294ba77f613af1",
   "member_hashes": {
     "ANOVA": "aedd93103f7a5b667199080aff9c5823ce30e360050553d71e7a343f4cae91ff",
     "ARACNE": "2802bf5744eb1a2413c2982bddd62eaeab6ef0e3d109660dde0120777488b64e",
@@ -55,10 +55,32 @@
   ],
   "no_gold": true,
   "no_retraining": true,
-  "rank_cutoff": 28275,
-  "rule": "positive score and descending average rank <= ceil(0.01 * candidate_pairs)",
+  "rank_cutoff": 10,
+  "rule": "positive score and descending minimum rank <= 10; include all ties at the tenth position",
+  "selected_edges_including_boundary_ties": {
+    "ANOVA": 10,
+    "ARACNE": 10,
+    "C3NET": 10,
+    "CLR": 10,
+    "CMI2NI": 10,
+    "DYNGENIE3": 10,
+    "ELASTICNET": 10,
+    "GENIE3_ET": 10,
+    "GENIE3_RF": 10,
+    "GRNBOOST2": 10,
+    "INFERELATOR": 10,
+    "KBOOST": 12,
+    "MRNET": 10,
+    "MRNETB": 10,
+    "NARROMI": 10,
+    "PCACMI": 10,
+    "PEARSON": 10,
+    "PORTIA": 10,
+    "PPCOR": 10,
+    "TIGRESS_LITE": 10,
+    "WGCNA": 10
+  },
   "source_combination_manifest_sha256": "4004ed083965631c5041fc89d45a49237cfad647ccaaa3d02fbcb5b803f0f37a",
   "source_prediction_sha256": "b2297429ded143f129685c5b1fbe14f251efecc4be09ec1a791c16bcb371aa47",
-  "source_protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65",
-  "support_fraction": 0.01
+  "source_protocol_sha256": "132d95c4b1b049f66b3eac6d9120e023affe8b7f11c5cfeabf03420454678f65"
 }

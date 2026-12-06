@@ -4,17 +4,15 @@ import csv
 import hashlib
 import importlib.util
 import json
-import math
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parent
 PACKAGE = ROOT.parents[1]
 REPO = PACKAGE.parent
 PREFIX = 'experiments/covid_positive_longitudinal_2026-12/published/'
-SUPPORT_FRACTION = .01
+SUPPORT_TOP_K = 10
 
 
 def sha(path):
@@ -25,21 +23,42 @@ def sha(path):
     return h.hexdigest()
 
 
+def rank_label(row):
+    first, last = int(row['descending_min_rank']), int(row['descending_max_rank'])
+    return str(first) if first == last else f'{first}–{last}'
+
+
 def section(prefix=''):
     published = ROOT / 'published'
     report = json.loads((published / 'support_manifest.json').read_text())
     with (published / 'top10_algorithm_support.csv').open() as f:
         rows = list(csv.DictReader(f))
+    with (published / 'top10_algorithm_ranks.csv').open() as f:
+        details = list(csv.DictReader(f))
+    ranks = {(int(r['acat_rank']), r['algorithm']): r for r in details}
     lines = ['<!-- COVID_RESULTS_START -->', '## COVID-positive network', '',
         'Filtered raw ACAT combines **21 algorithms** on **1,682 genes** from COVID-positive day 0/3/7 samples. After study QC and averaging duplicate patient/day samples, this run uses **590 observations from 297 patients**. dynGENIE3 uses the 205 patients with repeated visits; the other methods use pooled expression. No GCN or known regulatory edges were used in this run.', '',
         f'![Top 50 ranked COVID network predictions: 42 genes and 50 directed edges. Orange marks the top 10; gray marks ranks 11–50.]({prefix}{PREFIX}top50_cytoscape.png)', '',
         '**Top 50 predictions, involving 42 genes.** Orange arrows are the top 10; gray arrows are ranks 11–50. Arrows show predicted orientation, not confirmed regulation.', '',
         '### Top 10 edges and algorithm support', '',
-        f"**Support means a positive score ranked in an algorithm’s top 1% of all {report['candidate_pairs']:,} ordered non-self pairs (descending average rank ≤ {report['rank_cutoff']:,}; ties share their average rank).** This is a descriptive rule applied to frozen outputs, not a significance cutoff or a new filter on ACAT. Undirected methods contribute the same association in both directions; their support does not establish direction. Counts are out of all 21 methods, including correlated methods.", '',
-        '| ACAT rank | Predicted edge | ACAT score | Supporting algorithms | Total |',
+        '**Support means the edge is in an algorithm’s top 10 ordered non-self pairs with a positive score. All ties at the tenth position are included, so a tied list can contain more than 10 edges.** Ranks are calculated within each algorithm, not from ACAT. A range such as 1–2 gives the exact positions occupied by equal scores; no arbitrary ordering is imposed within ties. Undirected methods contribute the same association in both directions, so their support does not establish direction. Counts are out of all 21 methods, including correlated methods.', '',
+        '| ACAT rank | Predicted edge | ACAT score | Algorithms with this edge in their top 10 (rank) | Total |',
         '|---:|---|---:|---|---:|']
     for r in rows:
-        lines.append(f"| {r['acat_rank']} | {r['source_symbol']} → {r['target_symbol']} | {float(r['acat_rank_score']):.4f} | {r['supporting_algorithms'].replace(';', ', ')} | **{r['support_count']}/21** |")
+        supporting = r['supporting_algorithms'].split(';') if r['supporting_algorithms'] else []
+        labels = ', '.join(f"{method} ({rank_label(ranks[(int(r['acat_rank']), method)])})" for method in supporting) or 'None'
+        lines.append(f"| {r['acat_rank']} | {r['source_symbol']} → {r['target_symbol']} | {float(r['acat_rank_score']):.4f} | {labels} | **{r['support_count']}/21** |")
+    lines += ['', '### Exact ranks in every algorithm', '',
+        'Columns refer to the ACAT edge numbers above. Lower ranks are better. Bold marks top-10 support, including boundary ties. A tied range is the first through last position for that score; average ranks are also saved in the CSV.', '',
+        '| Algorithm | ' + ' | '.join('Edge ' + str(k) for k in range(1, 11)) + ' |',
+        '|---|' + '---:|' * 10]
+    for method in report['members']:
+        cells = []
+        for k in range(1, 11):
+            r = ranks[(k, method)]
+            label = rank_label(r)
+            cells.append(f'**{label}**' if r['supports_top10'] == 'True' else label)
+        lines.append('| ' + method + ' | ' + ' | '.join(cells) + ' |')
     lines += ['', 'ACAT scores are uncalibrated rank-based scores. These networks are exploratory predictions within the preselected upregulated gene set; no COVID regulatory gold standard was used, and no COVID AUPR/AUROC or validated-edge claim is made.', '',
         f'[Top-10 support table]({prefix}{PREFIX}top10_algorithm_support.csv) · [Per-algorithm ranks and scores]({prefix}{PREFIX}top10_algorithm_ranks.csv) · [Top-50 edge list]({prefix}{PREFIX}top50_edges.csv) · [Run protocol]({prefix}experiments/covid_positive_longitudinal_2026-12/README.md)',
         '<!-- COVID_RESULTS_END -->', '']
@@ -78,10 +97,11 @@ def main():
     names = genes.gene_id.tolist()
     symbols = dict(zip(names, genes.source_symbol))
     position = {g: i for i, g in enumerate(names)}
-    n = len(names); count = n * (n-1); cutoff = math.ceil(SUPPORT_FRACTION * count)
+    n = len(names); count = n * (n-1); cutoff = SUPPORT_TOP_K
     a = top.source.map(position).to_numpy(); b = top.target.map(position).to_numpy()
     indices = a * (n-1) + b - (b > a)
     detail = []
+    selection_sizes = {}
     for method in protocol['members']:
         edgefile = artifacts / 'tasks' / method / 'lists' / f'GRN_{method}.csv'
         record = json.loads((edgefile.parent.parent / 'record.json').read_text())
@@ -90,15 +110,20 @@ def main():
         assert sha(edgefile) == manifest['member_hashes'][method] == record['output']['sha256']
         symmetric = protocol['methods'][method]['symmetric']
         vector, _ = pipeline.read_edges(edgefile, names, symmetric)
-        ranks = count + 1 - rankdata(vector, method='average')
+        threshold = np.partition(vector, -cutoff)[-cutoff]
+        selection_sizes[method] = int(np.count_nonzero((vector > 0) & (vector >= threshold)))
         for k, idx in enumerate(indices[:10]):
+            score = vector[idx]
+            first = 1 + int(np.count_nonzero(vector > score))
+            last = first - 1 + int(np.count_nonzero(vector == score))
             detail.append(dict(acat_rank=k+1, source=top.iloc[k].source, target=top.iloc[k].target,
                 algorithm=method, undirected_method=symmetric, score=float(vector[idx]),
-                descending_average_rank=float(ranks[idx]),
-                supports_top1percent=bool(vector[idx] > 0 and ranks[idx] <= cutoff)))
+                descending_min_rank=first, descending_max_rank=last,
+                descending_average_rank=(first + last) / 2,
+                supports_top10=bool(score > 0 and first <= cutoff)))
     report_rows = []
     for k, row in enumerate(top.head(10).itertuples(), 1):
-        support = [r['algorithm'] for r in detail if r['acat_rank'] == k and r['supports_top1percent']]
+        support = [r['algorithm'] for r in detail if r['acat_rank'] == k and r['supports_top10']]
         report_rows.append(dict(acat_rank=k, source=row.source, target=row.target,
             source_symbol=symbols[row.source], target_symbol=symbols[row.target],
             acat_rank_score=row.acat_rank_score, support_count=len(support),
@@ -110,8 +135,8 @@ def main():
     top.insert(0, 'rank', range(1,51))
     top['source_symbol'] = top.source.map(symbols); top['target_symbol'] = top.target.map(symbols)
     top.to_csv(published / 'top50_edges.csv', index=False)
-    metadata = dict(candidate_pairs=count, rank_cutoff=cutoff, support_fraction=SUPPORT_FRACTION,
-        rule='positive score and descending average rank <= ceil(0.01 * candidate_pairs)',
+    metadata = dict(candidate_pairs=count, rank_cutoff=cutoff, selected_edges_including_boundary_ties=selection_sizes,
+        rule='positive score and descending minimum rank <= 10; include all ties at the tenth position',
         members=protocol['members'], source_protocol_sha256=sha(artifacts / 'protocol.json'),
         source_combination_manifest_sha256=sha(artifacts / 'combined/manifest.json'),
         member_hashes=manifest['member_hashes'], source_prediction_sha256=manifest['output_sha256'],
