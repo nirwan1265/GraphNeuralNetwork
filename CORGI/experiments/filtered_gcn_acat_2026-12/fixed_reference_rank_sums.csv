@@ -1,0 +1,3 @@
+method,datasets,competitors,rank_sum
+Filtered raw ACAT,13,28,56.0
+Filtered per-algorithm GCN + ACAT,13,28,95.0

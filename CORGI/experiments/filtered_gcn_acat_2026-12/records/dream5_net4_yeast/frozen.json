@@ -1,0 +1,39 @@
+{
+  "dataset": "dream5_net4_yeast",
+  "members": [
+    "ANOVA",
+    "ARACNE",
+    "BC3NET",
+    "C3NET",
+    "CLR",
+    "CMI2NI",
+    "ELASTICNET",
+    "GENENET",
+    "GENIE3_ET",
+    "GENIE3_RF",
+    "GRNBOOST2",
+    "INFERELATOR",
+    "KBOOST",
+    "MRNET",
+    "MRNETB",
+    "NARROMI",
+    "NONLINEARODES",
+    "PCACMI",
+    "PEARSON",
+    "PLSNET",
+    "PORTIA",
+    "PPCOR",
+    "RTPSTAR",
+    "TIGRESS_LITE",
+    "WGCNA"
+  ],
+  "directed": true,
+  "original_gcn_fusion_bit_identical": true,
+  "filtered_raw_bit_identical": true,
+  "protocol_sha256": "51ccf018e6a7cf25316e7da38cf168c5ccd84da67dfbafdcd79083d5e795fa85",
+  "files": {
+    "pairs.npz": "3d027111de8d54180c1632aca1d2a09873a413e9f1e0ddf7e3a4c53687ce6c1f",
+    "filtered_raw_acat.npy": "8abbddfbbf07680563a628196e64bd3d3d66eaf07cee8e494642a13a1f43c38b",
+    "filtered_gcn_acat.npy": "ef5401a7f02f369594384e47b978101692cd43b5d25a5c53683d62b4d3a97f41"
+  }
+}

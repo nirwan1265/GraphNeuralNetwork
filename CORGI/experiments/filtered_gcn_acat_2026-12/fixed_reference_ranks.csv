@@ -1,0 +1,27 @@
+dataset,method,rank,competitors
+dream4_mf100_1,Filtered raw ACAT,5.0,28
+dream4_mf100_2,Filtered raw ACAT,7.0,28
+dream4_mf100_3,Filtered raw ACAT,3.0,28
+dream4_mf100_4,Filtered raw ACAT,1.0,28
+dream4_mf100_5,Filtered raw ACAT,5.0,28
+dream4_ts10_1,Filtered raw ACAT,4.0,28
+dream4_ts10_2,Filtered raw ACAT,6.0,28
+dream4_ts10_3,Filtered raw ACAT,5.0,28
+dream4_ts10_4,Filtered raw ACAT,5.0,28
+dream4_ts10_5,Filtered raw ACAT,3.0,28
+dream5_net1_insilico,Filtered raw ACAT,5.0,28
+dream5_net3_ecoli,Filtered raw ACAT,3.0,28
+dream5_net4_yeast,Filtered raw ACAT,4.0,28
+dream4_mf100_1,Filtered per-algorithm GCN + ACAT,7.0,28
+dream4_mf100_2,Filtered per-algorithm GCN + ACAT,9.0,28
+dream4_mf100_3,Filtered per-algorithm GCN + ACAT,10.0,28
+dream4_mf100_4,Filtered per-algorithm GCN + ACAT,9.0,28
+dream4_mf100_5,Filtered per-algorithm GCN + ACAT,12.0,28
+dream4_ts10_1,Filtered per-algorithm GCN + ACAT,2.0,28
+dream4_ts10_2,Filtered per-algorithm GCN + ACAT,6.0,28
+dream4_ts10_3,Filtered per-algorithm GCN + ACAT,3.0,28
+dream4_ts10_4,Filtered per-algorithm GCN + ACAT,14.0,28
+dream4_ts10_5,Filtered per-algorithm GCN + ACAT,3.0,28
+dream5_net1_insilico,Filtered per-algorithm GCN + ACAT,8.0,28
+dream5_net3_ecoli,Filtered per-algorithm GCN + ACAT,7.0,28
+dream5_net4_yeast,Filtered per-algorithm GCN + ACAT,5.0,28

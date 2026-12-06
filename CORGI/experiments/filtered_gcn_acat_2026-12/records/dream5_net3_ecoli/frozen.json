@@ -1,0 +1,41 @@
+{
+  "dataset": "dream5_net3_ecoli",
+  "members": [
+    "ANOVA",
+    "ARACNE",
+    "BC3NET",
+    "C3NET",
+    "CLR",
+    "CMI2NI",
+    "ELASTICNET",
+    "GENENET",
+    "GENIE3_ET",
+    "GENIE3_RF",
+    "GRNBOOST2",
+    "INFERELATOR",
+    "KBOOST",
+    "MRNET",
+    "MRNETB",
+    "NARROMI",
+    "NONLINEARODES",
+    "PCACMI",
+    "PEARSON",
+    "PIDC",
+    "PLSNET",
+    "PORTIA",
+    "PPCOR",
+    "PUC",
+    "RTPSTAR",
+    "TIGRESS_LITE",
+    "WGCNA"
+  ],
+  "directed": true,
+  "original_gcn_fusion_bit_identical": true,
+  "filtered_raw_bit_identical": true,
+  "protocol_sha256": "51ccf018e6a7cf25316e7da38cf168c5ccd84da67dfbafdcd79083d5e795fa85",
+  "files": {
+    "pairs.npz": "68b14198f41c2c90f46460230f6b572012a74b49fcbd3dbcc8414fb46586a893",
+    "filtered_raw_acat.npy": "df7d839dd3f3f6f8c9e6a9a5ce5a4e95ce353e57d10525b521ac7ceda8fcb3e5",
+    "filtered_gcn_acat.npy": "18f3ca471294d6b2f2d6253f07363fd495fa96b7ca3cc7289e60528fcf6821f9"
+  }
+}

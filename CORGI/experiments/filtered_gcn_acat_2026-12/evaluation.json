@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "51ccf018e6a7cf25316e7da38cf168c5ccd84da67dfbafdcd79083d5e795fa85",
+  "freeze_sha256": "51764282bf7facc1c6cf1df5b4997a152f9b247fdaf79b46af3853958c3e2d12",
+  "baseline_evaluation_sha256": "0872f6ecde0faedc83ae778d166542f527048988c4f4ebbf3d06bf093cb6703b",
+  "raw_metrics_reproduced": true,
+  "improved": 3,
+  "decreased": 10,
+  "unchanged": 0,
+  "result_hashes": {
+    "results.csv": "15af6f9cd0bc99d8855d20a2b40b47cc7fd6aae57711ce83919fb0637755bc94",
+    "comparison.csv": "938f013c9e38f698fd775e648c775acbdfcd77dd9fdce98213a51474c934d1b1",
+    "edge_changes.csv": "1ee4e5fed3363831fd706fd54aaf7260767798c7b1aea6b46e690bff22f71e97",
+    "rank_sums.csv": "4f20498306ed2a8e38aa525434cb13742a2528a5a7f1f8d50dc329c6f0ee7d72",
+    "ranks.csv": "7253e309a16c6de4ba80e496a2e5b6e1bff1cf339b23b7f2b36d90f15c0e8843",
+    "fixed_reference_rank_sums.csv": "4e7f248d8270d8ad61da2082468b85a74a2ebbf4d52384bc7e2d4d72c267b956",
+    "fixed_reference_ranks.csv": "88d83fba925d798a27e05b90c2eecaf6aee33301224fbb531694129ad0a4de53"
+  }
+}
