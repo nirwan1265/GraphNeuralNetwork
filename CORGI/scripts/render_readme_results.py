@@ -38,6 +38,17 @@ def load_verified(folder, name):
     return pd.read_csv(path)
 
 
+def covid_section(text):
+    """Preserve the separately generated COVID report when refreshing benchmarks."""
+    start = "<!-- COVID_RESULTS_START -->"
+    end = "<!-- COVID_RESULTS_END -->"
+    if start not in text:
+        return ""
+    first = text.index(start)
+    last = text.index(end, first) + len(end)
+    return "\n" + text[first:last] + "\n\n"
+
+
 def main():
     individuals = load_verified(RAW, "results.csv")
     individuals = individuals[individuals.kind.eq("individual") & individuals.eligible.eq(True)]
@@ -114,12 +125,13 @@ def main():
             f"[Full benchmark results]({prefix}docs/BENCHMARK_RESULTS_2026-12.md) · [Evaluation protocol and saved results]({prefix}experiments/filtered_gcn_acat_2026-12/README.md)", "",
         ])
 
-    (REPO / "README.md").write_text(overview("CORGI/") +
+    root_readme = REPO / "README.md"
+    root_readme.write_text(overview("CORGI/") + covid_section(root_readme.read_text()) +
         "[Installation and usage](CORGI/README.md#installation) · [Data-type filtering](CORGI/docs/DATA_TYPE_SELECTION.md)\n")
     manual = PACKAGE / "README.md"
     old = manual.read_text()
     tail = old[old.index("## Installation\n"):]
-    manual.write_text(overview("") + "## Use the raw ACAT combination\n\n"
+    manual.write_text(overview("") + covid_section(old) + "## Use the raw ACAT combination\n\n"
         "The API's GCN option is still enabled by default. Set `gcn=False` explicitly for raw ACAT:\n\n"
         "```python\nfrom corgi import run_algorithms, combine\n\n"
         "networks = run_algorithms(\n    \"expression.csv\", methods=\"steadystate\", output_dir=\"inference\"\n)\n"
