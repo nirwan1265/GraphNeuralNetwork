@@ -1,0 +1,14 @@
+{
+  "study": "Varala et al. 2018, doi:10.1073/pnas.1721487115",
+  "files": {
+    "RootRawCounts.txt": "5e7ded662eb64faf6b5a4c6cce0b3a98723daf44959c104c24103939b0794c5f",
+    "ShootRawCounts.txt": "55bed702d2de2605d8f5c61a5b649e0d2fc4c04534ff790234e5be348620363a",
+    "pnas.1721487115.sd01.xlsx": "f7760066f754e28b02f87de3b75626433b3b4fa407966b78e4e166161f34d6b6"
+  },
+  "deg_sheets_only": [
+    "Table S1",
+    "Table S2"
+  ],
+  "shoot_missing_sample": "C90-2",
+  "source_note": "User-supplied raw counts and supplement; Table S1 contains 2173 genes, Table S2 contains 2681. Do not replace with counts stated in the article."
+}
