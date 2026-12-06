@@ -88,7 +88,15 @@ def main():
              "|---|" + "---:|" * len(METHODS)]
     indexed = scores.set_index(["dataset", "method"])
     for dataset, label in DATASETS.items():
-        cells = [f"{indexed.loc[(dataset, name), 'aupr']:.4f} / {indexed.loc[(dataset, name), 'auroc']:.4f}" for name in METHODS]
+        best = indexed.loc[dataset, ["aupr", "auroc"]].max()
+        cells = []
+        for name in METHODS:
+            values = []
+            for metric in ("aupr", "auroc"):
+                value = indexed.loc[(dataset, name), metric]
+                text = f"{value:.4f}"
+                values.append(f"**{text}**" if abs(value-best[metric]) < 1e-12 else text)
+            cells.append(" / ".join(values))
         table.append(f"| {label} | " + " | ".join(cells) + " |")
 
     def overview(prefix):
@@ -96,7 +104,7 @@ def main():
             "# CORGI", "",
             "Gene regulatory network inference by combining multiple algorithms. **Our best overall result is filtered raw ACAT**, which combines algorithm rankings after filtering methods for the input data type. GCN reconstruction remains an optional comparison.", "",
             "## Results", "",
-            "**Each cell is AUPR / AUROC. Higher is better for both.** All 13 datasets are shown individually; no dataset averages.", "",
+            "**Each cell is AUPR / AUROC. Higher is better for both.** Bold marks the best shown value for each metric in that dataset, including ties, using unrounded scores. All 13 datasets are shown individually; no dataset averages.", "",
             *table, "",
             "MF100 = DREAM4 multifactorial, 100 genes; TS10 = DREAM4 time series, 10 genes. AUPR is average precision. Both CORGI variants use the same eligible algorithms on each dataset.", "",
             "## Overall ranks — lower is better", "",
