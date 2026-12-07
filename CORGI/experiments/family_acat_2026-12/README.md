@@ -16,6 +16,14 @@ This keeps exactly the original filtered member sets: 30 per DREAM4 multifactori
 
 Weights enter the existing weighted Cauchy combination. They do not change algorithm scores before ranking and do not weight an already-combined ACAT result. The inputs remain rank-derived pseudo-p-values; this does not perform null calibration or establish statistical significance.
 
+## Result
+
+The fixed comparison completed on 2026-12-06 (Slurm job 2360484, exit 0), using one CPU and 94 seconds of wall time, excluding the queue. All 13 equal-weight baselines reproduced bit-for-bit, and all unchanged individual/baseline AUPR and AUROC values reproduced within 1e-12. The global prediction freeze preceded gold evaluation. Local validation: 176 tests passed, 1 skipped.
+
+Family weighting improved AUPR on **3/13** datasets and reduced it on **10/13**. E. coli improved from **0.107628 to 0.112874**, while simulated DREAM5 declined from **0.277488 to 0.268812** and yeast from **0.025222 to 0.024972**. In the matched 27-entry AUPR leaderboard, filtered raw ACAT ranks first (rank sum **51**) and family-weighted ACAT second (**61**), followed by GENIE3_RF (**64**). Against the same 25 individuals with each ensemble inserted separately, the ensemble rank sums are **48** and **51**. The current filtered raw ACAT default remains unchanged.
+
+See [all per-dataset AUPR/AUROC results, rank sums and TP/FP counts](TABLES.md). Complete metrics and FN counts are in `results.csv`; gained/lost true edges are in `edge_changes.csv`; exact active family weights are in `records/<dataset>/members.csv`. This tests one fixed taxonomy, not every possible redundancy correction. No family regrouping or weight tuning was performed after evaluation. COVID and nitrogen have not been recombined in this experiment.
+
 ## Reproduction on the HPC server
 
 From `/share/maize/ntanduk/GraphNeuralNetwork/CORGI`, with the existing frozen artifacts present:

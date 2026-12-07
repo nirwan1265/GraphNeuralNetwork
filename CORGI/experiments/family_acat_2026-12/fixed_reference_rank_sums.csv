@@ -1,0 +1,5 @@
+metric,method,datasets,rank_sum
+aupr,Family-weighted ACAT,13,51.0
+aupr,Filtered raw ACAT,13,48.0
+auroc,Family-weighted ACAT,13,63.0
+auroc,Filtered raw ACAT,13,53.0

@@ -1,0 +1,53 @@
+dataset,metric,method,rank,competitors
+dream4_mf100_1,aupr,Filtered raw ACAT,4.0,26
+dream4_mf100_1,aupr,Family-weighted ACAT,3.0,26
+dream4_mf100_1,auroc,Filtered raw ACAT,3.0,26
+dream4_mf100_1,auroc,Family-weighted ACAT,4.0,26
+dream4_mf100_2,aupr,Filtered raw ACAT,7.0,26
+dream4_mf100_2,aupr,Family-weighted ACAT,7.0,26
+dream4_mf100_2,auroc,Filtered raw ACAT,4.0,26
+dream4_mf100_2,auroc,Family-weighted ACAT,6.0,26
+dream4_mf100_3,aupr,Filtered raw ACAT,3.0,26
+dream4_mf100_3,aupr,Family-weighted ACAT,3.0,26
+dream4_mf100_3,auroc,Filtered raw ACAT,4.0,26
+dream4_mf100_3,auroc,Family-weighted ACAT,7.0,26
+dream4_mf100_4,aupr,Filtered raw ACAT,1.0,26
+dream4_mf100_4,aupr,Family-weighted ACAT,1.0,26
+dream4_mf100_4,auroc,Filtered raw ACAT,6.0,26
+dream4_mf100_4,auroc,Family-weighted ACAT,6.0,26
+dream4_mf100_5,aupr,Filtered raw ACAT,4.0,26
+dream4_mf100_5,aupr,Family-weighted ACAT,5.0,26
+dream4_mf100_5,auroc,Filtered raw ACAT,3.0,26
+dream4_mf100_5,auroc,Family-weighted ACAT,5.0,26
+dream4_ts10_1,aupr,Filtered raw ACAT,3.0,26
+dream4_ts10_1,aupr,Family-weighted ACAT,3.0,26
+dream4_ts10_1,auroc,Filtered raw ACAT,6.0,26
+dream4_ts10_1,auroc,Family-weighted ACAT,6.0,26
+dream4_ts10_2,aupr,Filtered raw ACAT,5.0,26
+dream4_ts10_2,aupr,Family-weighted ACAT,5.0,26
+dream4_ts10_2,auroc,Filtered raw ACAT,3.0,26
+dream4_ts10_2,auroc,Family-weighted ACAT,5.0,26
+dream4_ts10_3,aupr,Filtered raw ACAT,4.0,26
+dream4_ts10_3,aupr,Family-weighted ACAT,4.0,26
+dream4_ts10_3,auroc,Filtered raw ACAT,1.0,26
+dream4_ts10_3,auroc,Family-weighted ACAT,2.0,26
+dream4_ts10_4,aupr,Filtered raw ACAT,5.0,26
+dream4_ts10_4,aupr,Family-weighted ACAT,4.0,26
+dream4_ts10_4,auroc,Filtered raw ACAT,6.0,26
+dream4_ts10_4,auroc,Family-weighted ACAT,6.0,26
+dream4_ts10_5,aupr,Filtered raw ACAT,1.0,26
+dream4_ts10_5,aupr,Family-weighted ACAT,4.0,26
+dream4_ts10_5,auroc,Filtered raw ACAT,6.0,26
+dream4_ts10_5,auroc,Family-weighted ACAT,6.0,26
+dream5_net1_insilico,aupr,Filtered raw ACAT,5.0,26
+dream5_net1_insilico,aupr,Family-weighted ACAT,6.0,26
+dream5_net1_insilico,auroc,Filtered raw ACAT,6.0,26
+dream5_net1_insilico,auroc,Family-weighted ACAT,5.0,26
+dream5_net3_ecoli,aupr,Filtered raw ACAT,3.0,26
+dream5_net3_ecoli,aupr,Family-weighted ACAT,3.0,26
+dream5_net3_ecoli,auroc,Filtered raw ACAT,4.0,26
+dream5_net3_ecoli,auroc,Family-weighted ACAT,4.0,26
+dream5_net4_yeast,aupr,Filtered raw ACAT,3.0,26
+dream5_net4_yeast,aupr,Family-weighted ACAT,3.0,26
+dream5_net4_yeast,auroc,Filtered raw ACAT,1.0,26
+dream5_net4_yeast,auroc,Family-weighted ACAT,1.0,26

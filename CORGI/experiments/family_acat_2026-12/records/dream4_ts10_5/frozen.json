@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "dda82198b1ede4d4463b4c3e2f15207b984152e78a66f173d813642d2d5fa442",
+  "members_sha256": "bb9e025793cd8dd30ad8a16945fca681e2f0bd861d562fd8ff8781da504c6ad1",
+  "files": {
+    "family_acat.npy": "638f6a41a296297368241b6c9e06af0063eb4ed1099677b569153be43c8fa97d",
+    "equal_acat.npy": "be621dce7926b39f0bf5fb97cea1b4e1d0736ce3813f2bf36f2d9432c74247ae"
+  },
+  "baseline_bit_identical": true,
+  "pairs_sha256": "46ee052fd929bdd0ded46ff126cd6310d3ee746e7e1db72440d8022edefda782",
+  "wall_seconds": 0.25586917623877525,
+  "frozen_unix": 1796611173.3594353
+}

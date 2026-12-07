@@ -1,0 +1,3526 @@
+{
+  "datasets": [
+    "dream4_mf100_1",
+    "dream4_mf100_2",
+    "dream4_mf100_3",
+    "dream4_mf100_4",
+    "dream4_mf100_5",
+    "dream4_ts10_1",
+    "dream4_ts10_2",
+    "dream4_ts10_3",
+    "dream4_ts10_4",
+    "dream4_ts10_5",
+    "dream5_net1_insilico",
+    "dream5_net3_ecoli",
+    "dream5_net4_yeast"
+  ],
+  "created_unix": 1796611164.6780188,
+  "baseline_protocol_sha256": "7e622f505d970257a93591c1de0195af13cd124821e03c488f2c6b1827820801",
+  "baseline_seal_sha256": "a9d84695e90dd3951c8c6d47257f36fab64bb6413e49123b5b96335cebd94337",
+  "source_hashes": {
+    "experiments/family_acat_2026-12/predict.py": "2ebe8b146d5d31eefca7f0dd6d23549bb2226283d04324f55d716d19d8425e65",
+    "experiments/family_acat_2026-12/score.py": "114739d36bc9d4846ad3765ae92d72fcb7bab6a3a53826fee64fd5e098422910",
+    "experiments/family_acat_2026-12/families.json": "392aff4dfbaddef6a296b418a803638fcfa53434244f11f7b9051a69b1ac2214",
+    "experiments/filtered_acat_2026-12/common.py": "740d0240979ee6aebda4688b4a735b5e1e5df217e53303d539766c53263bace8",
+    "experiments/consensus_acat_pilot_2026-12/methods.py": "9e41de1f4ba8f7f35e47f581a6365ceababeb2c7a2bee9f2779f6ae44932088a",
+    "experiments/filtered_acat_2026-12/score.py": "8f77f71807790c1c084ed50914d6c6a4af5261562c06f05aeeac64fd19d31370",
+    "corgi/fusion/combine.py": "0045bd48f413f29eee07916d8faa017bb85f66100c8e6773b9eff6c4d622bd07",
+    "hpc/score_benchmarks.py": "1e30c9b5f008d42e9c4344576bfd5fac2f52979669b89411b4a1878ce5134028"
+  },
+  "rule": "Each represented family has input weight 1; each active member has weight 1/n_family.",
+  "families": {
+    "information": [
+      "ARACNE",
+      "BC3NET",
+      "C3NET",
+      "CLR",
+      "MRNET",
+      "MRNETB",
+      "CMI2NI",
+      "PCACMI",
+      "NARROMI",
+      "PIDC",
+      "PUC",
+      "TDARACNE"
+    ],
+    "trees": [
+      "GENIE3_RF",
+      "GENIE3_ET",
+      "GRNBOOST2",
+      "NONLINEARODES",
+      "RTPSTAR",
+      "DYNGENIE3",
+      "SWING"
+    ],
+    "regression": [
+      "ELASTICNET",
+      "INFERELATOR",
+      "TIGRESS_LITE",
+      "PLSNET",
+      "KBOOST",
+      "TIGRESS",
+      "SINCERITIES"
+    ],
+    "correlation": [
+      "PEARSON",
+      "WGCNA"
+    ],
+    "precision": [
+      "PPCOR",
+      "GENENET",
+      "PORTIA",
+      "GLASSO"
+    ],
+    "variance": [
+      "ANOVA"
+    ],
+    "bayesian": [
+      "BNLEARN",
+      "G1DBN",
+      "NETWORKBMA",
+      "SCANBMA"
+    ],
+    "ode": [
+      "SCODE"
+    ]
+  },
+  "gold_used_for_weights": false,
+  "tuning": false,
+  "inputs": {
+    "dream4_mf100_1": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        }
+      ]
+    },
+    "dream4_mf100_2": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        }
+      ]
+    },
+    "dream4_mf100_3": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        }
+      ]
+    },
+    "dream4_mf100_4": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        }
+      ]
+    },
+    "dream4_mf100_5": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.14285714285714285
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03571428571428571
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.012987012987012988
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.02857142857142857
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 6,
+          "input_weight": 0.16666666666666666,
+          "normalized_weight": 0.023809523809523808
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.07142857142857142
+        }
+      ]
+    },
+    "dream4_ts10_1": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "DYNGENIE3",
+        "ELASTICNET",
+        "G1DBN",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NETWORKBMA",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "SCANBMA",
+        "SCODE",
+        "SINCERITIES",
+        "SWING",
+        "TDARACNE",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "DYNGENIE3",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "G1DBN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NETWORKBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SCANBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "SCODE",
+          "family": "ode",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "SINCERITIES",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SWING",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TDARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        }
+      ]
+    },
+    "dream4_ts10_2": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "DYNGENIE3",
+        "ELASTICNET",
+        "G1DBN",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NETWORKBMA",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "SCANBMA",
+        "SCODE",
+        "SINCERITIES",
+        "SWING",
+        "TDARACNE",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "DYNGENIE3",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "G1DBN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NETWORKBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SCANBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "SCODE",
+          "family": "ode",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "SINCERITIES",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SWING",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TDARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        }
+      ]
+    },
+    "dream4_ts10_3": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "DYNGENIE3",
+        "ELASTICNET",
+        "G1DBN",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NETWORKBMA",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "SCANBMA",
+        "SCODE",
+        "SINCERITIES",
+        "SWING",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "DYNGENIE3",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "G1DBN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "NETWORKBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SCANBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "SCODE",
+          "family": "ode",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "SINCERITIES",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SWING",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        }
+      ]
+    },
+    "dream4_ts10_4": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "DYNGENIE3",
+        "ELASTICNET",
+        "G1DBN",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NETWORKBMA",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "SCANBMA",
+        "SCODE",
+        "SINCERITIES",
+        "SWING",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "DYNGENIE3",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "G1DBN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "NETWORKBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.011363636363636364
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SCANBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "SCODE",
+          "family": "ode",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "SINCERITIES",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SWING",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        }
+      ]
+    },
+    "dream4_ts10_5": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "BNLEARN",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "DYNGENIE3",
+        "ELASTICNET",
+        "G1DBN",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NETWORKBMA",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "SCANBMA",
+        "SCODE",
+        "SINCERITIES",
+        "SWING",
+        "TDARACNE",
+        "TIGRESS",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": false,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "BNLEARN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "DYNGENIE3",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "G1DBN",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "NETWORKBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SCANBMA",
+          "family": "bayesian",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.03125
+        },
+        {
+          "algorithm": "SCODE",
+          "family": "ode",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.125
+        },
+        {
+          "algorithm": "SINCERITIES",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "SWING",
+          "family": "trees",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TDARACNE",
+          "family": "information",
+          "family_members": 12,
+          "input_weight": 0.08333333333333333,
+          "normalized_weight": 0.010416666666666666
+        },
+        {
+          "algorithm": "TIGRESS",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 7,
+          "input_weight": 0.14285714285714285,
+          "normalized_weight": 0.017857142857142856
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.0625
+        }
+      ]
+    },
+    "dream5_net1_insilico": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GLASSO",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": true,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.16666666666666666
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.041666666666666664
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GLASSO",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.041666666666666664
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.041666666666666664
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 4,
+          "input_weight": 0.25,
+          "normalized_weight": 0.041666666666666664
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        }
+      ]
+    },
+    "dream5_net3_ecoli": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PIDC",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "PUC",
+        "RTPSTAR",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": true,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.16666666666666666
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        },
+        {
+          "algorithm": "PIDC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "PUC",
+          "family": "information",
+          "family_members": 11,
+          "input_weight": 0.09090909090909091,
+          "normalized_weight": 0.015151515151515152
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        }
+      ]
+    },
+    "dream5_net4_yeast": {
+      "members": [
+        "ANOVA",
+        "ARACNE",
+        "BC3NET",
+        "C3NET",
+        "CLR",
+        "CMI2NI",
+        "ELASTICNET",
+        "GENENET",
+        "GENIE3_ET",
+        "GENIE3_RF",
+        "GRNBOOST2",
+        "INFERELATOR",
+        "KBOOST",
+        "MRNET",
+        "MRNETB",
+        "NARROMI",
+        "NONLINEARODES",
+        "PCACMI",
+        "PEARSON",
+        "PLSNET",
+        "PORTIA",
+        "PPCOR",
+        "RTPSTAR",
+        "TIGRESS_LITE",
+        "WGCNA"
+      ],
+      "directed": true,
+      "weights": [
+        {
+          "algorithm": "ANOVA",
+          "family": "variance",
+          "family_members": 1,
+          "input_weight": 1.0,
+          "normalized_weight": 0.16666666666666666
+        },
+        {
+          "algorithm": "ARACNE",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "BC3NET",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "C3NET",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "CLR",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "CMI2NI",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "ELASTICNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENENET",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "GENIE3_ET",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GENIE3_RF",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "GRNBOOST2",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "INFERELATOR",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "KBOOST",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "MRNET",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "MRNETB",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "NARROMI",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "NONLINEARODES",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PCACMI",
+          "family": "information",
+          "family_members": 9,
+          "input_weight": 0.1111111111111111,
+          "normalized_weight": 0.018518518518518517
+        },
+        {
+          "algorithm": "PEARSON",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        },
+        {
+          "algorithm": "PLSNET",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "PORTIA",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "PPCOR",
+          "family": "precision",
+          "family_members": 3,
+          "input_weight": 0.3333333333333333,
+          "normalized_weight": 0.05555555555555555
+        },
+        {
+          "algorithm": "RTPSTAR",
+          "family": "trees",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "TIGRESS_LITE",
+          "family": "regression",
+          "family_members": 5,
+          "input_weight": 0.2,
+          "normalized_weight": 0.03333333333333333
+        },
+        {
+          "algorithm": "WGCNA",
+          "family": "correlation",
+          "family_members": 2,
+          "input_weight": 0.5,
+          "normalized_weight": 0.08333333333333333
+        }
+      ]
+    }
+  }
+}
