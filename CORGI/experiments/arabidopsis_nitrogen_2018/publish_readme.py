@@ -37,6 +37,10 @@ def validate():
         for name,digest in figure['files'].items():
             assert hashlib.sha256((PUBLISHED/tissue/name).read_bytes()).hexdigest()==digest
         assert figure['source_sha256']==summary['files']['top1000_annotated.csv']
+        module=json.loads((PUBLISHED/tissue/'module_figure_manifest.json').read_text())
+        assert module['source_sha256']==hashlib.sha256((PUBLISHED/tissue/'top100_edges.csv').read_bytes()).hexdigest()
+        for name,digest in module['files'].items():
+            assert hashlib.sha256((PUBLISHED/tissue/name).read_bytes()).hexdigest()==digest
         ranks=pd.read_csv(PUBLISHED/tissue/'top10_algorithm_ranks.csv')
         support=pd.read_csv(PUBLISHED/tissue/'top10_algorithm_support.csv')
         assert len(ranks)==210 and len(support)==10
@@ -54,6 +58,8 @@ def section(prefix):
     text=(PUBLISHED/'RESULTS.md').read_text()
     assert text.count('## Shoots\n') == 1
     text=text.replace('## Shoots\n', (PUBLISHED/'ROOT_MODULE.md').read_text()+'\n## Shoots\n', 1)
+    assert text.count('## Interpretation limits\n') == 1
+    text=text.replace('## Interpretation limits\n', (PUBLISHED/'SHOOT_MODULE.md').read_text()+'\n## Interpretation limits\n', 1)
     text += '\n'+NOTE+'\n\n'+(PUBLISHED/'CAVEATS.md').read_text()
     lines=text.splitlines()
     lines[0]='## Arabidopsis roots and shoots'
@@ -67,11 +73,11 @@ def section(prefix):
         expanded.append(line)
         for tissue in ('roots','shoots'):
             if line=='### '+tissue.capitalize():
-                figure=json.loads((PUBLISHED/tissue/'top100_figure_manifest.json').read_text())
+                figure=json.loads((PUBLISHED/tissue/'module_figure_manifest.json').read_text())
                 expanded += ['',
-                    f'![Top 100 {tissue} network predictions: {figure["nodes"]} genes; top 10 edges orange, ranks 11–100 gray.]({tissue}/top100_cytoscape.png)', '',
-                    f'**Top 100 predictions, involving {figure["nodes"]} genes.** Orange arrows highlight ACAT ranks 1–10; gray arrows show ranks 11–100. Teal boxes are genes. Arrows retain the predicted orientation and do not establish direct regulation. Displaying the top 100 is a visualization choice, not a significance cutoff.', '',
-                    f'[Full-resolution PNG]({tissue}/top100_cytoscape.png) · [Editable Cytoscape network]({tissue}/top100_cytoscape.cyjs) · [Top-100 edge list]({tissue}/top100_edges.csv)']
+                    f'![Selected {tissue} nitrogen-associated module: {figure["nodes"]} genes and {figure["edges"]} predictions.]({tissue}/nitrogen_module_cytoscape.png)', '',
+                    f'**Selected module: {figure["nodes"]} genes and {figure["edges"]} predictions from the frozen top 100.** Orange arrows mark {figure["highlighted_edges"]} edges among overall ranks 1–10; gray arrows mark ranks 11–100. Teal nodes are the five genes shared by the selected modules; pale blue marks other genes and purple marks the annotated TF ASR3. These colors do not indicate significance. Arrows preserve predicted orientation, not established regulation.', '',
+                    f'[Module PNG]({tissue}/nitrogen_module_cytoscape.png) · [Editable module]({tissue}/nitrogen_module_cytoscape.cyjs) · [Full top-100 PNG]({tissue}/top100_cytoscape.png) · [Editable Cytoscape network]({tissue}/top100_cytoscape.cyjs) · [Top-100 edge list]({tissue}/top100_edges.csv)']
     lines=expanded
     text='\n'.join(lines)+'\n'
     text=re.sub(r'\]\(((?:roots|shoots)/[^)]+)\)',lambda m:f']({prefix}{PREFIX}{m[1]})',text)

@@ -1,0 +1,715 @@
+{
+  "format_version": "1.0",
+  "generated_by": "cytoscape-3.10.2",
+  "target_cytoscapejs_version": "~2.1",
+  "data": {
+    "shared_name": "CORGI shoots nitrogen module | selected within top 100",
+    "name": "CORGI shoots nitrogen module | selected within top 100",
+    "description": "Post hoc illustrative module; all top-100 edges among specified genes retained. No causal validation.",
+    "SUID": 3474,
+    "__Annotations": [],
+    "selected": true
+  },
+  "elements": {
+    "nodes": [
+      {
+        "data": {
+          "id": "3547",
+          "shared_name": "AT5G41670",
+          "symbol": "PGD3",
+          "locus_id": "AT5G41670",
+          "name": "AT5G41670",
+          "SUID": 3547,
+          "label": "PGD3\nAT5G41670",
+          "id_original": "AT5G41670",
+          "selected": false,
+          "group": "Shared core"
+        },
+        "position": {
+          "x": 258.10971141125543,
+          "y": 375.2006687312992
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3544",
+          "shared_name": "AT5G40850",
+          "symbol": "UPM1",
+          "locus_id": "AT5G40850",
+          "name": "AT5G40850",
+          "SUID": 3544,
+          "label": "UPM1\nAT5G40850",
+          "id_original": "AT5G40850",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 438.3097114112554,
+          "y": 364.10930361048304
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3541",
+          "shared_name": "AT5G40470",
+          "symbol": "AT5G40470",
+          "locus_id": "AT5G40470",
+          "name": "AT5G40470",
+          "SUID": 3541,
+          "label": "AT5G40470",
+          "id_original": "AT5G40470",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 618.4066575764266,
+          "y": 334.5993284200803
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3538",
+          "shared_name": "AT3G47520",
+          "symbol": "MDH",
+          "locus_id": "AT3G47520",
+          "name": "AT3G47520",
+          "SUID": 3538,
+          "label": "MDH\nAT3G47520",
+          "id_original": "AT3G47520",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 135.3819573140858,
+          "y": 486.18670333536534
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3535",
+          "shared_name": "AT3G02910",
+          "symbol": "AT3G02910",
+          "locus_id": "AT3G02910",
+          "name": "AT3G02910",
+          "SUID": 3535,
+          "label": "AT3G02910",
+          "id_original": "AT3G02910",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 550.390419581329,
+          "y": 467.8776562703241
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3532",
+          "shared_name": "AT2G33550",
+          "symbol": "ASR3",
+          "locus_id": "AT2G33550",
+          "name": "AT2G33550",
+          "SUID": 3532,
+          "label": "ASR3\nAT2G33550",
+          "id_original": "AT2G33550",
+          "selected": false,
+          "group": "TF"
+        },
+        "position": {
+          "x": 425.58085539519755,
+          "y": 21.0
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3529",
+          "shared_name": "AT2G27510",
+          "symbol": "FD3",
+          "locus_id": "AT2G27510",
+          "name": "AT2G27510",
+          "SUID": 3529,
+          "label": "FD3\nAT2G27510",
+          "id_original": "AT2G27510",
+          "selected": false,
+          "group": "Shared core"
+        },
+        "position": {
+          "x": 72.5,
+          "y": 388.54023383993956
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3526",
+          "shared_name": "AT2G15620",
+          "symbol": "NIR1",
+          "locus_id": "AT2G15620",
+          "name": "AT2G15620",
+          "SUID": 3526,
+          "label": "NIR1\nAT2G15620",
+          "id_original": "AT2G15620",
+          "selected": false,
+          "group": "Shared core"
+        },
+        "position": {
+          "x": 150.0045684545502,
+          "y": 266.6470242707821
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3523",
+          "shared_name": "AT1G64190",
+          "symbol": "PGD1",
+          "locus_id": "AT1G64190",
+          "name": "AT1G64190",
+          "SUID": 3523,
+          "label": "PGD1\nAT1G64190",
+          "id_original": "AT1G64190",
+          "selected": false,
+          "group": "Shared core"
+        },
+        "position": {
+          "x": 315.5819573140858,
+          "y": 505.64025628512525
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3520",
+          "shared_name": "AT1G63940",
+          "symbol": "MDAR6",
+          "locus_id": "AT1G63940",
+          "name": "AT1G63940",
+          "SUID": 3520,
+          "label": "MDAR6\nAT1G63940",
+          "id_original": "AT1G63940",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 223.03332778483994,
+          "y": 169.27183093366682
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3517",
+          "shared_name": "AT1G30510",
+          "symbol": "RFNR2",
+          "locus_id": "AT1G30510",
+          "name": "AT1G30510",
+          "SUID": 3517,
+          "label": "RFNR2\nAT1G30510",
+          "id_original": "AT1G30510",
+          "selected": false,
+          "group": "Shared core"
+        },
+        "position": {
+          "x": 403.23332778483996,
+          "y": 140.54086327795883
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3514",
+          "shared_name": "AT1G24280",
+          "symbol": "G6PD3",
+          "locus_id": "AT1G24280",
+          "name": "AT1G24280",
+          "SUID": 3514,
+          "label": "G6PD3\nAT1G24280",
+          "id_original": "AT1G24280",
+          "selected": false,
+          "group": "Additional"
+        },
+        "position": {
+          "x": 353.34337726687085,
+          "y": 265.76977846548493
+        },
+        "selected": false
+      }
+    ],
+    "edges": [
+      {
+        "data": {
+          "id": "3613",
+          "source": "3547",
+          "target": "3523",
+          "acat_rank_score": 4.778167679962087,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 78.0,
+          "SUID": 3613,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_78",
+          "selected": false,
+          "target_original": "AT1G64190"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3592",
+          "source": "3547",
+          "target": "3529",
+          "acat_rank_score": 4.910418911007767,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 52.0,
+          "SUID": 3592,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_52",
+          "selected": false,
+          "target_original": "AT2G27510"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3568",
+          "source": "3547",
+          "target": "3526",
+          "acat_rank_score": 5.252758642716727,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 26.0,
+          "SUID": 3568,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_26",
+          "selected": false,
+          "target_original": "AT2G15620"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3565",
+          "source": "3547",
+          "target": "3514",
+          "acat_rank_score": 5.3830285821155694,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 14.0,
+          "SUID": 3565,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_14",
+          "selected": false,
+          "target_original": "AT1G24280"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3556",
+          "source": "3547",
+          "target": "3538",
+          "acat_rank_score": 5.448744245083498,
+          "highlight": "Top 10",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 9.0,
+          "SUID": 3556,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_9",
+          "selected": false,
+          "target_original": "AT3G47520"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3550",
+          "source": "3547",
+          "target": "3544",
+          "acat_rank_score": 5.4568955016339995,
+          "highlight": "Top 10",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 6.0,
+          "SUID": 3550,
+          "source_original": "AT5G41670",
+          "id_original": "shoots_module_6",
+          "selected": false,
+          "target_original": "AT5G40850"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3607",
+          "source": "3544",
+          "target": "3541",
+          "acat_rank_score": 4.8129277823024905,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 73.0,
+          "SUID": 3607,
+          "source_original": "AT5G40850",
+          "id_original": "shoots_module_73",
+          "selected": false,
+          "target_original": "AT5G40470"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3574",
+          "source": "3544",
+          "target": "3535",
+          "acat_rank_score": 5.173068819804973,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 31.0,
+          "SUID": 3574,
+          "source_original": "AT5G40850",
+          "id_original": "shoots_module_31",
+          "selected": false,
+          "target_original": "AT3G02910"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3553",
+          "source": "3544",
+          "target": "3547",
+          "acat_rank_score": 5.456284520316901,
+          "highlight": "Top 10",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 7.0,
+          "SUID": 3553,
+          "source_original": "AT5G40850",
+          "id_original": "shoots_module_7",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3610",
+          "source": "3541",
+          "target": "3544",
+          "acat_rank_score": 4.809452085496557,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 74.0,
+          "SUID": 3610,
+          "source_original": "AT5G40470",
+          "id_original": "shoots_module_74",
+          "selected": false,
+          "target_original": "AT5G40850"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3595",
+          "source": "3538",
+          "target": "3523",
+          "acat_rank_score": 4.871582291289585,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 61.0,
+          "SUID": 3595,
+          "source_original": "AT3G47520",
+          "id_original": "shoots_module_61",
+          "selected": false,
+          "target_original": "AT1G64190"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3559",
+          "source": "3538",
+          "target": "3547",
+          "acat_rank_score": 5.442223325096371,
+          "highlight": "Top 10",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 10.0,
+          "SUID": 3559,
+          "source_original": "AT3G47520",
+          "id_original": "shoots_module_10",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3577",
+          "source": "3535",
+          "target": "3544",
+          "acat_rank_score": 5.172311361252297,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 32.0,
+          "SUID": 3577,
+          "source_original": "AT3G02910",
+          "id_original": "shoots_module_32",
+          "selected": false,
+          "target_original": "AT5G40850"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3625",
+          "source": "3529",
+          "target": "3547",
+          "acat_rank_score": 4.702486083581397,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 91.0,
+          "SUID": 3625,
+          "source_original": "AT2G27510",
+          "id_original": "shoots_module_91",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3586",
+          "source": "3526",
+          "target": "3520",
+          "acat_rank_score": 4.929571155428681,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 49.0,
+          "SUID": 3586,
+          "source_original": "AT2G15620",
+          "id_original": "shoots_module_49",
+          "selected": false,
+          "target_original": "AT1G63940"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3571",
+          "source": "3526",
+          "target": "3547",
+          "acat_rank_score": 5.23210474103899,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 27.0,
+          "SUID": 3571,
+          "source_original": "AT2G15620",
+          "id_original": "shoots_module_27",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3619",
+          "source": "3523",
+          "target": "3547",
+          "acat_rank_score": 4.73046633586617,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 87.0,
+          "SUID": 3619,
+          "source_original": "AT1G64190",
+          "id_original": "shoots_module_87",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3601",
+          "source": "3523",
+          "target": "3538",
+          "acat_rank_score": 4.83894420058968,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 67.0,
+          "SUID": 3601,
+          "source_original": "AT1G64190",
+          "id_original": "shoots_module_67",
+          "selected": false,
+          "target_original": "AT3G47520"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3589",
+          "source": "3520",
+          "target": "3514",
+          "acat_rank_score": 4.928611714095416,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 50.0,
+          "SUID": 3589,
+          "source_original": "AT1G63940",
+          "id_original": "shoots_module_50",
+          "selected": false,
+          "target_original": "AT1G24280"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3616",
+          "source": "3517",
+          "target": "3532",
+          "acat_rank_score": 4.747708977473647,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 83.0,
+          "SUID": 3616,
+          "source_original": "AT1G30510",
+          "id_original": "shoots_module_83",
+          "selected": false,
+          "target_original": "AT2G33550"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3604",
+          "source": "3517",
+          "target": "3520",
+          "acat_rank_score": 4.822444443182798,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 71.0,
+          "SUID": 3604,
+          "source_original": "AT1G30510",
+          "id_original": "shoots_module_71",
+          "selected": false,
+          "target_original": "AT1G63940"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3598",
+          "source": "3517",
+          "target": "3514",
+          "acat_rank_score": 4.84149501334035,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 66.0,
+          "SUID": 3598,
+          "source_original": "AT1G30510",
+          "id_original": "shoots_module_66",
+          "selected": false,
+          "target_original": "AT1G24280"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3622",
+          "source": "3514",
+          "target": "3544",
+          "acat_rank_score": 4.708369500666062,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 89.0,
+          "SUID": 3622,
+          "source_original": "AT1G24280",
+          "id_original": "shoots_module_89",
+          "selected": false,
+          "target_original": "AT5G40850"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3583",
+          "source": "3514",
+          "target": "3517",
+          "acat_rank_score": 4.9516523135443045,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 47.0,
+          "SUID": 3583,
+          "source_original": "AT1G24280",
+          "id_original": "shoots_module_47",
+          "selected": false,
+          "target_original": "AT1G30510"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3580",
+          "source": "3514",
+          "target": "3520",
+          "acat_rank_score": 5.11153423172818,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 35.0,
+          "SUID": 3580,
+          "source_original": "AT1G24280",
+          "id_original": "shoots_module_35",
+          "selected": false,
+          "target_original": "AT1G63940"
+        },
+        "selected": false
+      },
+      {
+        "data": {
+          "id": "3562",
+          "source": "3514",
+          "target": "3547",
+          "acat_rank_score": 5.408397548521002,
+          "highlight": "Ranks 11-100",
+          "shared_interaction": "predicted",
+          "interaction": "predicted",
+          "rank": 13.0,
+          "SUID": 3562,
+          "source_original": "AT1G24280",
+          "id_original": "shoots_module_13",
+          "selected": false,
+          "target_original": "AT5G41670"
+        },
+        "selected": false
+      }
+    ]
+  }
+}

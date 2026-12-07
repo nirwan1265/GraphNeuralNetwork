@@ -90,3 +90,16 @@ python experiments/arabidopsis_nitrogen_2018/publish_readme.py
 ```
 
 No algorithm inference, ACAT recombination, ranking changes or regulatory gold standards are involved. The renderer creates its own networks and style; existing COVID networks are preserved.
+
+## Focused nitrogen-associated module figures
+
+The public READMEs show post hoc modules selected within the frozen top 100: 7 genes/15 edges in roots and 12 genes/26 edges in shoots. All top-100 edges between the stated module genes are retained. The original full top-100 figures and ranked edge lists remain available. Sources and the biological interpretation are in `published/ROOT_MODULE.md` and `published/SHOOT_MODULE.md`; interpretation caveats are at the end of the public README section.
+
+With Cytoscape running locally (CyREST port 1234), reproduce the figures and refresh the README blocks from the repository root:
+
+```bash
+python CORGI/experiments/arabidopsis_nitrogen_2018/render_nitrogen_modules.py
+python CORGI/experiments/arabidopsis_nitrogen_2018/publish_readme.py
+```
+
+Each tissue's `module_figure_manifest.json` records the gene selection, frozen source hash, output hashes and Cytoscape version. These commands do not run inference or evaluate against regulatory labels.

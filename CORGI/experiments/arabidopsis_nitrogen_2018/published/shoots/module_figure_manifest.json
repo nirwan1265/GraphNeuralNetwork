@@ -1,0 +1,45 @@
+{
+  "tissue": "shoots",
+  "nodes": 12,
+  "edges": 26,
+  "highlighted_edges": 4,
+  "selected_genes": [
+    "AT1G24280",
+    "AT1G30510",
+    "AT1G63940",
+    "AT1G64190",
+    "AT2G15620",
+    "AT2G27510",
+    "AT2G33550",
+    "AT3G02910",
+    "AT3G47520",
+    "AT5G40470",
+    "AT5G40850",
+    "AT5G41670"
+  ],
+  "shared_module_genes": [
+    "AT1G30510",
+    "AT1G64190",
+    "AT2G15620",
+    "AT2G27510",
+    "AT5G41670"
+  ],
+  "source_file": "top100_edges.csv",
+  "source_sha256": "c072089bb512fdaec2473142916e57b049ec006edbf29b7082e5bb746087ae5c",
+  "selection": "Post hoc gene set recognized by the user; retain every frozen top-100 edge between selected genes",
+  "annotations": "Display aliases verified from linked sources in ROOT_MODULE.md and SHOOT_MODULE.md; no scores changed",
+  "cytoscape": {
+    "apiVersion": "v1",
+    "cytoscapeVersion": "3.10.2"
+  },
+  "network_suid": 3474,
+  "style": "CORGI nitrogen selected modules v1",
+  "script_sha256": "80e080bc16172f956a43efed73d079a44ff9ef15971908fdc57225ad1acd755a",
+  "files": {
+    "nitrogen_module_edges.csv": "8b0da88e3d20744c2755c92273104816f8c14bf47fba831156525c40589a3528",
+    "nitrogen_module_cytoscape.cyjs": "4e1c161f797eae0e00272ad45c791411a03c3c2a63bf99d767bf735994754af2",
+    "nitrogen_module_cytoscape.png": "fa819adfcc4687c068247c5bcd62138fa003d9ee315dc071d45aed9d9ced006a"
+  },
+  "no_inference": true,
+  "no_gold": true
+}

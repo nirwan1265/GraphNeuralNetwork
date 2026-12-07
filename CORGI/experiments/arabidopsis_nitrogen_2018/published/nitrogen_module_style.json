@@ -1,0 +1,161 @@
+{
+  "title": "CORGI nitrogen selected modules v1",
+  "defaults": [
+    {
+      "visualProperty": "NETWORK_BACKGROUND_PAINT",
+      "value": "#FFFFFF"
+    },
+    {
+      "visualProperty": "NETWORK_FORCE_HIGH_DETAIL",
+      "value": true
+    },
+    {
+      "visualProperty": "NODE_SHAPE",
+      "value": "ROUND_RECTANGLE"
+    },
+    {
+      "visualProperty": "NODE_WIDTH",
+      "value": 145.0
+    },
+    {
+      "visualProperty": "NODE_HEIGHT",
+      "value": 42.0
+    },
+    {
+      "visualProperty": "NODE_FILL_COLOR",
+      "value": "#D9EFEB"
+    },
+    {
+      "visualProperty": "NODE_BORDER_PAINT",
+      "value": "#267C72"
+    },
+    {
+      "visualProperty": "NODE_BORDER_WIDTH",
+      "value": 1.0
+    },
+    {
+      "visualProperty": "NODE_LABEL_COLOR",
+      "value": "#18333A"
+    },
+    {
+      "visualProperty": "NODE_LABEL_FONT_SIZE",
+      "value": 14
+    },
+    {
+      "visualProperty": "NODE_LABEL_FONT_FACE",
+      "value": "SansSerif,plain,14"
+    },
+    {
+      "visualProperty": "NODE_LABEL_WIDTH",
+      "value": 140.0
+    },
+    {
+      "visualProperty": "EDGE_WIDTH",
+      "value": 2.0
+    },
+    {
+      "visualProperty": "EDGE_CURVED",
+      "value": true
+    },
+    {
+      "visualProperty": "EDGE_STACKING",
+      "value": "AUTO_BEND"
+    },
+    {
+      "visualProperty": "EDGE_SOURCE_ARROW_SHAPE",
+      "value": "NONE"
+    },
+    {
+      "visualProperty": "EDGE_TARGET_ARROW_SHAPE",
+      "value": "DELTA"
+    },
+    {
+      "visualProperty": "EDGE_STROKE_UNSELECTED_PAINT",
+      "value": "#85939F"
+    },
+    {
+      "visualProperty": "EDGE_TARGET_ARROW_UNSELECTED_PAINT",
+      "value": "#85939F"
+    },
+    {
+      "visualProperty": "EDGE_TRANSPARENCY",
+      "value": 230
+    }
+  ],
+  "mappings": [
+    {
+      "mappingType": "discrete",
+      "mappingColumn": "highlight",
+      "mappingColumnType": "String",
+      "visualProperty": "EDGE_STROKE_UNSELECTED_PAINT",
+      "map": [
+        {
+          "key": "Top 10",
+          "value": "#D97820"
+        },
+        {
+          "key": "Ranks 11-100",
+          "value": "#85939F"
+        }
+      ]
+    },
+    {
+      "mappingType": "discrete",
+      "mappingColumn": "highlight",
+      "mappingColumnType": "String",
+      "visualProperty": "EDGE_TARGET_ARROW_UNSELECTED_PAINT",
+      "map": [
+        {
+          "key": "Top 10",
+          "value": "#D97820"
+        },
+        {
+          "key": "Ranks 11-100",
+          "value": "#85939F"
+        }
+      ]
+    },
+    {
+      "mappingType": "discrete",
+      "mappingColumn": "highlight",
+      "mappingColumnType": "String",
+      "visualProperty": "EDGE_WIDTH",
+      "map": [
+        {
+          "key": "Top 10",
+          "value": "4.0"
+        },
+        {
+          "key": "Ranks 11-100",
+          "value": "2.0"
+        }
+      ]
+    },
+    {
+      "mappingType": "passthrough",
+      "mappingColumn": "label",
+      "mappingColumnType": "String",
+      "visualProperty": "NODE_LABEL"
+    },
+    {
+      "mappingType": "discrete",
+      "mappingColumn": "group",
+      "mappingColumnType": "String",
+      "visualProperty": "NODE_FILL_COLOR",
+      "map": [
+        {
+          "key": "Shared core",
+          "value": "#BDE5DC"
+        },
+        {
+          "key": "Additional",
+          "value": "#E3EDF5"
+        },
+        {
+          "key": "TF",
+          "value": "#DED0F0"
+        }
+      ]
+    }
+  ]
+}

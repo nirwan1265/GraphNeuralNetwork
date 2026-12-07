@@ -1,0 +1,40 @@
+{
+  "tissue": "roots",
+  "nodes": 7,
+  "edges": 15,
+  "highlighted_edges": 6,
+  "selected_genes": [
+    "AT1G30510",
+    "AT1G64190",
+    "AT2G15620",
+    "AT2G27510",
+    "AT3G60750",
+    "AT4G25835",
+    "AT5G41670"
+  ],
+  "shared_module_genes": [
+    "AT1G30510",
+    "AT1G64190",
+    "AT2G15620",
+    "AT2G27510",
+    "AT5G41670"
+  ],
+  "source_file": "top100_edges.csv",
+  "source_sha256": "ac7b6d4e5958260aafee58a9cee91403a1511e22f957f53e15fb7f1f2c1081a8",
+  "selection": "Post hoc gene set recognized by the user; retain every frozen top-100 edge between selected genes",
+  "annotations": "Display aliases verified from linked sources in ROOT_MODULE.md and SHOOT_MODULE.md; no scores changed",
+  "cytoscape": {
+    "apiVersion": "v1",
+    "cytoscapeVersion": "3.10.2"
+  },
+  "network_suid": 3260,
+  "style": "CORGI nitrogen selected modules v1",
+  "script_sha256": "80e080bc16172f956a43efed73d079a44ff9ef15971908fdc57225ad1acd755a",
+  "files": {
+    "nitrogen_module_edges.csv": "1a9f04ba14641d98315078856a40a09a1c45ecbe1396844b7e206bd246afeb16",
+    "nitrogen_module_cytoscape.cyjs": "1bd67b14dba3989a6b8e31ca9ba52e1ec45116a82fc448a3183d782ab06a96d7",
+    "nitrogen_module_cytoscape.png": "34cc6947d756dcb5dfcb6dc00fe42fb081a25693bc2fe54cbb1d203418f9601c"
+  },
+  "no_inference": true,
+  "no_gold": true
+}
