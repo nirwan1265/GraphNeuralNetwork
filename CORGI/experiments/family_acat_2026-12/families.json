@@ -1,0 +1,10 @@
+{
+  "information": ["ARACNE", "BC3NET", "C3NET", "CLR", "MRNET", "MRNETB", "CMI2NI", "PCACMI", "NARROMI", "PIDC", "PUC", "TDARACNE"],
+  "trees": ["GENIE3_RF", "GENIE3_ET", "GRNBOOST2", "NONLINEARODES", "RTPSTAR", "DYNGENIE3", "SWING"],
+  "regression": ["ELASTICNET", "INFERELATOR", "TIGRESS_LITE", "PLSNET", "KBOOST", "TIGRESS", "SINCERITIES"],
+  "correlation": ["PEARSON", "WGCNA"],
+  "precision": ["PPCOR", "GENENET", "PORTIA", "GLASSO"],
+  "variance": ["ANOVA"],
+  "bayesian": ["BNLEARN", "G1DBN", "NETWORKBMA", "SCANBMA"],
+  "ode": ["SCODE"]
+}
