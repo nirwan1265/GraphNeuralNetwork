@@ -32,6 +32,11 @@ def validate():
         for name,digest in summary['files'].items():
             assert hashlib.sha256((PUBLISHED/tissue/name).read_bytes()).hexdigest()==digest
         assert summary['top1000_acat_scores_reproduced']
+        figure=json.loads((PUBLISHED/tissue/'top100_figure_manifest.json').read_text())
+        assert figure['edges']==100 and figure['highlighted_edges']==10
+        for name,digest in figure['files'].items():
+            assert hashlib.sha256((PUBLISHED/tissue/name).read_bytes()).hexdigest()==digest
+        assert figure['source_sha256']==summary['files']['top1000_annotated.csv']
         ranks=pd.read_csv(PUBLISHED/tissue/'top10_algorithm_ranks.csv')
         support=pd.read_csv(PUBLISHED/tissue/'top10_algorithm_support.csv')
         assert len(ranks)==210 and len(support)==10
@@ -55,6 +60,17 @@ def section(prefix):
         elif line.startswith('### '):
             lines[i]='#'+line
     lines[1:1]=['',NOTE]
+    expanded=[]
+    for line in lines:
+        expanded.append(line)
+        for tissue in ('roots','shoots'):
+            if line=='### '+tissue.capitalize():
+                figure=json.loads((PUBLISHED/tissue/'top100_figure_manifest.json').read_text())
+                expanded += ['',
+                    f'![Top 100 {tissue} network predictions: {figure["nodes"]} genes; top 10 edges orange, ranks 11–100 gray.]({tissue}/top100_cytoscape.png)', '',
+                    f'**Top 100 predictions, involving {figure["nodes"]} genes.** Orange arrows highlight ACAT ranks 1–10; gray arrows show ranks 11–100. Teal boxes are genes. Arrows retain the predicted orientation and do not establish direct regulation. Displaying the top 100 is a visualization choice, not a significance cutoff.', '',
+                    f'[Full-resolution PNG]({tissue}/top100_cytoscape.png) · [Editable Cytoscape network]({tissue}/top100_cytoscape.cyjs) · [Top-100 edge list]({tissue}/top100_edges.csv)']
+    lines=expanded
     text='\n'.join(lines)+'\n'
     text=re.sub(r'\]\(((?:roots|shoots)/[^)]+)\)',lambda m:f']({prefix}{PREFIX}{m[1]})',text)
     return START+'\n'+text+END+'\n\n'

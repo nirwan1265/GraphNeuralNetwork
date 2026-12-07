@@ -75,3 +75,18 @@ Under each of `artifacts/roots/` and `artifacts/shoots/`:
 - `combined/filtered_raw_acat.csv.gz`, `top1000.csv`, `members.txt`, `manifest.json`.
 
 Generated artifacts are ignored by Git. Retrieve them locally by rsync after completion; push reports from the Mac, not the server. Regulatory validation will be a separate analysis of frozen outputs.
+
+## Cytoscape top-100 figures
+
+The frozen filtered raw ACAT top 100 ordered edges are displayed separately for [roots](published/roots/top100_cytoscape.png) and [shoots](published/shoots/top100_cytoscape.png). Roots contain 107 genes and shoots 91. Orange arrows highlight exactly ranks 1–10; gray arrows show ranks 11–100. Teal nodes use the supplied gene symbols when available, otherwise the AT locus identifier. Reciprocal predictions remain separate edges. These are candidate associations; the visual cutoff and arrow direction do not establish significance or direct regulation.
+
+Each tissue's published directory contains `top100_edges.csv`, the PNG, an editable `.cyjs` network with final node positions, and `top100_figure_manifest.json` linking the figure to the hashed frozen top-1,000 source. `published/top100_cytoscape_style.json` records the color and width mappings. Both networks were rendered in Cytoscape 3.10.2, using Kamada–Kawai component coordinates with spacing and packing to avoid overlapping labels, rendered and exported by Cytoscape. The figures are embedded directly beside each tissue's existing tables in both repository READMEs.
+
+To reproduce with Cytoscape running locally and its CyREST service available on port 1234, from `CORGI/`:
+
+```bash
+python experiments/arabidopsis_nitrogen_2018/render_cytoscape.py
+python experiments/arabidopsis_nitrogen_2018/publish_readme.py
+```
+
+No algorithm inference, ACAT recombination, ranking changes or regulatory gold standards are involved. The renderer creates its own networks and style; existing COVID networks are preserved.

@@ -1,6 +1,10 @@
 # CORGI
 
-Gene regulatory network inference by combining multiple algorithms. **Our recommended workflow is filtered raw ACAT**: select eligible algorithms for the dataset and combine their raw edge rankings with equal algorithm weights. It has the best overall result among the combinations in the benchmark below. GCN reconstruction remains an optional comparison.
+**CORGI — Cauchy-cOmbined Relational Graph Inference** — is a framework for inferring gene regulatory networks from gene-expression data. It brings together multiple inference approaches, including correlation, mutual information, regression and tree ensembles, to produce one ranked list of candidate gene connections. The registry contains **48 methods and variants**; each analysis uses a selected subset based on the available data, runtime requirements and supported implementations.
+
+**Our recommended workflow is filtered raw ACAT.** Each eligible algorithm independently scores candidate gene pairs. CORGI converts those scores into within-algorithm ranks and combines the rank-derived values using **ACAT, a Cauchy-based combination**, with equal weight for each selected algorithm. The resulting network prioritizes edges using evidence from multiple methods. ACAT scores express relative support; they are not calibrated probabilities of regulation, and agreement among related algorithms is not independent biological confirmation.
+
+Across the **13 DREAM4 and DREAM5 datasets** below, filtered raw ACAT has the lowest overall AUPR rank sum among the methods in this comparison, although it does not win every dataset. Known regulatory edges are reserved for benchmark evaluation, not algorithm selection or combination weights. **GCN reconstruction remains an optional comparison.** We also apply filtered raw ACAT to COVID-positive longitudinal expression data and Arabidopsis nitrogen-response data, analysing roots and shoots separately.
 
 ## Results
 
@@ -107,6 +111,12 @@ Support means a positive-scoring edge in each algorithm’s **top 10 ordered pai
 
 ### Roots
 
+![Top 100 roots network predictions: 107 genes; top 10 edges orange, ranks 11–100 gray.](experiments/arabidopsis_nitrogen_2018/published/roots/top100_cytoscape.png)
+
+**Top 100 predictions, involving 107 genes.** Orange arrows highlight ACAT ranks 1–10; gray arrows show ranks 11–100. Teal boxes are genes. Arrows retain the predicted orientation and do not establish direct regulation. Displaying the top 100 is a visualization choice, not a significance cutoff.
+
+[Full-resolution PNG](experiments/arabidopsis_nitrogen_2018/published/roots/top100_cytoscape.png) · [Editable Cytoscape network](experiments/arabidopsis_nitrogen_2018/published/roots/top100_cytoscape.cyjs) · [Top-100 edge list](experiments/arabidopsis_nitrogen_2018/published/roots/top100_edges.csv)
+
 All 21 methods completed; 2,681 genes, 57 samples. Frozen top-1,000 ACAT scores were reproduced from the saved member outputs.
 
 | ACAT rank | Edge | ACAT score | Algorithms also ranking it in their top 10 (exact rank) | Count |
@@ -153,6 +163,12 @@ Columns refer to the ACAT edge ranks above. Bold indicates top-10 membership.
 [Support CSV](experiments/arabidopsis_nitrogen_2018/published/roots/top10_algorithm_support.csv) · [All exact ranks](experiments/arabidopsis_nitrogen_2018/published/roots/top10_algorithm_ranks.csv) · [Top 1,000 annotated edges](experiments/arabidopsis_nitrogen_2018/published/roots/top1000_annotated.csv) · [Runtime](experiments/arabidopsis_nitrogen_2018/published/roots/runtime.csv)
 
 ### Shoots
+
+![Top 100 shoots network predictions: 91 genes; top 10 edges orange, ranks 11–100 gray.](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_cytoscape.png)
+
+**Top 100 predictions, involving 91 genes.** Orange arrows highlight ACAT ranks 1–10; gray arrows show ranks 11–100. Teal boxes are genes. Arrows retain the predicted orientation and do not establish direct regulation. Displaying the top 100 is a visualization choice, not a significance cutoff.
+
+[Full-resolution PNG](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_cytoscape.png) · [Editable Cytoscape network](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_cytoscape.cyjs) · [Top-100 edge list](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_edges.csv)
 
 All 21 methods completed; 2,166 genes, 56 samples. Frozen top-1,000 ACAT scores were reproduced from the saved member outputs.
 

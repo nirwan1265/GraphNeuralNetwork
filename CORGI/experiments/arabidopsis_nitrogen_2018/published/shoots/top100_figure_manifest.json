@@ -1,0 +1,34 @@
+{
+  "tissue": "shoots",
+  "nodes": 91,
+  "edges": 100,
+  "highlighted_edges": 10,
+  "source_file": "top1000_annotated.csv",
+  "source_sha256": "556ca90d5bf745f5dd8c5af763d4d78ab8efcae2b37f4f4d2de903c4b3f7eac8",
+  "cytoscape": {
+    "apiVersion": "v1",
+    "cytoscapeVersion": "3.10.2"
+  },
+  "network_suid": 2192,
+  "style": "CORGI nitrogen top100",
+  "layout": {
+    "network": "2192",
+    "defaultSpringLength": "100",
+    "numIterations": "1000",
+    "isDeterministic": "true"
+  },
+  "component_packing": "Kamada-Kawai component coordinates; nonoverlapping 145x42 gene boxes; 2600-unit rows; 100/110-unit component gaps",
+  "components": 31,
+  "export_margin_scale": 0.9,
+  "node_size_locked": false,
+  "style_sha256": "5c3234e74d6536f3425d83d677e5ce492acba72821ef929190fcbd0801b1a285",
+  "script_sha256": "b77622bd26fc56338cb8cd24b62e6600e597fcfd557216cd8570518cb9d88662",
+  "selection": "Frozen ACAT ranks 1-100; highlight ranks 1-10",
+  "no_inference": true,
+  "no_gold": true,
+  "files": {
+    "top100_edges.csv": "c072089bb512fdaec2473142916e57b049ec006edbf29b7082e5bb746087ae5c",
+    "top100_cytoscape.cyjs": "f067e8c44dc8886842ef9bd459ad3aa8d3391890d98b61053080d0a3165c76f0",
+    "top100_cytoscape.png": "977b55ef695770a427b17f5ae00b1db02671b7858dbcb590b8941a66cfce9f08"
+  }
+}
