@@ -18,7 +18,7 @@ NOTE = (
     '`minet` estimator (`spearman`, `disc="none"`) with different network-selection rules; '
     'C3NET uses its own mutual-information-based selection. Four agreeing methods therefore '
     'do not establish four independent confirmations. Repeated support from related methods '
-    'can give a shared signal more influence in equal-weight ACAT; the counts below measure '
+    'can give a shared signal more influence in equal-weight ACAT; the support counts measure '
     'algorithm membership, not independent votes or biological confidence. The matching '
     '1–2 ranks for the leading root pair reflect equal scores for its two mirrored directions. '
     '[Estimator documentation](https://bioconductor.org/packages/release/bioc/manuals/minet/man/minet.pdf)'
@@ -52,6 +52,9 @@ def validate():
 
 def section(prefix):
     text=(PUBLISHED/'RESULTS.md').read_text()
+    assert text.count('## Shoots\n') == 1
+    text=text.replace('## Shoots\n', (PUBLISHED/'ROOT_MODULE.md').read_text()+'\n## Shoots\n', 1)
+    text += '\n'+NOTE+'\n\n'+(PUBLISHED/'CAVEATS.md').read_text()
     lines=text.splitlines()
     lines[0]='## Arabidopsis roots and shoots'
     for i,line in enumerate(lines[1:],1):
@@ -59,7 +62,6 @@ def section(prefix):
             lines[i]='#'+line
         elif line.startswith('### '):
             lines[i]='#'+line
-    lines[1:1]=['',NOTE]
     expanded=[]
     for line in lines:
         expanded.append(line)

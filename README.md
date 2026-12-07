@@ -105,8 +105,6 @@ ACAT scores are uncalibrated rank-based scores. These networks are exploratory p
 <!-- ARABIDOPSIS_RESULTS_START -->
 ## Arabidopsis roots and shoots
 
-**Agreement is not independent evidence.** ARACNE, C3NET, MRNET and MRNETB are related mutual-information methods. In this frozen run, ARACNE, MRNET and MRNETB use the same `minet` estimator (`spearman`, `disc="none"`) with different network-selection rules; C3NET uses its own mutual-information-based selection. Four agreeing methods therefore do not establish four independent confirmations. Repeated support from related methods can give a shared signal more influence in equal-weight ACAT; the counts below measure algorithm membership, not independent votes or biological confidence. The matching 1–2 ranks for the leading root pair reflect equal scores for its two mirrored directions. [Estimator documentation](https://bioconductor.org/packages/release/bioc/manuals/minet/man/minet.pdf)
-
 Support means a positive-scoring edge in each algorithm’s **top 10 ordered pairs**, including all ties at tenth position. A rank range gives the exact positions tied at that score. Undirected algorithms contribute mirrored scores; their support does not establish regulation or direction. No regulatory gold standard was read. Names are from the supplied DEG workbook; missing names retain the AT locus identifier.
 
 ### Roots
@@ -161,6 +159,35 @@ Columns refer to the ACAT edge ranks above. Bold indicates top-10 membership.
 | WGCNA | 1857–1858 | 1857–1858 | 113–114 | 113–114 | 20867–20868 | 49473–49474 | 581871–581872 | 11–12 | 11–12 | 11873–11874 |
 
 [Support CSV](CORGI/experiments/arabidopsis_nitrogen_2018/published/roots/top10_algorithm_support.csv) · [All exact ranks](CORGI/experiments/arabidopsis_nitrogen_2018/published/roots/top10_algorithm_ranks.csv) · [Top 1,000 annotated edges](CORGI/experiments/arabidopsis_nitrogen_2018/published/roots/top1000_annotated.csv) · [Runtime](CORGI/experiments/arabidopsis_nitrogen_2018/published/roots/runtime.csv)
+
+#### Root module: nitrogen assimilation and NADPH supply
+
+**The root network contains a biologically coherent group connecting pentose-phosphate metabolism, electron transfer and nitrite reduction.** Among the seven genes below, the frozen top-100 network contains 15 directed predictions, including six of the top 10. PGD3–TKL1 occupies ranks 1–2, PGD3–PGD1 ranks 3–4, and PGD3–NIR1 ranks 8–9 (the two directions are counted separately). [Exact module edges](CORGI/experiments/arabidopsis_nitrogen_2018/published/roots/nitrogen_module_edges.csv).
+
+This module is visible in the root Cytoscape figure above. Orange edges are overall ACAT ranks 1–10; gray edges are ranks 11–100. The arrows are expression-derived predictions, not biochemical reaction arrows.
+
+| Gene / locus | Established function relevant to this group |
+| --- | --- |
+| **PGD3 — AT5G41670** | 6-phosphogluconate dehydrogenase; produces NADPH in the oxidative pentose phosphate pathway. [PGD study](https://academic.oup.com/plphys/article/171/1/192/6114929) |
+| **PGD1 — AT1G64190** | Another 6-phosphogluconate dehydrogenase isoform, linking the same pathway to reductant supply. [PGD study](https://academic.oup.com/plphys/article/171/1/192/6114929) |
+| **TKL1 — AT3G60750** | Transketolase; rearranges sugar phosphates in the nonoxidative pentose phosphate pathway. It does not itself produce NADPH. [Annotation](https://www.uniprot.org/uniprotkb/F4JBY2/entry) |
+| **RFNR2 — AT1G30510** | Root-type ferredoxin–NADP reductase, connecting NADPH and ferredoxin electron transfer. [Annotation](https://www.ncbi.nlm.nih.gov/gene/839930) |
+| **FD3 — AT2G27510** | Ferredoxin 3, an electron carrier. [Annotation](https://www.ncbi.nlm.nih.gov/gene/817297) |
+| **NIR1 — AT2G15620** | Ferredoxin-dependent nitrite reductase, which reduces nitrite to ammonium. [Annotation](https://www.ncbi.nlm.nih.gov/nuccore/AY142685) |
+| **AT4G25835** | Annotated AAA-type ATPase / P-loop NTPase-family protein. Its connection to nitrogen assimilation in this subnetwork remains unresolved. [Annotation](https://ncbi.nlm.nih.gov/geoprofiles/55557427) |
+
+**Biochemical context.** In nonphotosynthetic root plastids, NADPH from the oxidative pentose phosphate pathway can supply electrons through root-type ferredoxin reductase and ferredoxin to nitrite reductase. This connects carbon metabolism to the reduction of nitrite into ammonium. [Wang et al., 2000](https://pmc.ncbi.nlm.nih.gov/articles/PMC149118/).
+
+```mermaid
+flowchart LR
+    PPP["Oxidative pentose phosphate pathway<br/>PGD1 / PGD3"] -->|"produces"| NADPH["NADPH"]
+    NADPH -->|"root FNR: RFNR2"| FD["Reduced ferredoxin<br/>FD3"]
+    FD -->|"electron donation to NIR1"| NIR["Nitrite → ammonium"]
+```
+
+*This schematic summarizes known biochemical roles; it is not an inferred regulatory path. PGD1/PGD3 act on 6-phosphogluconate, not directly on glucose-6-phosphate. TKL1 participates in associated nonoxidative sugar-phosphate rearrangements. The displayed inferred network does not contain every step of the schematic: RFNR2 → FD3 and FD3 → NIR1 are absent from its top 100 edges.*
+
+Earlier Arabidopsis experiments reported coordinated nitrate responses involving nitrite reductase, ferredoxin/reductase and pentose-phosphate enzymes, supporting this functional interpretation. Thus, CORGI brings together genes with a plausible shared role in the root nitrogen response. This is a qualitative biological observation, not a measured improvement in regulatory-edge accuracy. [Wang et al., 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC166997/).
 
 ### Shoots
 
@@ -220,6 +247,14 @@ Columns refer to the ACAT edge ranks above. Bold indicates top-10 membership.
 The two top-1,000 lists share 43 ordered edges. They have different DEG candidate universes; this is descriptive overlap, not a matched accuracy comparison.
 
 ACAT scores are uncalibrated rank aggregates. These results measure agreement and expression-derived associations, not recovery of validated regulatory edges. AUPR/AUROC and claims of biological accuracy require separate independent evaluation.
+
+**Agreement is not independent evidence.** ARACNE, C3NET, MRNET and MRNETB are related mutual-information methods. In this frozen run, ARACNE, MRNET and MRNETB use the same `minet` estimator (`spearman`, `disc="none"`) with different network-selection rules; C3NET uses its own mutual-information-based selection. Four agreeing methods therefore do not establish four independent confirmations. Repeated support from related methods can give a shared signal more influence in equal-weight ACAT; the support counts measure algorithm membership, not independent votes or biological confidence. The matching 1–2 ranks for the leading root pair reflect equal scores for its two mirrored directions. [Estimator documentation](https://bioconductor.org/packages/release/bioc/manuals/minet/man/minet.pdf)
+
+**Co-expression can explain these connections.** Genes can respond together to nitrogen treatment, shared upstream regulators or other common influences without directly regulating one another. Symmetric association methods also contribute mirrored edges, so reciprocal arrows do not establish reciprocal regulation. This network does not demonstrate that NLP7 binds or controls these particular genes.
+
+**Regulators were not restricted to transcription factors.** The root and shoot runs considered ordered pairs among their selected DEGs. A metabolic enzyme can therefore become a network hub without being a transcriptional regulator. TF annotation or TF-restricted inference would be a separate analysis; neither has been applied here.
+
+**These are descriptive, selected examples.** The genes were already selected for differential expression, and this module was identified after viewing the network. Functional coherence is encouraging but is not an independent validation or a formal enrichment test. AT4G25835 cannot yet be assigned a nitrogen-metabolism role or dismissed as a stress bystander from these edges alone.
 <!-- ARABIDOPSIS_RESULTS_END -->
 
 [Installation and usage](CORGI/README.md#installation) · [Data-type filtering](CORGI/docs/DATA_TYPE_SELECTION.md)

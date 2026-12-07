@@ -1,0 +1,5 @@
+**Co-expression can explain these connections.** Genes can respond together to nitrogen treatment, shared upstream regulators or other common influences without directly regulating one another. Symmetric association methods also contribute mirrored edges, so reciprocal arrows do not establish reciprocal regulation. This network does not demonstrate that NLP7 binds or controls these particular genes.
+
+**Regulators were not restricted to transcription factors.** The root and shoot runs considered ordered pairs among their selected DEGs. A metabolic enzyme can therefore become a network hub without being a transcriptional regulator. TF annotation or TF-restricted inference would be a separate analysis; neither has been applied here.
+
+**These are descriptive, selected examples.** The genes were already selected for differential expression, and this module was identified after viewing the network. Functional coherence is encouraging but is not an independent validation or a formal enrichment test. AT4G25835 cannot yet be assigned a nitrogen-metabolism role or dismissed as a stress bystander from these edges alone.
