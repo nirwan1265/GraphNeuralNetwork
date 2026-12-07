@@ -24,12 +24,12 @@
   "layout": "Shoot additions above; five shared genes central; root additions below. Plant is a schematic, not expression localization evidence.",
   "selection": "Same post hoc gene sets and frozen top-100 edge budgets as the separate module figures",
   "files": {
-    "combined_nitrogen_module.png": "8f79a41c45c5c328bcdddbb065ffa43011b3988b38dc55eb1b6ac87bfa1ea94c",
-    "combined_nitrogen_module.svg": "3127628b08cd6bcba5643f34144cd0036d487e150d21b2ce65f01944da2fa392",
-    "combined_nitrogen_module.pdf": "ba7861baa32c606b70f2f2db1485a7867824ccc469f78d63cb2b647b8900f9a1",
+    "combined_nitrogen_module.png": "a6bb37c2efe5afcb7db1b221e991fe46788763513dfbb676002424e02c626777",
+    "combined_nitrogen_module.svg": "4c2a627ae333e4649ec4782b88c26a65b508d1e70e7dc969dd5591dd7718e99d",
+    "combined_nitrogen_module.pdf": "c0c2cb55c0a1dd69a30f1628393efb7697b493ffeaea9ef03a59027b2ec497dd",
     "combined_nitrogen_module_edges.csv": "4ef22708b26dfaee744c6acda8a878c5030f7d89764d02f751260cd3cdffdbae"
   },
-  "script_sha256": "1e8a08a9c5835360421b739fea7fae3f62a18887cc5627f9d4d4da9387a5cfc1",
+  "script_sha256": "5a324a9cdbb69fa54d0a4a9b0d5d8889af32af1976490109aed4a78343b3f17e",
   "no_inference": true,
   "no_gold": true
 }

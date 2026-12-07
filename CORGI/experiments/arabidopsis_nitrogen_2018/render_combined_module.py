@@ -77,24 +77,84 @@ def main():
     ax.text(3.7,7.25,'SHARED GENES',weight='bold',fontsize=14,color=COLORS['both'])
     ax.text(3.7,3.65,'ROOTS',weight='bold',fontsize=15,color=COLORS['roots'])
     ax.text(11.0,3.65,'7 genes · 15 directed predictions',fontsize=12,color='#61717A')
-    # Schematic Arabidopsis: rosette, flowering stem and branching root.
-    green='#638D55'; light='#A7C48E'
-    ax.plot([1.7,1.7,1.88,1.8],[5.75,8.0,10.1,11.65],color=green,lw=3,zorder=2)
-    for x,y,w,h,a in [(1.05,7.3,1.8,.7,32),(2.3,7.6,1.8,.7,-32),(.98,8.2,1.5,.6,32),(2.35,8.5,1.5,.6,-30),(1.25,9.2,1.1,.45,38),(2.2,9.8,.9,.4,-35)]:
-        ax.add_patch(Ellipse((x,y),w,h,angle=a,facecolor=light,edgecolor=green,lw=1.2,zorder=2))
-        ax.plot([1.75,x],[y-.35,y],color=green,lw=1,zorder=3)
-    for x,y in [(1.8,11.65),(1.25,11.1),(2.4,11.3)]:
-        ax.plot([1.82,x],[10.65,y],color=green,lw=1.3)
-        for dx,dy in [(-.12,0),(.12,0),(0,-.12),(0,.12)]:
-            ax.add_patch(Ellipse((x+dx,y+dy),.22,.19,facecolor='#FCFCF6',edgecolor='#B7BEA3',lw=.7,zorder=4))
-        ax.scatter([x],[y],s=12,c='#E5BE53',zorder=5)
-    rootcolor='#907451'
-    for coords in [[(1.7,5.75),(1.8,4.3),(1.5,2.1)],[(1.76,4.9),(.7,4.3),(.55,3.1)],[(1.75,4.35),(2.65,3.9),(2.95,2.7)],[(1.65,3.25),(.95,2.8),(.65,2.0)],[(1.7,3.8),(2.15,3.05),(2.25,2.3)]]:
-        path=MPath(coords,[MPath.MOVETO,MPath.CURVE3,MPath.CURVE3])
-        ax.add_patch(PathPatch(path,facecolor='none',edgecolor=rootcolor,lw=2,zorder=2))
-    ax.scatter([1.7],[5.75],s=60,c=COLORS['both'],zorder=5)
-    ax.plot([1.85,3.25],[5.75,5.75],ls=(0,(3,3)),color=COLORS['both'],lw=1.2)
-    ax.text(1.7,1.65,'Schematic plant',ha='center',fontsize=10,color='#72807D')
+    # Original vector illustration guided by the user's botanical reference:
+    # basal rosette, slender inflorescence, four-petalled flowers and fine roots.
+    import numpy as np
+    green='#749846'; dark='#64863C'
+
+    def curve(points, color, width, z=2):
+        codes=[MPath.MOVETO]+[MPath.CURVE4]*(len(points)-1)
+        ax.add_patch(PathPatch(MPath(points,codes),facecolor='none',edgecolor=color,
+                              lw=width,capstyle='round',zorder=z))
+
+    def leaf(base, tip, width, fill, z=4):
+        base=np.array(base); tip=np.array(tip)
+        axis=tip-base; normal=np.array([-axis[1],axis[0]])/np.linalg.norm(axis)
+        points=[base,base+.24*axis+width*.9*normal,
+                base+.82*axis+width*normal,tip,
+                base+.87*axis-width*.7*normal,
+                base+.28*axis-width*.85*normal,base]
+        ax.add_patch(PathPatch(MPath(points,[MPath.MOVETO]+[MPath.CURVE4]*6),
+                              facecolor=fill,edgecolor=green,lw=.75,zorder=z))
+        curve([base,base+.3*axis,base+.7*axis,base+.96*axis],dark,.55,z+1)
+        for t in (.37,.56,.72):
+            start=base+t*axis
+            for sign in (-1,1):
+                end=base+(t+.15)*axis+sign*width*.39*normal
+                ax.plot([start[0],end[0]],[start[1],end[1]],
+                        color=dark,lw=.35,alpha=.55,zorder=z+1)
+
+    # The root crown stays aligned with the shared-gene band.
+    crown=(1.68,5.75)
+    curve([crown,(1.72,7.4),(1.66,9.3),(1.76,11.25)],green,1.9)
+    # Sparse ascending branches and narrow siliques / cauline leaves.
+    for branch in [[(1.71,8.2),(1.4,8.8),(.88,9.15),(.65,9.85)],
+                   [(1.72,8.3),(2.03,8.85),(2.54,9.2),(2.68,9.85)],
+                   [(1.75,10.0),(1.42,10.55),(1.08,10.65),(.95,11.0)],
+                   [(1.74,10.1),(2.0,10.55),(2.18,10.85),(2.36,11.25)]]:
+        curve(branch,green,1.1)
+    leaf((.84,9.33),(.55,10.12),.045,'#90B85D',3)
+    leaf((2.48,9.42),(2.72,10.13),.04,'#90B85D',3)
+    leaf((2.12,10.72),(2.43,11.4),.055,'#90B85D',3)
+    # Fine taproot and lateral roots, tapering away from the crown.
+    root='#A5A77A'
+    curve([crown,(1.61,4.65),(1.82,3.45),(1.67,2.3)],root,1.15)
+    for points in [
+        [(1.68,5.25),(1.4,5.02),(1.18,4.86),(1.03,4.48)],
+        [(1.69,4.98),(1.98,4.72),(2.19,4.6),(2.34,4.17)],
+        [(1.70,4.62),(1.4,4.41),(1.15,4.06),(1.06,3.69)],
+        [(1.73,4.26),(1.98,4.02),(2.15,3.79),(2.2,3.47)],
+        [(1.73,3.89),(1.52,3.68),(1.37,3.41),(1.3,3.11)],
+        [(1.73,3.53),(1.91,3.28),(2.03,3.06),(2.02,2.8)],
+        [(1.71,3.14),(1.55,2.97),(1.52,2.73),(1.48,2.56)],
+        [(1.24,4.91),(1.16,4.59),(.97,4.5),(.91,4.28)],
+        [(2.06,4.68),(2.1,4.43),(2.07,4.25),(2.14,4.05)],
+        [(1.38,4.34),(1.24,4.23),(.96,4.2),(.89,4.02)],
+        [(2.02,3.94),(2.24,3.85),(2.37,3.68),(2.42,3.54)],
+        [(1.47,3.55),(1.5,3.37),(1.42,3.17),(1.49,2.98)]]:
+        curve(points,root,.62)
+    # Leaves radiate from one basal rosette rather than up the flowering stem.
+    for tip,width,fill in [((.48,7.18),.33,'#88B457'),
+                           ((2.56,7.55),.34,'#86AF50'),
+                           ((.25,6.13),.36,'#93BC60'),
+                           ((2.96,6.57),.35,'#8BB452'),
+                           ((.52,5.03),.35,'#8AB459'),
+                           ((2.96,5.45),.37,'#82AB4F'),
+                           ((1.27,6.82),.14,'#91B65C'),
+                           ((2.19,4.86),.25,'#93BB60')]:
+        leaf(crown,tip,width,fill)
+    # Small white cruciform flowers and buds on a loose inflorescence.
+    for x,y in [(1.76,11.73),(1.16,11.43),(2.14,11.58)]:
+        curve([(1.75,10.85),(x,11.1),(x-.08,y-.25),(x,y)],green,.85)
+        for dx,dy,angle in [(-.11,.025,20),(.11,-.025,20),(.025,.14,-15),(-.025,-.14,-15)]:
+            ax.add_patch(Ellipse((x+dx,y+dy),.20,.27,angle=angle,
+                                facecolor='#FFFEF4',edgecolor='#AAB48A',lw=.6,zorder=6))
+        ax.scatter([x],[y],s=8,c='#C0B950',zorder=7)
+    for x,y,a in [(1.42,11.94,-20),(.95,11.03,35),(1.94,11.96,25)]:
+        curve([(1.76,11.1),(x,11.4),(x-.05,y-.14),(x,y)],green,.7)
+        ax.add_patch(Ellipse((x,y),.12,.23,angle=a,facecolor='#CED9A3',edgecolor=green,lw=.6,zorder=5))
+    ax.plot([1.87,3.25],[5.75,5.75],ls=(0,(3,3)),color=COLORS['both'],lw=1.0,zorder=1)
+    ax.text(1.7,1.65,'Schematic Arabidopsis',ha='center',fontsize=10,color='#72807D')
     # Nodes use locus identifiers even when no short symbol is available.
     boxes={}
     for gene,(x,y) in POS.items():
