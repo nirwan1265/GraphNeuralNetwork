@@ -27,6 +27,12 @@ NOTE = (
 
 def validate():
     import pandas as pd
+    combined=json.loads((PUBLISHED/'combined_nitrogen_module_manifest.json').read_text())
+    assert combined['nodes']==14 and combined['unique_directed_edges']==35
+    for name,digest in combined['files'].items():
+        assert hashlib.sha256((PUBLISHED/name).read_bytes()).hexdigest()==digest
+    for tissue,digest in combined['source_hashes'].items():
+        assert hashlib.sha256((PUBLISHED/tissue/'nitrogen_module_edges.csv').read_bytes()).hexdigest()==digest
     for tissue in ('roots','shoots'):
         summary=json.loads((PUBLISHED/tissue/'summary.json').read_text())
         for name,digest in summary['files'].items():
@@ -71,12 +77,16 @@ def section(prefix):
     expanded=[]
     for line in lines:
         expanded.append(line)
+        if line=='## Arabidopsis roots and shoots':
+            base=prefix+PREFIX
+            expanded += ['',
+                f'![Combined root and shoot nitrogen-associated modules: shoots above, five shared genes centrally, roots below.]({base}combined_nitrogen_module.png)', '',
+                '**Shared centre, different organ networks.** PGD3, PGD1, NIR1, RFNR2 and FD3 are shown once in the central green band beside the schematic plant’s shoot–root junction. Additional genes in the selected shoot module are above; those in the selected root module are below. Orange edges occur in the shoot ranking, blue in the root ranking, and green in both, within each frozen top 100. Double-headed arrows represent two reciprocal predictions with the same organ membership. All 15 root and 26 shoot predictions are retained (35 distinct directed edges, six shared). Gene placement is schematic and does not establish organ-exclusive expression, biochemical flow or direct regulation.', '',
+                f'[PNG]({base}combined_nitrogen_module.png) · [Editable vector SVG]({base}combined_nitrogen_module.svg) · [PDF]({base}combined_nitrogen_module.pdf) · [Exact edges and organ ranks]({base}combined_nitrogen_module_edges.csv)', '']
         for tissue in ('roots','shoots'):
             if line=='### '+tissue.capitalize():
                 figure=json.loads((PUBLISHED/tissue/'module_figure_manifest.json').read_text())
                 expanded += ['',
-                    f'![Selected {tissue} nitrogen-associated module: {figure["nodes"]} genes and {figure["edges"]} predictions.]({tissue}/nitrogen_module_cytoscape.png)', '',
-                    f'**Selected module: {figure["nodes"]} genes and {figure["edges"]} predictions from the frozen top 100.** Orange arrows mark {figure["highlighted_edges"]} edges among overall ranks 1–10; gray arrows mark ranks 11–100. Teal nodes are the five genes shared by the selected modules; pale blue marks other genes and purple marks the annotated TF ASR3. These colors do not indicate significance. Arrows preserve predicted orientation, not established regulation.', '',
                     f'[Module PNG]({tissue}/nitrogen_module_cytoscape.png) · [Editable module]({tissue}/nitrogen_module_cytoscape.cyjs) · [Full top-100 PNG]({tissue}/top100_cytoscape.png) · [Editable Cytoscape network]({tissue}/top100_cytoscape.cyjs) · [Top-100 edge list]({tissue}/top100_edges.csv)']
     lines=expanded
     text='\n'.join(lines)+'\n'

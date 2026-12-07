@@ -1,0 +1,35 @@
+{
+  "nodes": 14,
+  "shared_nodes": [
+    "AT1G30510",
+    "AT1G64190",
+    "AT2G15620",
+    "AT2G27510",
+    "AT5G41670"
+  ],
+  "unique_directed_edges": 35,
+  "root_directed_edges": 15,
+  "shoot_directed_edges": 26,
+  "shared_directed_edges": 6,
+  "drawn_links": 20,
+  "source_hashes": {
+    "roots": "1a9f04ba14641d98315078856a40a09a1c45ecbe1396844b7e206bd246afeb16",
+    "shoots": "8b0da88e3d20744c2755c92273104816f8c14bf47fba831156525c40589a3528"
+  },
+  "source_files": {
+    "roots": "roots/nitrogen_module_edges.csv",
+    "shoots": "shoots/nitrogen_module_edges.csv"
+  },
+  "reciprocal_rule": "Collapse reciprocal directed predictions only when tissue membership is identical; use two arrowheads",
+  "layout": "Shoot additions above; five shared genes central; root additions below. Plant is a schematic, not expression localization evidence.",
+  "selection": "Same post hoc gene sets and frozen top-100 edge budgets as the separate module figures",
+  "files": {
+    "combined_nitrogen_module.png": "8f79a41c45c5c328bcdddbb065ffa43011b3988b38dc55eb1b6ac87bfa1ea94c",
+    "combined_nitrogen_module.svg": "3127628b08cd6bcba5643f34144cd0036d487e150d21b2ce65f01944da2fa392",
+    "combined_nitrogen_module.pdf": "ba7861baa32c606b70f2f2db1485a7867824ccc469f78d63cb2b647b8900f9a1",
+    "combined_nitrogen_module_edges.csv": "4ef22708b26dfaee744c6acda8a878c5030f7d89764d02f751260cd3cdffdbae"
+  },
+  "script_sha256": "1e8a08a9c5835360421b739fea7fae3f62a18887cc5627f9d4d4da9387a5cfc1",
+  "no_inference": true,
+  "no_gold": true
+}

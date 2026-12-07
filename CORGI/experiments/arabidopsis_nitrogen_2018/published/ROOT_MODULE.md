@@ -2,7 +2,7 @@
 
 **The root network contains a biologically coherent group connecting pentose-phosphate metabolism, electron transfer and nitrite reduction.** Among the seven genes below, the frozen top-100 network contains 15 directed predictions, including six of the top 10. PGD3–TKL1 occupies ranks 1–2, PGD3–PGD1 ranks 3–4, and PGD3–NIR1 ranks 8–9 (the two directions are counted separately). [Exact module edges](roots/nitrogen_module_edges.csv).
 
-This module is visible in the root Cytoscape figure above. Orange edges are overall ACAT ranks 1–10; gray edges are ranks 11–100. The arrows are expression-derived predictions, not biochemical reaction arrows.
+This module is included in the combined figure above, where edge colour identifies organ membership. In the separately linked Cytoscape view, orange marks overall ACAT ranks 1–10 and gray marks ranks 11–100. In both views, arrows are expression-derived predictions, not biochemical reaction arrows.
 
 | Gene / locus | Established function relevant to this group |
 | --- | --- |

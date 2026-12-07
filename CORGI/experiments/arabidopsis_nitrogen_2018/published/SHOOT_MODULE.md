@@ -32,7 +32,7 @@ UPM1 and ASR3 also occur elsewhere in the full root top-100 network, so the extr
 
 ### Why show these modules rather than every edge?
 
-The two main figures display **selected modules within the same frozen top 100**, retaining every edge between the listed module genes at that budget. They were chosen after inspecting the networks and recognizing biological themes; they are illustrative examples, not an unbiased summary of the full rankings. The complete top-100 figures, editable networks and top-1,000 ranked edge tables remain linked for inspection.
+The combined main figure displays **selected modules within each organ’s frozen top 100**, retaining every edge between the listed module genes at that budget. It places the five shared genes centrally, shoot-module additions above and root-module additions below; the separate Cytoscape views remain downloadable. They were chosen after inspecting the networks and recognizing biological themes; they are illustrative examples, not an unbiased summary of the full rankings. The complete top-100 figures, editable networks and top-1,000 ranked edge tables remain linked for inspection.
 
 | Display budget (ordered edges) | Root genes represented | Shoot genes represented |
 | --- | --- | --- |

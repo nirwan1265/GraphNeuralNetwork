@@ -105,13 +105,16 @@ ACAT scores are uncalibrated rank-based scores. These networks are exploratory p
 <!-- ARABIDOPSIS_RESULTS_START -->
 ## Arabidopsis roots and shoots
 
+![Combined root and shoot nitrogen-associated modules: shoots above, five shared genes centrally, roots below.](experiments/arabidopsis_nitrogen_2018/published/combined_nitrogen_module.png)
+
+**Shared centre, different organ networks.** PGD3, PGD1, NIR1, RFNR2 and FD3 are shown once in the central green band beside the schematic plant’s shoot–root junction. Additional genes in the selected shoot module are above; those in the selected root module are below. Orange edges occur in the shoot ranking, blue in the root ranking, and green in both, within each frozen top 100. Double-headed arrows represent two reciprocal predictions with the same organ membership. All 15 root and 26 shoot predictions are retained (35 distinct directed edges, six shared). Gene placement is schematic and does not establish organ-exclusive expression, biochemical flow or direct regulation.
+
+[PNG](experiments/arabidopsis_nitrogen_2018/published/combined_nitrogen_module.png) · [Editable vector SVG](experiments/arabidopsis_nitrogen_2018/published/combined_nitrogen_module.svg) · [PDF](experiments/arabidopsis_nitrogen_2018/published/combined_nitrogen_module.pdf) · [Exact edges and organ ranks](experiments/arabidopsis_nitrogen_2018/published/combined_nitrogen_module_edges.csv)
+
+
 Support means a positive-scoring edge in each algorithm’s **top 10 ordered pairs**, including all ties at tenth position. A rank range gives the exact positions tied at that score. Undirected algorithms contribute mirrored scores; their support does not establish regulation or direction. No regulatory gold standard was read. Names are from the supplied DEG workbook; missing names retain the AT locus identifier.
 
 ### Roots
-
-![Selected roots nitrogen-associated module: 7 genes and 15 predictions.](experiments/arabidopsis_nitrogen_2018/published/roots/nitrogen_module_cytoscape.png)
-
-**Selected module: 7 genes and 15 predictions from the frozen top 100.** Orange arrows mark 6 edges among overall ranks 1–10; gray arrows mark ranks 11–100. Teal nodes are the five genes shared by the selected modules; pale blue marks other genes and purple marks the annotated TF ASR3. These colors do not indicate significance. Arrows preserve predicted orientation, not established regulation.
 
 [Module PNG](experiments/arabidopsis_nitrogen_2018/published/roots/nitrogen_module_cytoscape.png) · [Editable module](experiments/arabidopsis_nitrogen_2018/published/roots/nitrogen_module_cytoscape.cyjs) · [Full top-100 PNG](experiments/arabidopsis_nitrogen_2018/published/roots/top100_cytoscape.png) · [Editable Cytoscape network](experiments/arabidopsis_nitrogen_2018/published/roots/top100_cytoscape.cyjs) · [Top-100 edge list](experiments/arabidopsis_nitrogen_2018/published/roots/top100_edges.csv)
 
@@ -164,7 +167,7 @@ Columns refer to the ACAT edge ranks above. Bold indicates top-10 membership.
 
 **The root network contains a biologically coherent group connecting pentose-phosphate metabolism, electron transfer and nitrite reduction.** Among the seven genes below, the frozen top-100 network contains 15 directed predictions, including six of the top 10. PGD3–TKL1 occupies ranks 1–2, PGD3–PGD1 ranks 3–4, and PGD3–NIR1 ranks 8–9 (the two directions are counted separately). [Exact module edges](experiments/arabidopsis_nitrogen_2018/published/roots/nitrogen_module_edges.csv).
 
-This module is visible in the root Cytoscape figure above. Orange edges are overall ACAT ranks 1–10; gray edges are ranks 11–100. The arrows are expression-derived predictions, not biochemical reaction arrows.
+This module is included in the combined figure above, where edge colour identifies organ membership. In the separately linked Cytoscape view, orange marks overall ACAT ranks 1–10 and gray marks ranks 11–100. In both views, arrows are expression-derived predictions, not biochemical reaction arrows.
 
 | Gene / locus | Established function relevant to this group |
 | --- | --- |
@@ -190,10 +193,6 @@ flowchart LR
 Earlier Arabidopsis experiments reported coordinated nitrate responses involving nitrite reductase, ferredoxin/reductase and pentose-phosphate enzymes, supporting this functional interpretation. Thus, CORGI brings together genes with a plausible shared role in the root nitrogen response. This is a qualitative biological observation, not a measured improvement in regulatory-edge accuracy. [Wang et al., 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC166997/).
 
 ### Shoots
-
-![Selected shoots nitrogen-associated module: 12 genes and 26 predictions.](experiments/arabidopsis_nitrogen_2018/published/shoots/nitrogen_module_cytoscape.png)
-
-**Selected module: 12 genes and 26 predictions from the frozen top 100.** Orange arrows mark 4 edges among overall ranks 1–10; gray arrows mark ranks 11–100. Teal nodes are the five genes shared by the selected modules; pale blue marks other genes and purple marks the annotated TF ASR3. These colors do not indicate significance. Arrows preserve predicted orientation, not established regulation.
 
 [Module PNG](experiments/arabidopsis_nitrogen_2018/published/shoots/nitrogen_module_cytoscape.png) · [Editable module](experiments/arabidopsis_nitrogen_2018/published/shoots/nitrogen_module_cytoscape.cyjs) · [Full top-100 PNG](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_cytoscape.png) · [Editable Cytoscape network](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_cytoscape.cyjs) · [Top-100 edge list](experiments/arabidopsis_nitrogen_2018/published/shoots/top100_edges.csv)
 
@@ -276,7 +275,7 @@ UPM1 and ASR3 also occur elsewhere in the full root top-100 network, so the extr
 
 #### Why show these modules rather than every edge?
 
-The two main figures display **selected modules within the same frozen top 100**, retaining every edge between the listed module genes at that budget. They were chosen after inspecting the networks and recognizing biological themes; they are illustrative examples, not an unbiased summary of the full rankings. The complete top-100 figures, editable networks and top-1,000 ranked edge tables remain linked for inspection.
+The combined main figure displays **selected modules within each organ’s frozen top 100**, retaining every edge between the listed module genes at that budget. It places the five shared genes centrally, shoot-module additions above and root-module additions below; the separate Cytoscape views remain downloadable. They were chosen after inspecting the networks and recognizing biological themes; they are illustrative examples, not an unbiased summary of the full rankings. The complete top-100 figures, editable networks and top-1,000 ranked edge tables remain linked for inspection.
 
 | Display budget (ordered edges) | Root genes represented | Shoot genes represented |
 | --- | --- | --- |
