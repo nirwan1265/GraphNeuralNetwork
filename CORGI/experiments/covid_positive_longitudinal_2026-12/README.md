@@ -1,8 +1,8 @@
 # COVID-positive longitudinal networks
 
-Prepared run; **no inference results yet**. Run individual algorithms first,
-then equal-weight **filtered raw ACAT**. No GCN, regulatory labels, gold-standard
-files, permutation calibration or performance-based algorithm selection.
+**Completed: 21/21 individual algorithms and equal-weight filtered raw ACAT.** The published network uses the frozen outputs; no GCN, family weighting, regulatory gold standard, permutation calibration or performance-based algorithm selection was used. Filtered raw ACAT remains the recommended combination after the matched DREAM family-weighting comparison.
+
+See the [top-50 Cytoscape network, top-10 edges and exact per-algorithm ranks](published/README.md). This COVID application has no regulatory gold standard, so the report makes no AUPR/AUROC or validated-edge claim. The 21-method subset reflects speed, available dependencies and current wrapper compatibility; it is not every potentially compatible method in the 48-entry registry.
 
 ## Data and cohort
 

@@ -1,6 +1,6 @@
 # CORGI
 
-Gene regulatory network inference by combining multiple algorithms. **Our best overall result is filtered raw ACAT**, which combines algorithm rankings after filtering methods for the input data type. GCN reconstruction remains an optional comparison.
+Gene regulatory network inference by combining multiple algorithms. **Our recommended workflow is filtered raw ACAT**: select eligible algorithms for the dataset and combine their raw edge rankings with equal algorithm weights. It has the best overall result among the combinations in the benchmark below. GCN reconstruction remains an optional comparison.
 
 ## Results
 
@@ -30,6 +30,10 @@ MF100 = DREAM4 multifactorial, 100 genes; TS10 = DREAM4 time series, 10 genes. A
 
 Ranks are calculated against all **29 methods** in the published comparison on each of the same 13 datasets, then summed. The chart shows the eight methods above. **Filtered raw ACAT ranks first overall**, though it does not win every dataset.
 
+**Combination choice:** retain equal-weight filtered raw ACAT. Giving algorithm families equal total weight reduced AUPR on 10 of the same 13 datasets; the eligible algorithms were identical in both versions. [Family-weighting comparison](CORGI/experiments/family_acat_2026-12/TABLES.md)
+
+The chart sums each method’s AUPR ranks across datasets; it does not combine edge ranks. A simple raw rank-sum/rank-average ensemble is implemented and was explored earlier, but is **not yet included in this matched, filtered 13-dataset table**.
+
 No known regulatory edges were used for training, algorithm selection or tuning. These are previously examined development benchmarks: DREAM4 uses undirected pairs; DREAM5 uses directed TF→target pairs and scores only explicitly labelled pairs. ACAT outputs are rank-based scores, not calibrated significance probabilities.
 
 [Full benchmark results](CORGI/docs/BENCHMARK_RESULTS_2026-12.md) · [Evaluation protocol and saved results](CORGI/experiments/filtered_gcn_acat_2026-12/README.md)
@@ -38,6 +42,8 @@ No known regulatory edges were used for training, algorithm selection or tuning.
 ## COVID-positive network
 
 Filtered raw ACAT combines **21 algorithms** on **1,682 genes** from COVID-positive day 0/3/7 samples. After study QC and averaging duplicate patient/day samples, this run uses **590 observations from 297 patients**. dynGENIE3 uses the 205 patients with repeated visits; the other methods use pooled expression. No GCN or known regulatory edges were used in this run.
+
+**Method selection:** these are 21 fast, available methods from the 48-entry registry, selected before inference using runtime, dependency and input-format constraints. This was not an exhaustive run of all potentially compatible methods. Each selected algorithm has equal weight in ACAT; no family weighting or GCN is applied. The top-10 support counts below describe the frozen ACAT edges and do not determine the network ranking.
 
 ![Top 50 ranked COVID network predictions: 42 genes and 50 directed edges. Orange marks the top 10; gray marks ranks 11–50.](CORGI/experiments/covid_positive_longitudinal_2026-12/published/top50_cytoscape.png)
 
@@ -92,7 +98,6 @@ ACAT scores are uncalibrated rank-based scores. These networks are exploratory p
 
 [Top-10 support table](CORGI/experiments/covid_positive_longitudinal_2026-12/published/top10_algorithm_support.csv) · [Per-algorithm ranks and scores](CORGI/experiments/covid_positive_longitudinal_2026-12/published/top10_algorithm_ranks.csv) · [Top-50 edge list](CORGI/experiments/covid_positive_longitudinal_2026-12/published/top50_edges.csv) · [Run protocol](CORGI/experiments/covid_positive_longitudinal_2026-12/README.md)
 <!-- COVID_RESULTS_END -->
-
 <!-- ARABIDOPSIS_RESULTS_START -->
 ## Arabidopsis roots and shoots
 

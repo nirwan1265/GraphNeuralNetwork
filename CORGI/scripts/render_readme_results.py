@@ -116,7 +116,7 @@ def main():
     def overview(prefix):
         return "\n".join([
             "# CORGI", "",
-            "Gene regulatory network inference by combining multiple algorithms. **Our best overall result is filtered raw ACAT**, which combines algorithm rankings after filtering methods for the input data type. GCN reconstruction remains an optional comparison.", "",
+            "Gene regulatory network inference by combining multiple algorithms. **Our recommended workflow is filtered raw ACAT**: select eligible algorithms for the dataset and combine their raw edge rankings with equal algorithm weights. It has the best overall result among the combinations in the benchmark below. GCN reconstruction remains an optional comparison.", "",
             "## Results", "",
             "**Each cell is AUPR / AUROC. Higher is better for both.** Bold marks the best shown value for each metric in that dataset, including ties, using unrounded scores. All 13 datasets are shown individually; no dataset averages.", "",
             *table, "",
@@ -124,6 +124,8 @@ def main():
             "## Overall ranks — lower is better", "",
             f"![AUPR rank sums across 13 datasets, lower is better: filtered raw ACAT 59, GENIE3-RF 75, GRNBoost2 87, filtered GCN + ACAT 105, Pearson 189, PORTIA 202, CLR 211, ARACNE 288.5.]({prefix}docs/figures/benchmark_rank_sums.png)", "",
             "Ranks are calculated against all **29 methods** in the published comparison on each of the same 13 datasets, then summed. The chart shows the eight methods above. **Filtered raw ACAT ranks first overall**, though it does not win every dataset.", "",
+            f"**Combination choice:** retain equal-weight filtered raw ACAT. Giving algorithm families equal total weight reduced AUPR on 10 of the same 13 datasets; the eligible algorithms were identical in both versions. [Family-weighting comparison]({prefix}experiments/family_acat_2026-12/TABLES.md)", "",
+            'The chart sums each method’s AUPR ranks across datasets; it does not combine edge ranks. A simple raw rank-sum/rank-average ensemble is implemented and was explored earlier, but is **not yet included in this matched, filtered 13-dataset table**.', "",
             "No known regulatory edges were used for training, algorithm selection or tuning. These are previously examined development benchmarks: DREAM4 uses undirected pairs; DREAM5 uses directed TF→target pairs and scores only explicitly labelled pairs. ACAT outputs are rank-based scores, not calibrated significance probabilities.", "",
             f"[Full benchmark results]({prefix}docs/BENCHMARK_RESULTS_2026-12.md) · [Evaluation protocol and saved results]({prefix}experiments/filtered_gcn_acat_2026-12/README.md)", "",
         ])

@@ -8,6 +8,14 @@ Then read `docs/REJECTED.md` before proposing any change to the method.
 > `README.md` is deliberately vaguer than this file — that is intentional.
 
 
+## Current decision — 2026-12-06
+
+The user chose **equal-weight filtered raw ACAT** as the recommended workflow. The family-weighted comparison used exactly the same dataset-filtered members on all 13 DREAM datasets: AUPR improved on 3 and declined on 10. See `experiments/family_acat_2026-12/`. Keep the existing equal-weight COVID, roots and shoots networks. This recommendation does not silently change the API: `combine(..., method="acat", gcn=False)` explicitly selects raw ACAT; its historical `gcn=True` default remains documented.
+
+COVID inference and ACAT are complete (21/21 methods). Both public READMEs show the top-50 Cytoscape image and top-10 exact-rank/support tables. Selection was a fast, available, wrapper-compatible subset of the 48-entry registry, not every potentially compatible method. Nitrogen reused this 21-method set; its inherited SCODE/SINCERITIES exclusion notes still reference COVID patient visits and need an independent compatibility review before claiming biological unsuitability.
+
+Raw rank averaging (equivalent edge ordering to summing descending ranks with equal weights and a common candidate universe) and cutoff-based voting already exist. Earlier experiments do not establish their performance against the current filtered ACAT on all 13 datasets. Neither baseline is in the current matched filtered leaderboard. A future direct comparison should reuse exactly its filtered members and frozen candidate vectors, use average ranks for ties, freeze predictions before gold scoring, and report AUPR/AUROC and fixed-budget TP/FP. Summing edge ranks is distinct from summing methods' AUPR ranks across benchmark datasets. No new baseline run was launched during this documentation update.
+
 ## Current decision and complete experiment record — 2026-12-05
 
 Read [CURRENT_RECOMMENDATION_2026-12.md](CURRENT_RECOMMENDATION_2026-12.md) first

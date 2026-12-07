@@ -38,6 +38,7 @@ def section(prefix=''):
     ranks = {(int(r['acat_rank']), r['algorithm']): r for r in details}
     lines = ['<!-- COVID_RESULTS_START -->', '## COVID-positive network', '',
         'Filtered raw ACAT combines **21 algorithms** on **1,682 genes** from COVID-positive day 0/3/7 samples. After study QC and averaging duplicate patient/day samples, this run uses **590 observations from 297 patients**. dynGENIE3 uses the 205 patients with repeated visits; the other methods use pooled expression. No GCN or known regulatory edges were used in this run.', '',
+        '**Method selection:** these are 21 fast, available methods from the 48-entry registry, selected before inference using runtime, dependency and input-format constraints. This was not an exhaustive run of all potentially compatible methods. Each selected algorithm has equal weight in ACAT; no family weighting or GCN is applied. The top-10 support counts below describe the frozen ACAT edges and do not determine the network ranking.', '',
         f'![Top 50 ranked COVID network predictions: 42 genes and 50 directed edges. Orange marks the top 10; gray marks ranks 11–50.]({prefix}{PREFIX}top50_cytoscape.png)', '',
         '**Top 50 predictions, involving 42 genes.** Orange arrows are the top 10; gray arrows are ranks 11–50. Arrows show predicted orientation, not confirmed regulation.', '',
         '### Top 10 edges and algorithm support', '',
