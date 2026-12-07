@@ -1,0 +1,17 @@
+{
+  "algorithm": "PORTIA",
+  "ended_unix": 1796595677.5921426,
+  "hostname": "c022n03",
+  "job_id": "2358804",
+  "output": {
+    "distinct_scores": 4689390,
+    "omitted_ordered_pairs": 1,
+    "rows": 4689389,
+    "sha256": "f00593a85ef8df6d4885347b50fb6e48b095612521d0fc8c166d66559c3df967"
+  },
+  "protocol_sha256": "c51d363dd40902344ac924a6c221d3491dccbee4c165f799d223c6d67c50b273",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796595631.8345094,
+  "status": "ok",
+  "wall_seconds": 45.756041668355465
+}

@@ -1,0 +1,17 @@
+{
+  "algorithm": "ARACNE",
+  "ended_unix": 1796594830.1248488,
+  "hostname": "c023n01",
+  "job_id": "2358767",
+  "output": {
+    "distinct_scores": 2727,
+    "omitted_ordered_pairs": 7175798,
+    "rows": 9282,
+    "sha256": "fa0c092dbcaf4c08a6cfaf7cdf66bd1b88d043cfe071eb35a88de600b470b0fc"
+  },
+  "protocol_sha256": "0643a74bc2187283ea0f5a26915f639ce1954dafb145f74c487d80c0af69b052",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796594793.1872327,
+  "status": "ok",
+  "wall_seconds": 36.93594108475372
+}

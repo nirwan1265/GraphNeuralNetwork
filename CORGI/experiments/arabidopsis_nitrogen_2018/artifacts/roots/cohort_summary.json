@@ -1,0 +1,26 @@
+{
+  "excluded_constant_degs": [],
+  "excluded_samples": [],
+  "genes": 2681,
+  "input_genes": 28717,
+  "input_samples": 57,
+  "normalization_reference_genes": 20058,
+  "observations": 57,
+  "shared_baseline": true,
+  "source_degs": 2681,
+  "temporal_observations": 20,
+  "temporal_series": 2,
+  "times_minutes": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    30,
+    45,
+    60,
+    90,
+    120
+  ],
+  "tissue": "roots"
+}

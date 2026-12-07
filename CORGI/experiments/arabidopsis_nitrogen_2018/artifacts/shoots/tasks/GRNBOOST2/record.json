@@ -1,0 +1,17 @@
+{
+  "algorithm": "GRNBOOST2",
+  "ended_unix": 1796595397.3124,
+  "hostname": "c025n01",
+  "job_id": "2358796",
+  "output": {
+    "distinct_scores": 3177331,
+    "omitted_ordered_pairs": 1512060,
+    "rows": 3177330,
+    "sha256": "01360f940027ad8f29af9cc24de075df2f397aebe5d57698230e16e4bb7d8bea"
+  },
+  "protocol_sha256": "c51d363dd40902344ac924a6c221d3491dccbee4c165f799d223c6d67c50b273",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796595272.0084019,
+  "status": "ok",
+  "wall_seconds": 125.30254132300615
+}

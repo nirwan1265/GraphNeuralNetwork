@@ -1,0 +1,36 @@
+{
+  "excluded_constant_degs": [
+    "AT1G70780",
+    "AT1G64140",
+    "AT1G68550",
+    "AT5G64550",
+    "AT1G48600",
+    "AT3G62420",
+    "AT1G36730"
+  ],
+  "excluded_samples": [
+    "C90-2"
+  ],
+  "genes": 2166,
+  "input_genes": 28780,
+  "input_samples": 57,
+  "normalization_reference_genes": 19476,
+  "observations": 56,
+  "shared_baseline": true,
+  "source_degs": 2173,
+  "temporal_observations": 20,
+  "temporal_series": 2,
+  "times_minutes": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    30,
+    45,
+    60,
+    90,
+    120
+  ],
+  "tissue": "shoots"
+}

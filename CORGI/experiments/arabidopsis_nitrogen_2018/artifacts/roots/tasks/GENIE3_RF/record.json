@@ -1,0 +1,17 @@
+{
+  "algorithm": "GENIE3_RF",
+  "ended_unix": 1796595478.8680706,
+  "hostname": "c022n03",
+  "job_id": "2358774",
+  "output": {
+    "distinct_scores": 7185012,
+    "omitted_ordered_pairs": 69,
+    "rows": 7185011,
+    "sha256": "1b9197357248031c0a7c38366f92885d7d5f88fecb8b3dcb2b9d4d2b1dbcf37d"
+  },
+  "protocol_sha256": "0643a74bc2187283ea0f5a26915f639ce1954dafb145f74c487d80c0af69b052",
+  "python": "3.11.17 (main, Oct  7 2026, 00:02:24) [GCC 15.3.0]",
+  "started_unix": 1796594972.9554272,
+  "status": "ok",
+  "wall_seconds": 505.91081054881215
+}
